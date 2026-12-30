@@ -13,6 +13,7 @@ export function configuredCoverage(catalog,code){
  if(has(catalog?.marketPrices?.markets,code))labels.push('FEWS NET retail-price pilot');
  if(has(catalog?.production?.countries,code))labels.push('Historical crop-production snapshot');
  if(has(catalog?.wfp?.countries,code))labels.push('WFP historical price snapshot');
+ if(has(catalog?.fbs?.countries,code))labels.push('FAOSTAT historical food-balance estimates');
  if(has(catalog?.wasde?.countries,code))labels.push('USDA supply and use snapshot');
  return labels;
 }
@@ -35,7 +36,7 @@ export function mountWorldMap({root,catalog={},initialCode='IN',onSelect=()=>{},
  let selected=codeIndex.has(initialCode)?initialCode:'IN',focusCode=null,subSerial=0,subModule;
  const shell=html('section',undefined,'worldmap');
  const title=html('h2','Explore world countries and territories');shell.append(title);
- const intro=html('p','249 ISO alpha-2 areas can be selected by name or code. Geographic coverage and evidence coverage are separate. Map colors indicate configured evidence only, never market demand.');
+ const intro=html('p','Select a country or territory by name, code or map. Shading denotes configured evidence, not demand.');
  const layout=html('div',undefined,'worldmap-layout');
  const mapSide=html('div',undefined,'worldmap-map');
  const map=svg('svg',{viewBox:'0 0 1000 500',role:'group','aria-label':'Country reference map. Focus with Tab; arrow keys navigate mapped countries alphabetically; Enter or Space selects. Use the country selector for every area.','data-role':'country-map'});

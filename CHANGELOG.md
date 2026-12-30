@@ -65,3 +65,10 @@
 - Expand separately documented Google Trending Now coverage configurations to 125 areas; six new RSS endpoints directly verified, others request only on user selection with explicit unavailable state and authorization/rate-limit backoff.
 - Add canonical title/description, social metadata, robots and sitemap routes; no index/ranking claim.
 - Pack 41 unchanged per-country reference assets into bounded individually compressed Worker payloads with lazy decompression, conditional GET and HEAD; no new hosting dependency.
+
+## 1.5.0
+
+- Add verified FAOSTAT FBS annual national food-balance estimates for 26 countries, five broad product groups, 2022–2024: 388 estimated domestic-supply quantities, no published eligible official quantities.
+- Exact date/unit/source flag provenance; imputed, missing and negative anomalous quantities stay explicitly unavailable. Independent panel, source catalog, API/OpenAPI, research ledger/CSV and map coverage. No extrapolation or shortage inference.
+- No private raw source rows distributed; pinned public dataset, source receipts and public extractor tests. Preserve monochrome dashboard/map and separate existing sources.
+- Compact map-first monochrome workspace; title-aligned pulsating decorative red brand mark and selected-mode pulse with reduced-motion support. One-minute opt-in dashboard checks, preserved selected interaction and separate check/retrieval timestamps without increasing healthy upstream cadence.

@@ -44,3 +44,52 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,su
 .map-page .worldmap-area.has-evidence{fill:#8a8a8a}
 .map-page .worldmap-area.no-evidence{fill:#383838}
 .map-page .worldmap-area:hover,.map-page .worldmap-area:focus-visible,.map-page .worldmap-area.is-selected{fill:#dedede!important;stroke:#fff}
+
+/* Align the purely decorative brand dot to the title line, not the subtitle.
+   The small monochrome left control light indicates selected mode only. */
+.brand{--brand-title-line:1.12em;align-items:flex-start}
+.brand .brand-name{display:block;line-height:var(--brand-title-line)}
+body>header .brand .logo,.map-page .map-header .brand .logo{width:9px;height:9px;flex:0 0 9px;align-self:flex-start;margin-top:calc((var(--brand-title-line) - 9px)/2);border-radius:50%;background:currentColor;font-size:0!important;line-height:0;animation:atlas-signal-pulse 2.4s ease-in-out infinite}
+/* em in the logo margin must reference title size, not glyph size (zero). */
+body>header .brand{--brand-title-line:28px}
+.map-page .map-header .brand{--brand-title-line:26px}
+@media(max-width:680px){body>header .brand{--brand-title-line:25px}.map-page .map-header .brand{--brand-title-line:21px}}
+#live::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px;background:currentColor;opacity:.5}
+#live[aria-pressed=true]::before{opacity:1;animation:atlas-signal-pulse 2.4s ease-in-out infinite}
+.source-indicator[data-state=fetching]::before{animation:atlas-signal-pulse 1.8s ease-in-out infinite}
+@keyframes atlas-signal-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.48;transform:scale(.88)}}
+@media(prefers-reduced-motion:reduce){body>header .brand .logo,.map-page .map-header .brand .logo,#live[aria-pressed=true]::before,.source-indicator[data-state=fetching]::before{animation:none!important;opacity:1;transform:none}}
+
+/* Map-first editorial workspace: compact control shelf, restrained neutral textures. */
+body>header{padding-block:16px;border-bottom:0}
+body>header .brand{letter-spacing:-.65px}
+.editorialNavInner{gap:clamp(16px,2.7vw,40px)}
+.editorialNav a{min-height:40px;font-size:13px;font-weight:550}
+.hero#home{padding:clamp(24px,3vw,42px) 0;gap:clamp(28px,4vw,66px);grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+.hero#home h1{font-size:clamp(38px,4.6vw,63px);line-height:1.02;letter-spacing:-.058em;margin:12px 0 14px;font-weight:620}
+.hero#home .editorialHeroCopy>p{font-size:clamp(14px,1.2vw,17px);line-height:1.55;margin:12px 0 18px;max-width:58ch}
+.hero#home .editorialHeroSmall{font-size:11px;margin-top:16px}
+.hero#home .editorialConsole{padding:clamp(17px,2vw,27px);border-radius:12px;background:linear-gradient(155deg,#151515 0%,#080808 80%);border-color:#484848;box-shadow:inset 0 1px 0 #252525}
+.hero#home .editorialConsole h2{font-size:clamp(21px,2vw,27px);line-height:1.15;margin:9px 0 9px;letter-spacing:-.035em}
+.hero#home .editorialConsole>p{font-size:13px;line-height:1.48;margin:7px 0 12px}
+.hero#home .editorialConsole .actions{gap:6px}
+.hero#home .editorialConsole button{font-size:13px;padding:8px 11px;min-height:36px}
+.hero#home .monitor{margin:11px 0 7px;gap:4px}
+.hero#home .monitor label{font-size:12px}
+.hero#home .monitor small{font-size:10.5px;line-height:1.35}
+.hero#home .editorialConsole .notice{font-size:12px;padding:8px 10px;margin:10px 0 0;border-color:#8c8c8;background:#161616}
+#globalPanel{margin-top:23px;border-radius:12px;border-color:#4d4d4d;padding:clamp(15px,2vw,27px);background:linear-gradient(140deg,#101010,#060606);box-shadow:inset 0 1px 0 #242424}
+#globalPanel .sectionhead h2{font-size:clamp(26px,3vw,39px);letter-spacing:-.04em;margin:7px 0}
+#globalPanel .worldmap-map{border-radius:8px;box-shadow:inset 0 0 60px #000}
+#globalPanel .worldmap-map>svg{min-height:320px}
+.panel:not(#globalPanel),.metrics article{border-color:#424242;box-shadow:inset 0 1px 0 #202020}
+.panel .sectionhead h2{font-weight:600;letter-spacing:-.035em}
+.editorialIntro{margin-top:34px}
+.map-page .map-header{border-bottom:1px solid #353535}
+.map-page .map-glass{border-color:#3f3f3f;box-shadow:inset 0 1px 0 #252525}
+@media(max-width:900px){.hero#home{grid-template-columns:minmax(0,1fr);gap:18px}.hero#home h1{font-size:clamp(38px,7vw,58px)}}
+@media(max-width:680px){body>header{padding-block:13px}.hero#home{padding:22px 0}.hero#home h1{font-size:clamp(36px,9.4vw,49px)}#globalPanel .worldmap-map>svg{min-height:0}.hero#home .editorialConsole{padding:16px}}
+
+@media(min-width:901px){.hero#home{padding:24px 0;gap:36px}.hero#home .editorialConsole{padding:20px 23px}.hero#home .editorialConsole .actions{flex-wrap:nowrap}.hero#home .editorialConsole .actions button{min-width:0;font-size:12px;padding:8px 10px}.hero#home .editorialConsole .monitor{margin:8px 0}.hero#home .editorialConsole .eyebrow{font-size:10px}.hero#home .editorialConsole h2{margin:5px 0 6px}.hero#home .editorialConsole>p{margin:5px 0 9px}.hero#home .editorialConsole .notice{margin-top:7px}.hero#home .editorialHeroCopy{align-self:center}}
+#globalPanel .worldmap>h2{font-size:17px;margin:2px 0 3px;letter-spacing:-.025em}
+#globalPanel .worldmap>p{font-size:13px;margin:3px 0 12px}

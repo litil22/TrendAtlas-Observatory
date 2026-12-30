@@ -1,5 +1,5 @@
 // Browser-local coverage records only: no search terms, identifiers or personal data.
-export const REFRESH_MS=300000;
+export const REFRESH_MS=60000;
 export function recordCoverage(history,snapshot){
  const h=history&&typeof history==='object'&&!Array.isArray(history)?history:{};
  if(snapshot?.mode!=='live'||!snapshot.sources?.some(s=>s.id==='google'&&s.status!=='unavailable'&&s.retrievedAt)||!/^[A-Z]{2}$/.test(snapshot.country??'')||!Number.isFinite(Date.parse(snapshot.retrievedAt))||!Array.isArray(snapshot.rows))return h;

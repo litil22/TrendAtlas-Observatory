@@ -1,4 +1,8 @@
 # Changelog
+## 0.9.0
+- Add independent country/commodity research workspace spanning five separate source evidence types, provenance, dates, coverage and age/missing indicators; no composite scoring.
+- Export exact displayed JSON/CSV with one shared formula-prefix mitigation helper. Public JSON and CSV API/OpenAPI documented.
+- Fix mobile grid overflow, impossible/future annual year validation, stale comparison on changing target country, and fullwidth/control-character CSV prefixes.
 ## 0.8.0
 - Add FAOSTAT annual harvested-production context for 18 selected non-EU countries, three primary crops and 2020–2024. Official A quantities only, other source flags and missing years explicitly null.
 - Independent historical production panel with original tonnes, reference years, source release/access dates, attribution, API, OpenAPI and reproducible offline extraction with Python fixture tests. No FAO live requests, stock or demand inference.

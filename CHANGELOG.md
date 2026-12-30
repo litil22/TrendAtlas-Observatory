@@ -1,4 +1,7 @@
 # Changelog
+## 0.6.0
+- Expand each eligible market-price row to inspect its reported 90-day exact-series history, with original units, chronological observation dates and unconnected date-proportional points. No additional source calls or interpolation.
+- Suppress and disclose conflicting dates; maintain newest-conflict exclusion and preserve raw historical market/region labels. Extend OpenAPI and tests.
 ## 0.5.0
 - Opt-in FEWS NET retail food price pilot for Kenya and Nigeria: three commodity groups, original currencies/package units and source observation dates, exact source attribution and explicit missing states.
 - Bounded, cached public API extraction and OpenAPI 3.1 schema. Valid series are not averaged, normalized or treated as supply or demand.

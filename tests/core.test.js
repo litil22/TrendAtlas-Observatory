@@ -42,7 +42,7 @@ const foodPayload=(id=foodID,value=9.8,year='2024',country='IND')=>[{},[{country
 test('food annual context valid percentage and year, including zero',()=>{assert.deepEqual(parseFood(foodPayload(),'IN',foodID,now),{year:'2024',value:9.8,unit:'% of population'});assert.equal(parseFood(foodPayload(foodID,0,'2026'),'IN',foodID,now).value,0)});
 test('food context rejects invalid, null, future and incompatible geography/indicator',()=>{for(const body of [foodPayload(foodID,101),foodPayload(foodID,null),foodPayload(foodID,-1),foodPayload(foodID,23,'2027'),foodPayload(foodID,23,'2024','USA'),foodPayload('SN.ITK.MSFI.ZS')])assert.throws(()=>parseFood(body,'IN',foodID,now))});
 test('food only fixed provider calls, independent unavailable null, no demo crisis data',async()=>{const calls=[];const d=await foodSecurity('IN',async u=>{calls.push(u);return u.includes(foodID)?new Response(JSON.stringify(foodPayload())):new Response('bad',{status:503})},now);assert.equal(d.mode,'live');assert.equal(d.indicators.length,2);assert.equal(d.indicators[0].value,9.8);assert.equal(d.indicators[1].value,null);assert.equal(d.indicators[1].year,null);assert.equal(d.indicators[1].retrievedAt,null);assert.ok(calls.every(u=>u.startsWith('https://api.worldbank.org/v2/country/IND/indicator/')));assert.ok(!demo('IN').foodSecurity)});
-test('food endpoint validates country and OpenAPI describes actual routes, types and year',async()=>{assert.equal((await worker.fetch(req('food-security?country=bad'))).status,400);const r=await worker.fetch(req('openapi.json'));assert.equal(r.status,200);const doc=await r.json();assert.equal(doc.openapi,'3.1.0');for(const path of ['/api/v1/catalog','/api/v1/snapshot','/api/v1/export.csv','/api/v1/food-security'])assert.ok(doc.paths[path]);assert.equal(doc.components.schemas.FoodIndicator.properties.value.maximum,100);assert.deepEqual(Object.keys(foodIndicators),doc.components.schemas.FoodIndicator.properties.id.enum);assert.equal(openapi.info.version,'0.5.0')});
+test('food endpoint validates country and OpenAPI describes actual routes, types and year',async()=>{assert.equal((await worker.fetch(req('food-security?country=bad'))).status,400);const r=await worker.fetch(req('openapi.json'));assert.equal(r.status,200);const doc=await r.json();assert.equal(doc.openapi,'3.1.0');for(const path of ['/api/v1/catalog','/api/v1/snapshot','/api/v1/export.csv','/api/v1/food-security'])assert.ok(doc.paths[path]);assert.equal(doc.components.schemas.FoodIndicator.properties.value.maximum,100);assert.deepEqual(Object.keys(foodIndicators),doc.components.schemas.FoodIndicator.properties.id.enum);assert.equal(openapi.info.version,'0.6.0')});
 
 import {priceMarkets,priceProducts,priceWindow,priceURL,parseMarketPrices,marketPrices} from '../src/server/index.js';
 const priceFixture=(overrides={})=>({country:'Kenya',fnid:'KE0000M012',market:'Example market',admin_1:'Example region',cpcv2:'P23130AA',product:'Maize Meal',source_document:priceMarkets.KE.sourceDocument,period_date:'2026-11-30',price_type:'Retail',product_source:'Local',unit:'2_kg',unit_type:'Weight',currency:'KES',value:123.45,...overrides});
@@ -53,7 +53,7 @@ test('price requests only allow configured countries, products and rolling dates
 });
 test('market prices retain exact package, local currency, source, date and market',()=>{
  const d=parseMarketPrices([priceFixture()],'KE','maize',now);
- assert.equal(d.eligibleSeries,1);assert.deepEqual(d.rows[0],{marketId:'KE0000M012',market:'Example market',region:'Example region',productCode:'P23130AA',product:'Maize Meal',observationDate:'2026-11-30',price:123.45,currency:'KES',packageUnit:'2_kg',unitType:'Weight',priceType:'Retail',productSource:'Local',sourceDocument:priceMarkets.KE.sourceDocument});
+ assert.equal(d.eligibleSeries,1);assert.deepEqual(d.rows[0],{marketId:'KE0000M012',market:'Example market',region:'Example region',productCode:'P23130AA',product:'Maize Meal',observationDate:'2026-11-30',price:123.45,currency:'KES',packageUnit:'2_kg',unitType:'Weight',priceType:'Retail',productSource:'Local',sourceDocument:priceMarkets.KE.sourceDocument,observations:[{date:'2026-11-30',price:123.45,market:'Example market',region:'Example region'}],conflictingDates:[]});
 });
 test('price parser excludes other countries, third-party sources, wrong product and invalid observations',()=>{
  const bad=[{country:'Nigeria'},{fnid:'NG0000M012'},{currency:'USD'},{source_document:'Other source'},{product:'Gasoline'},{value:0},{value:null},{value:'15'},{value:Infinity},{period_date:'2026-02-30'},{period_date:'2026-12-31'},{period_date:'2026-09-30'},{unit:''},{price_type:'Wholesale'}].map(priceFixture);
@@ -86,4 +86,32 @@ test('price API validates request and declares source/date/unit schema',async()=
  const c=await (await worker.fetch(req('catalog'))).json();assert.deepEqual(c.marketPrices.countries,Object.keys(priceMarkets));assert.deepEqual(c.marketPrices.products,priceProducts);
  assert.ok(openapi.paths['/api/v1/market-prices']);assert.equal(openapi.components.schemas.PriceObservation.properties.observationDate.format,'date');assert.equal(openapi.components.schemas.MarketPrices.properties.rows.maxItems,120);
  const {default:w}=await import('../dist/server/index.js');const page=await(await w.fetch(new Request('https://example.test/'))).text();assert.match(page,/Observed retail food prices/);assert.match(page,/id="priceBtn"/);
+});
+
+test('exact-series histories sort observations, deduplicate, retain raw market labels and do not fill gaps',()=>{
+ const records=[priceFixture({period_date:'2026-12-20',value:170}),priceFixture({period_date:'2026-10-10',value:140,market:'Prior market label'}),priceFixture({period_date:'2026-10-10',value:140,market:'Prior market label'}),priceFixture({period_date:'2026-11-30',value:161}),priceFixture({period_date:'2026-12-05',unit:'1_kg',value:50}),priceFixture({period_date:'2026-11-15',product_source:'Imported',value:123})];
+ const a=parseMarketPrices(records,'KE','maize',now);
+ const main=a.rows.find(r=>r.packageUnit==='2_kg'&&r.productSource==='Local');
+ assert.equal(a.rows.length,3);
+ assert.deepEqual(main.observations.map(p=>[p.date,p.price]),[['2026-10-10',140],['2026-11-30',161],['2026-12-20',170]]);
+ assert.equal(main.observations[0].market,'Prior market label');assert.equal(main.market,'Example market');
+ assert.deepEqual(a,parseMarketPrices([...records].reverse(),'KE','maize',now));
+});
+test('older conflicting dates are excluded and disclosed while newest conflicting series stay suppressed',()=>{
+ const r=parseMarketPrices([
+ priceFixture({period_date:'2026-10-10',value:100}),priceFixture({period_date:'2026-10-10',value:101}),priceFixture({period_date:'2026-11-01',value:105}),priceFixture({period_date:'2026-12-10',value:110}),
+ priceFixture({fnid:'KE0000M013',value:51}),priceFixture({fnid:'KE0000M013',value:52}),priceFixture({fnid:'KE0000M013',period_date:'2026-10-20',value:49})],'KE','maize',now);
+ assert.equal(r.conflictingSeries,1);assert.equal(r.conflictingObservations,2);assert.equal(r.rows.length,1);
+ assert.deepEqual(r.rows[0].conflictingDates,['2026-10-10']);assert.deepEqual(r.rows[0].observations.map(p=>p.date),['2026-11-01','2026-12-10']);
+});
+test('history limit is inherent to the 90-day inclusive window and latest observation agrees with its last point',()=>{
+ const {from,through}=priceWindow(now);
+ const records=Array.from({length:90},(_,i)=>priceFixture({period_date:new Date(Date.parse(from)+i*86400000).toISOString().slice(0,10),value:i+1}));
+ const d=parseMarketPrices(records,'KE','maize',now);assert.equal(d.rows.length,1);assert.equal(d.rows[0].observations.length,90);
+ assert.equal(d.rows[0].observations[0].date,from);assert.equal(d.rows[0].observations.at(-1).date,through);assert.equal(d.rows[0].price,d.rows[0].observations.at(-1).price);
+});
+test('history API schema declares chronological observations and conflict counters; bundled UI contains disclosure',async()=>{
+ const schema=openapi.components.schemas.PriceObservation;assert.equal(schema.properties.observations.maxItems,90);assert.ok(schema.required.includes('observations'));assert.ok(schema.required.includes('conflictingDates'));assert.ok(openapi.components.schemas.MarketPrices.required.includes('conflictingObservations'));
+ const empty=await marketPrices('KE','rice',async()=>new Response('[]'),now);assert.equal(empty.conflictingObservations,0);assert.deepEqual(empty.rows,[]);
+ const {default:w}=await import('../dist/server/index.js');const app=await(await w.fetch(new Request('https://example.test/app.js'))).text();assert.match(app,/Reported history/);assert.match(app,/Missing dates are not estimated/);
 });

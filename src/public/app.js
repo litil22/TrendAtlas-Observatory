@@ -18,6 +18,37 @@ function countryGrid(){const filter=$('regionFilter').value||'all',markets=cover
 $('regionFilter').onchange=countryGrid;$('marketSelect').onchange=()=>marketChosen($('marketSelect').value);
 async function load(){resetPrices();const id=++state.serial;const foodKey=state.mode+':'+state.geo;if(foodKey!==state.foodKey){state.foodKey=foodKey;state.foodSerial++;$('foodBtn').disabled=state.mode!=='live';$('foodContext').textContent=state.mode==='live'?'Load independent annual food-security evidence for '+state.geo+'.':'Demo mode: no synthetic food insecurity or hunger data.'}state.loading=true;schedule();displayHistory();state.compareSerial++;$('comparison').textContent='Select compare to load the second feed.';$('modeTag').textContent=state.mode==='demo'?'DEMO · Synthetic':'LIVE REQUEST · Source-backed';$('window').disabled=state.mode==='demo';$('notice').textContent='Loading '+state.geo+' · '+state.mode+'…';state.data=null;$('lastRetrieved').textContent='Awaiting successful source retrieval for '+state.geo;$('rows').replaceChildren();$('categoryBars').replaceChildren();$('sources').replaceChildren();for(const k of ['termCount','sourceCount','tradeValue'])$(k).textContent='—';$('tradeYear').textContent='Awaiting source';try{let d=await api('snapshot',{country:state.geo,mode:state.mode});if(id!==state.serial)return;state.data=d;if(d.mode==='live'){const good=d.sources.filter(s=>s.status!=='unavailable'&&s.retrievedAt);$('lastRetrieved').textContent=good.length?'Successful source retrieval: '+good.map(s=>s.id+' '+s.retrievedAt).join(' · '):'No successful live retrieval';history=recordCoverage(history,d);try{localStorage.setItem(HISTORY_KEY,JSON.stringify(history))}catch{}displayHistory()}else $('lastRetrieved').textContent='Synthetic demo: no successful live source retrieval';$('notice').textContent=d.mode==='demo'?'Synthetic demo. All example terms and figures are fictional.':'Live request completed. Check per-source availability and observation timestamps.';display()}catch(e){if(id===state.serial){$('notice').textContent='Data request failed. No fallback figures shown.';$('lastRetrieved').textContent='No successful live retrieval'}}finally{if(id===state.serial){state.loading=false;schedule()}}}
 
+// Each history contains observations for only one market/product/package/source
+// series. The plot shows points at actual dates (no lines or extrapolation).
+function renderPriceHistory(row,window){
+ const cell=node('td'),details=node('details',undefined,'pricehistory');
+ const points=row.observations??[];
+ details.append(node('summary',points.length+' reported '+(points.length===1?'date':'dates')));
+ if(points.length>1){
+  const svgTag=tag=>document.createElementNS('http://www.w3.org/2000/svg',tag);
+  const svg=svgTag('svg');svg.setAttribute('viewBox','0 0 210 80');svg.setAttribute('aria-hidden','true');
+  const lo=Math.min(...points.map(p=>p.price)),hi=Math.max(...points.map(p=>p.price));
+  const start=Date.parse(window.from),end=Date.parse(window.through);
+  for(const p of points){
+   const dot=svgTag('circle');
+   dot.setAttribute('cx',String(5+200*(Date.parse(p.date)-start)/(end-start)));
+   dot.setAttribute('cy',String(hi===lo?40:5+70*(1-(p.price-lo)/(hi-lo))));
+   dot.setAttribute('r','3');dot.setAttribute('fill','currentColor');svg.append(dot);
+  }
+  details.append(node('small',String(lo)+'–'+String(hi)+' '+row.currency+' per '+row.packageUnit,'pricedetail'),svg,node('small',window.from+' to '+window.through+' · reported points only','pricedetail'));
+ }
+ const list=node('ol');
+ for(const p of points){
+  let value=p.date+' · '+p.price+' '+row.currency+' / '+row.packageUnit;
+  if(p.market!==row.market||p.region!==row.region)value+=' · '+p.market+' / '+(p.region??'Region unavailable');
+  list.append(node('li',value));
+ }
+ details.append(list);
+ if(row.conflictingDates?.length)details.append(node('small','Conflicting dates excluded: '+row.conflictingDates.join(', '),'pricedetail'));
+ details.append(node('small',points.length===1?'Only one reported date; no change can be assessed.':'Missing dates are not estimated.','pricedetail'));
+ cell.append(details);return cell;
+}
+
 // Explicit opt-in: the price module never runs on background search refresh.
 function priceSupported(){return state.catalog?.marketPrices?.countries.includes(state.geo)??false}
 function resetPrices(force=false){
@@ -46,21 +77,21 @@ $('priceBtn').onclick=async()=>{
   }
   if(d.status!=='retrieved'){
    box.append(node('p',d.status==='no_records'?'No eligible price observations were returned within this window. No substitute data.':d.status==='not_covered'?'This market is outside the price pilot.':'Price source unavailable. No substitute data.'));
-   if(d.receivedRows)box.append(node('p',String(d.receivedRows)+' source records returned; '+d.rejectedRows+' rejected and '+d.conflictingSeries+' conflicting series excluded.','note'));
+   if(d.receivedRows)box.append(node('p',String(d.receivedRows)+' source records returned; '+d.rejectedRows+' rejected and '+d.conflictingSeries+' conflicting latest series excluded; '+d.conflictingObservations+' conflicting dates across series.','note'));
    return;
   }
-  const stats=node('p',d.rows.length+' latest price series shown'+(d.truncated?' (limited to '+d.rows.length+' of '+d.eligibleSeries+')':'')+' · '+d.receivedRows+' source records · '+d.rejectedRows+' rejected · '+d.conflictingSeries+' conflicting series excluded.','note');
+  const stats=node('p',d.rows.length+' latest price series shown'+(d.truncated?' (limited to '+d.rows.length+' of '+d.eligibleSeries+')':'')+' · '+d.receivedRows+' source records · '+d.rejectedRows+' rejected · '+d.conflictingSeries+' conflicting latest series excluded; '+d.conflictingObservations+' conflicting dates across series.','note');
   box.append(stats);
   const table=node('table');table.setAttribute('aria-label','Latest selected retail market prices');
   const thead=node('thead'),head=node('tr'),tbody=node('tbody');
-  for(const title of ['Market / region','Reported product','Package price','Observed date','Product origin']){const th=node('th',title);th.scope='col';head.append(th)}
+  for(const title of ['Market / region','Reported product','Package price','Observed date','Product origin','Reported history']){const th=node('th',title);th.scope='col';head.append(th)}
   thead.append(head);table.append(thead,tbody);
   for(const row of d.rows){
    const tr=node('tr'),place=node('td'),item=node('td'),amount=node('td');
    place.append(node('strong',row.market),node('small',(row.region??'Region unavailable')+' · '+row.marketId,'pricedetail'));
    item.append(node('span',row.product),node('small',row.productCode,'pricedetail'));
    amount.append(node('strong',String(row.price)+' '+row.currency),node('small','per '+row.packageUnit,'pricedetail'));
-   tr.append(place,item,amount,node('td',row.observationDate),node('td',row.productSource));tbody.append(tr);
+   tr.append(place,item,amount,node('td',row.observationDate),node('td',row.productSource),renderPriceHistory(row,d.window));tbody.append(tr);
   }
   box.append(table);
   const csvLink=node('a','View full JSON evidence');csvLink.href='./api/v1/market-prices?'+new URLSearchParams({country:geo,product});csvLink.rel='noopener';csvLink.target='_blank';

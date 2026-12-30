@@ -54,7 +54,7 @@ export const priceProducts={maize:'Maize',rice:'Rice',bread:'Bread'};
 const PRICE_LIMIT=120, PRICE_WINDOW_DAYS=90;
 const priceTerms='https://help.fews.net/fdp/data-and-information-use-and-attribution-policy';
 const priceApiGuide='https://help.fews.net/fdw/fews-net-api';
-const priceScope='Latest eligible retail price observations among monitored markets and product variants within the requested 90-day window. No price conversion, national average, sales, stock, demand, or shortage inference.';
+const priceScope='Latest eligible retail prices and available reported observations in the same exact series within the requested 90-day window. Missing dates are not interpolated and collection may be irregular. No price conversion, national average, sales, stock, demand, or shortage inference.';
 const validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
 const dayISO=ms=>new Date(ms).toISOString().slice(0,10);
 export function priceWindow(now=Date.now()){
@@ -84,19 +84,34 @@ export function parseMarketPrices(body,geo,product,now=Date.now()){
   const record={marketId:row.fnid,market:row.market,region:shortText(row.admin_1)?row.admin_1:null,productCode:row.cpcv2,product:row.product,observationDate:row.period_date,price:row.value,currency:row.currency,packageUnit:row.unit,unitType:row.unit_type,priceType:row.price_type,productSource:row.product_source,sourceDocument:row.source_document};
   // Only identical market, product variant, unit, currency, source and price type are comparable.
   const key=JSON.stringify([record.marketId,record.productCode,record.product,record.packageUnit,record.unitType,record.currency,record.priceType,record.productSource,record.sourceDocument]);
-  const old=series.get(key);
-  if(!old||record.observationDate>old.record.observationDate){series.set(key,{record,conflict:false})}
-  else if(record.observationDate===old.record.observationDate&&JSON.stringify(record)!==JSON.stringify(old.record)){old.conflict=true}
+  let dates=series.get(key);
+  if(!dates){dates=new Map();series.set(key,dates)}
+  const old=dates.get(record.observationDate);
+  if(!old)dates.set(record.observationDate,{record,conflict:false});
+  else if(JSON.stringify(record)!==JSON.stringify(old.record))old.conflict=true;
  }
- const conflicts=[...series.values()].filter(x=>x.conflict).length;
- const rows=[...series.entries()].filter(([,v])=>!v.conflict).sort(([a,x],[b,y])=>y.record.observationDate.localeCompare(x.record.observationDate)||(a<b?-1:a>b?1:0)).map(([,v])=>v.record);
- return {rows:rows.slice(0,PRICE_LIMIT),receivedRows:body.length,rejectedRows,conflictingSeries:conflicts,eligibleSeries:rows.length,truncated:rows.length>PRICE_LIMIT};
+ // Preserve the v0.5 latest-row rule: if the newest date conflicts, suppress
+ // the entire series instead of silently falling back to an older quote.
+ let conflictingSeries=0,conflictingObservations=0;
+ const eligible=[];
+ for(const [key,dates] of series){
+  const ordered=[...dates.entries()].sort(([a],[b])=>a.localeCompare(b));
+  const conflictingDates=ordered.filter(([,v])=>v.conflict).map(([date])=>date);
+  conflictingObservations+=conflictingDates.length;
+  const latest=ordered.at(-1)[1];
+  if(latest.conflict){conflictingSeries++;continue}
+  const observations=ordered.filter(([,v])=>!v.conflict).map(([date,v])=>({date,price:v.record.price,market:v.record.market,region:v.record.region}));
+  eligible.push([key,{...latest.record,observations,conflictingDates}]);
+ }
+ eligible.sort(([a,x],[b,y])=>y.observationDate.localeCompare(x.observationDate)||(a<b?-1:a>b?1:0));
+ const rows=eligible.map(([,v])=>v);
+ return {rows:rows.slice(0,PRICE_LIMIT),receivedRows:body.length,rejectedRows,conflictingSeries,conflictingObservations,eligibleSeries:rows.length,truncated:rows.length>PRICE_LIMIT};
 }
 export async function marketPrices(geo,product,fetcher=fetch,now=Date.now()){
  if(!Object.hasOwn(countries,geo)||!Object.hasOwn(priceProducts,product))throw Error('Invalid market price query');
- const window=priceWindow(now),base={schemaVersion:1,country:geo,product,window,scope:priceScope,source:null,rows:[],receivedRows:0,rejectedRows:0,conflictingSeries:0,eligibleSeries:0,truncated:false};
+ const window=priceWindow(now),base={schemaVersion:1,country:geo,product,window,scope:priceScope,source:null,rows:[],receivedRows:0,rejectedRows:0,conflictingSeries:0,conflictingObservations:0,eligibleSeries:0,truncated:false};
  if(!Object.hasOwn(priceMarkets,geo))return {...base,status:'not_covered',retrievedAt:null};
- const m=priceMarkets[geo],url=priceURL(geo,product,now),source={provider:'Famine Early Warning Systems Network (FEWS NET)',sourceDocument:m.sourceDocument,collectionFrequency:m.frequency,apiUrl:url,dataset:m.dataset,license:m.license,licenseUrl:'https://opendefinition.org/licenses/cc-by/',terms:priceTerms,apiGuide:priceApiGuide,transformation:'Latest eligible row per identical market/product/unit/source series; source package prices retained unconverted.'};
+ const m=priceMarkets[geo],url=priceURL(geo,product,now),source={provider:'Famine Early Warning Systems Network (FEWS NET)',sourceDocument:m.sourceDocument,collectionFrequency:m.frequency,apiUrl:url,dataset:m.dataset,license:m.license,licenseUrl:'https://opendefinition.org/licenses/cc-by/',terms:priceTerms,apiGuide:priceApiGuide,transformation:'Latest eligible row and distinct unconflicted dated observations per identical market/product/unit/source series; source package prices retained unconverted. No interpolation.'};
  try{
   const results=parseMarketPrices(JSON.parse(await bounded(url,fetcher,12000)),geo,product,now);
   return {...base,...results,source,status:results.rows.length?'retrieved':'no_records',retrievedAt:new Date(now).toISOString()};
@@ -134,7 +149,7 @@ const schemaRef=name=>({'$ref':'#/components/schemas/'+name});
 const response=(description,schema)=>({description,content:{'application/json':{schema}}});
 const errorResponse=response('Invalid parameters',{type:'object',properties:{error:{type:'string'}},required:['error']});
 const nullableString={type:['string','null']};
-export const openapi={openapi:'3.1.0',info:{title:'TrendAtlas Observatory',version:'0.5.0',description:'Evidence explorer for consumer search signals, all-merchandise annual imports, independent historical food security and selected local retail price observations. No demand forecast, inventory, famine classification, or sales claims. Synthetic demo is explicitly marked; failures remain unavailable.'},paths:{
+export const openapi={openapi:'3.1.0',info:{title:'TrendAtlas Observatory',version:'0.6.0',description:'Evidence explorer for consumer search signals, all-merchandise annual imports, independent historical food security and selected local retail price observations. No demand forecast, inventory, famine classification, or sales claims. Synthetic demo is explicitly marked; failures remain unavailable.'},paths:{
  '/api/v1/catalog':{get:{summary:'Configured pilot market and category catalog',responses:{200:response('Catalog',schemaRef('Catalog'))}}},
  '/api/v1/snapshot':{get:{summary:'Selected market search and trade context',parameters:[paramCountry,paramMode],responses:{200:response('Snapshot',schemaRef('Snapshot')),400:errorResponse}}},
  '/api/v1/export.csv':{get:{summary:'Search observations CSV export',parameters:[paramCountry,paramMode],responses:{200:{description:'Quoted CSV; formula-leading fields escaped',content:{'text/csv':{schema:{type:'string'}}}},400:errorResponse}}},
@@ -148,8 +163,8 @@ export const openapi={openapi:'3.1.0',info:{title:'TrendAtlas Observatory',versi
  Trade:{type:['object','null'],properties:{country:{type:'string'},year:{type:'string',pattern:'^[0-9]{4}$'},value:{type:'number',minimum:0},unit:{const:'current USD'},indicator:{type:'string'},signal:{const:'trade_context'}}},
  Snapshot:{type:'object',required:['schemaVersion','country','mode','retrievedAt','rows','trade','sources'],properties:{schemaVersion:{const:1},country:{type:'string'},mode:{enum:['demo','live']},retrievedAt:{type:['string','null'],format:'date-time'},rows:{type:'array',items:schemaRef('SearchObservation')},trade:schemaRef('Trade'),sources:{type:'array',items:schemaRef('Source')}}},
  FoodIndicator:{type:'object',required:['id','label','description','source','url','provider','license','unit','year','value','status','retrievedAt'],properties:{id:{enum:Object.keys(foodIndicators)},label:{type:'string'},description:{type:'string'},source:{type:'string',format:'uri'},url:{type:'string',format:'uri'},provider:{type:'string'},license:{type:'string'},unit:{const:'% of population'},year:{...nullableString,description:'Annual observation reference year; not current source retrieval date'},value:{type:['number','null'],minimum:0,maximum:100},status:{enum:['retrieved','unavailable']},retrievedAt:{type:['string','null'],format:'date-time'}}},
- PriceObservation:{type:'object',required:['marketId','market','region','productCode','product','observationDate','price','currency','packageUnit','unitType','priceType','productSource','sourceDocument'],properties:{marketId:{type:'string'},market:{type:'string'},region:nullableString,productCode:{type:'string'},product:{type:'string'},observationDate:{type:'string',format:'date'},price:{type:'number',exclusiveMinimum:0,description:'Source price for the exact reported package/unit; not normalized or converted'},currency:{enum:['KES','NGN']},packageUnit:{type:'string'},unitType:{type:'string'},priceType:{const:'Retail'},productSource:{type:'string'},sourceDocument:{type:'string'}}},
+ PriceObservation:{type:'object',required:['marketId','market','region','productCode','product','observationDate','price','currency','packageUnit','unitType','priceType','productSource','sourceDocument','observations','conflictingDates'],properties:{marketId:{type:'string'},market:{type:'string'},region:nullableString,productCode:{type:'string'},product:{type:'string'},observationDate:{type:'string',format:'date'},price:{type:'number',exclusiveMinimum:0,description:'Source price for the exact reported package/unit; not normalized or converted'},currency:{enum:['KES','NGN']},packageUnit:{type:'string'},unitType:{type:'string'},priceType:{const:'Retail'},productSource:{type:'string'},sourceDocument:{type:'string'},observations:{type:'array',minItems:1,maxItems:PRICE_WINDOW_DAYS,items:{type:'object',required:['date','price','market','region'],properties:{date:{type:'string',format:'date'},price:{type:'number',exclusiveMinimum:0},market:{type:'string'},region:nullableString}},description:'Chronological distinct reported dates in this exact series; no interpolation'},conflictingDates:{type:'array',maxItems:PRICE_WINDOW_DAYS,items:{type:'string',format:'date'},description:'Dates excluded because multiple records disagreed'}}},
  PriceSource:{type:['object','null'],required:['provider','sourceDocument','collectionFrequency','apiUrl','dataset','license','licenseUrl','terms','apiGuide','transformation'],properties:{provider:{type:'string'},sourceDocument:{type:'string'},collectionFrequency:{enum:['Monthly','Weekly']},apiUrl:{type:'string',format:'uri'},dataset:{type:'string',format:'uri'},license:{type:'string'},licenseUrl:{type:'string',format:'uri'},terms:{type:'string',format:'uri'},apiGuide:{type:'string',format:'uri'},transformation:{type:'string'}}},
- MarketPrices:{type:'object',required:['schemaVersion','country','product','window','scope','source','rows','receivedRows','rejectedRows','conflictingSeries','eligibleSeries','truncated','status','retrievedAt'],properties:{schemaVersion:{const:1},country:{type:'string'},product:{enum:Object.keys(priceProducts)},window:{type:'object',required:['from','through'],properties:{from:{type:'string',format:'date'},through:{type:'string',format:'date'}}},scope:{type:'string'},source:schemaRef('PriceSource'),rows:{type:'array',maxItems:PRICE_LIMIT,items:schemaRef('PriceObservation')},receivedRows:{type:'integer',minimum:0},rejectedRows:{type:'integer',minimum:0},conflictingSeries:{type:'integer',minimum:0},eligibleSeries:{type:'integer',minimum:0},truncated:{type:'boolean'},status:{enum:['retrieved','no_records','unavailable','not_covered']},retrievedAt:{type:['string','null'],format:'date-time'}}},
+ MarketPrices:{type:'object',required:['schemaVersion','country','product','window','scope','source','rows','receivedRows','rejectedRows','conflictingSeries','conflictingObservations','eligibleSeries','truncated','status','retrievedAt'],properties:{schemaVersion:{const:1},country:{type:'string'},product:{enum:Object.keys(priceProducts)},window:{type:'object',required:['from','through'],properties:{from:{type:'string',format:'date'},through:{type:'string',format:'date'}}},scope:{type:'string'},source:schemaRef('PriceSource'),rows:{type:'array',maxItems:PRICE_LIMIT,items:schemaRef('PriceObservation')},receivedRows:{type:'integer',minimum:0},rejectedRows:{type:'integer',minimum:0},conflictingSeries:{type:'integer',minimum:0},conflictingObservations:{type:'integer',minimum:0,description:'Count of distinct conflicting series/date pairs, including omitted latest series'},eligibleSeries:{type:'integer',minimum:0},truncated:{type:'boolean'},status:{enum:['retrieved','no_records','unavailable','not_covered']},retrievedAt:{type:['string','null'],format:'date-time'}}},
  FoodSecurity:{type:'object',required:['schemaVersion','country','mode','scope','indicators'],properties:{schemaVersion:{const:1},country:{type:'string'},mode:{const:'live'},scope:{type:'string'},indicators:{type:'array',items:schemaRef('FoodIndicator')}}}
 }}};

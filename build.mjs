@@ -1,0 +1,6 @@
+import {mkdir,readFile,writeFile,copyFile} from 'node:fs/promises';
+await mkdir('dist/server',{recursive:true});
+const types={'index.html':'text/html; charset=utf-8','style.css':'text/css; charset=utf-8','app.js':'text/javascript; charset=utf-8','gap.js':'text/javascript; charset=utf-8','history.js':'text/javascript; charset=utf-8'};
+const assets={};for(const [name,type] of Object.entries(types)){const body=await readFile('src/public/'+name,'utf8');assets['/'+name]={type,body};await copyFile('src/public/'+name,'dist/'+name)}
+const core=await readFile('src/server/index.js','utf8');
+await writeFile('dist/server/index.js',core.replace('export default {async fetch','const apiWorker = {async fetch')+'\nconst assets = '+JSON.stringify(assets)+';\nexport default {async fetch(request,env){const path=new URL(request.url).pathname;if(path.startsWith("/api/"))return apiWorker.fetch(request,env);const file=assets[path==="/"?"/index.html":path];return file?new Response(file.body,{headers:{"content-type":file.type,"x-content-type-options":"nosniff","content-security-policy":"default-src \'self\'; style-src \'self\' \'unsafe-inline\'; object-src \'none\'; base-uri \'self\'"}}):new Response("Not found",{status:404})}};\n');

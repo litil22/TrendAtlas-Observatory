@@ -335,7 +335,7 @@ const schemaRef=name=>({'$ref':'#/components/schemas/'+name});
 const response=(description,schema)=>({description,content:{'application/json':{schema}}});
 const errorResponse=response('Invalid parameters',{type:'object',properties:{error:{type:'string'}},required:['error']});
 const nullableString={type:['string','null']};
-export const openapi={openapi:'3.1.0',info:{title:'TrendAtlas Observatory',version:'1.5.0',description:'Evidence explorer for consumer search signals, all-merchandise annual imports, independent historical food security and selected local retail price observations. No demand forecast, inventory, famine classification, or sales claims. Synthetic demo is explicitly marked; failures remain unavailable.'},paths:{
+export const openapi={openapi:'3.1.0',info:{title:'TrendAtlas Observatory',version:'1.5.1',description:'Evidence explorer for consumer search signals, all-merchandise annual imports, independent historical food security and selected local retail price observations. No demand forecast, inventory, famine classification, or sales claims. Synthetic demo is explicitly marked; failures remain unavailable.'},paths:{
  '/api/v1/catalog':{get:{summary:'Configured pilot market and category catalog',responses:{200:response('Catalog',schemaRef('Catalog'))}}},
  '/api/v1/snapshot':{get:{summary:'Selected market search and trade context',parameters:[paramCountry,paramMode],responses:{200:response('Snapshot',schemaRef('Snapshot')),400:errorResponse}}},
  '/api/v1/export.csv':{get:{summary:'Search observations CSV export',parameters:[paramCountry,paramMode],responses:{200:{description:'Quoted CSV; formula-leading fields escaped',content:{'text/csv':{schema:{type:'string'}}}},400:errorResponse}}},

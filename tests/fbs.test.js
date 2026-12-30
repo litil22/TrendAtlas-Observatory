@@ -43,3 +43,8 @@ test('Decorative brand pulse and selected live-mode pulse are separate from actu
  assert.match(css,/\.source-indicator\[data-state=fetching\]::before\{animation/);
  const page=await(await worker.fetch(new Request('https://site.test/'))).text();assert.match(page,/not a claim of source freshness/);
 });
+
+test('Default real dashboard selects automatic minute checks with visible pause control; map has no auto polling',async()=>{
+ const page=await(await worker.fetch(new Request('https://site.test/'))).text(),map=await(await worker.fetch(new Request('https://site.test/map'))).text();
+ assert.match(page,/id="auto" type="checkbox" checked/);assert.match(page,/Check selected live dashboard every minute/);assert.match(page,/uncheck to pause/);assert.match(page,/provider cache at least 5 minutes/);assert.doesNotMatch(map,/id="auto"/);
+});

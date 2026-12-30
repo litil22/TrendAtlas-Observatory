@@ -72,3 +72,6 @@
 - Exact date/unit/source flag provenance; imputed, missing and negative anomalous quantities stay explicitly unavailable. Independent panel, source catalog, API/OpenAPI, research ledger/CSV and map coverage. No extrapolation or shortage inference.
 - No private raw source rows distributed; pinned public dataset, source receipts and public extractor tests. Preserve monochrome dashboard/map and separate existing sources.
 - Compact map-first monochrome workspace; title-aligned pulsating decorative red brand mark and selected-mode pulse with reduced-motion support. One-minute opt-in dashboard checks, preserved selected interaction and separate check/retrieval timestamps without increasing healthy upstream cadence.
+
+## 1.5.1
+- Enable selected public consumer dashboard minute checks by default; clear pause control and initial waiting message. First request completes before another is scheduled; source cache and backoff, no automatic map-only or frozen-source polling unchanged.

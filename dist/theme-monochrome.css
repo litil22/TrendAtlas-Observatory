@@ -93,3 +93,29 @@ body>header .brand{letter-spacing:-.65px}
 @media(min-width:901px){.hero#home{padding:24px 0;gap:36px}.hero#home .editorialConsole{padding:20px 23px}.hero#home .editorialConsole .actions{flex-wrap:nowrap}.hero#home .editorialConsole .actions button{min-width:0;font-size:12px;padding:8px 10px}.hero#home .editorialConsole .monitor{margin:8px 0}.hero#home .editorialConsole .eyebrow{font-size:10px}.hero#home .editorialConsole h2{margin:5px 0 6px}.hero#home .editorialConsole>p{margin:5px 0 9px}.hero#home .editorialConsole .notice{margin-top:7px}.hero#home .editorialHeroCopy{align-self:center}}
 #globalPanel .worldmap>h2{font-size:17px;margin:2px 0 3px;letter-spacing:-.025em}
 #globalPanel .worldmap>p{font-size:13px;margin:3px 0 12px}
+
+/* Immediate map and selected consumer feed on initial page. */
+.mapIntro{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:23px 0 14px;border-bottom:1px solid #363636}
+.mapIntro h1{font-size:clamp(30px,4vw,52px);letter-spacing:-.057em;line-height:1.03;margin:7px 0 0;font-weight:620}
+.mapIntro p{margin:0;color:#d4d4d4;font-size:13px;max-width:39ch;line-height:1.45;text-align:right}
+#globalPanel{margin-top:14px;padding:clamp(14px,1.5vw,22px)}
+#globalPanel .sectionhead h2{font-size:clamp(24px,2.6vw,32px);margin:4px 0}
+#globalPanel .worldmap-layout{grid-template-columns:minmax(0,1.8fr) minmax(255px,.9fr);align-items:start}
+#globalPanel .worldmap-map>svg{min-height:0;max-height:none}
+#globalPanel .worldmap>h2{font-size:15px;margin:2px 0}
+#globalPanel .worldmap>p{font-size:12px;margin:3px 0 9px}
+#globalPanel .worldmap-controls{gap:8px}
+.mapLiveCard{padding:13px;border:1px solid #414141;border-radius:8px;background:linear-gradient(145deg,#101010,#060606);min-width:0}
+.mapLiveCard h2{font-size:18px;line-height:1.2;margin:6px 0;color:#fff;letter-spacing:-.025em}
+.mapLiveCard .actions{gap:6px;margin:8px 0}
+.mapLiveCard .actions button{padding:7px 10px;min-height:32px;font-size:12px}
+.mapLiveCard .monitor{margin:6px 0;gap:3px}
+.mapLiveCard .monitor label{font-size:12px}
+.mapLiveCard .monitor small,.mapLiveCard #mapFeedStatus{font-size:11px;line-height:1.35}
+.mapLiveCard .notice{font-size:11px;padding:7px 9px;margin:8px 0 0}
+.mapFeedItems{margin:6px 0;padding:0;list-style:none;display:grid;gap:5px}
+.mapFeedItems:empty{display:none}
+.mapFeedItems li{font-size:12px;overflow-wrap:anywhere;border-bottom:1px solid #343434;padding:6px 0}
+.mapFeedItems li strong,.mapFeedItems li small{display:block}
+.mapFeedItems li small{font-size:10px}
+@media(max-width:800px){#globalPanel .worldmap-layout{grid-template-columns:minmax(0,1fr)}.mapIntro{align-items:start;display:block;padding-top:18px}.mapIntro p{text-align:left;margin-top:8px;max-width:none}}

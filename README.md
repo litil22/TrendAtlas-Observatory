@@ -226,3 +226,11 @@ The v1.5 presentation is map-first: compact heading, grouped controls, visible w
 ### v1.5.1 automatic dashboard checks
 
 On initial real-mode page load, the consumer minute-check control is checked by default; uncheck to pause. First check waits until the initial selected request completes. Demo, hidden and offline views pause; no overlap or bulk polling. Map-only does not poll. The selected-source server cache (at least five minutes for healthy feeds and longer on backoff), original observation/retrieval times and independent static historical evidence are unchanged. FEWS price polling remains separately opt-in.
+
+## v1.6: world population and food-energy evidence
+
+Immediate map-first workspace with actual selected consumer receipt and up to three latest returned topic headlines alongside the full global map. Default-on minute checks (pause control) keep upstream five-minute minimum cache and backoff. Missing or failed source is shown as unavailable, demo is explicitly labelled and map-only does not poll.
+
+Separate world aggregate panel follows the map: independent 2010=100 annual UN WPP population and FAOSTAT total food-energy supply series, common years 2010–2024. 2024 population 116.238734 (medium projection; 8,161,972,572 persons July 1); 2024 food energy 125.122425 (FAO E estimate, 8977034030.110001 million kcal); FAO separately published per-capita 3024.16 kcal/person/day, with its own denominator. Not a shortage score or actual intake. Red and green represent only the explicitly labelled series, not good/bad outcomes; plot ends at 2024.
+
+A separate green modeled current-year birth counter uses the exact UTC civil-year duration, WPP medium scenario projected annual births and elapsed fraction of the year. 2026 projected births 132,503,469, average ~4.20/sec; not live observed births and not population net change. Pause control, visibility pause and reduced-motion slower updates. No fabricated red food clock or projection. Read-only `/api/v1/world-pop-food` returns the attributed immutable public normalized dataset with 15 overlap years and 151 historical/projected population years. Exact source provenance and public reproduction/test guidance in tools/world-pop-food; private raw and source archives excluded.

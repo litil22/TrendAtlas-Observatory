@@ -1,0 +1,32 @@
+/* Local semantic exception to the monochrome system: green population, red food. */
+#worldPopFoodPanel{margin-top:24px;border:1px solid #454545}
+.wp-grid-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wp-card{min-width:0;padding:clamp(16px,2vw,26px);border:1px solid #454545;border-radius:10px;background:linear-gradient(145deg,#151515,#080808);overflow-wrap:anywhere}
+.wp-card h3{margin:7px 0 3px;font-size:clamp(16px,2vw,21px);color:#fff}
+.wp-index{font-size:clamp(34px,5vw,58px);font-weight:650;letter-spacing:-.045em;line-height:1.15;color:#fff;font-variant-numeric:tabular-nums}
+.wp-swatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:currentColor}
+.wp-population-swatch{color:#55cd79}.wp-food-swatch{color:#ef4545}
+.wp-population-label,.wp-food-label{color:#fff!important;font-weight:650}
+.wp-card .note{font-size:12px;line-height:1.45;margin:7px 0}
+.wp-clock{margin-top:13px;border-top:1px solid #3b3b3b;padding-top:13px}
+.wp-clock strong{display:block;font-size:clamp(22px,3vw,34px);font-variant-numeric:tabular-nums;color:#fff}
+.wp-clock button{font-size:12px;padding:7px 10px}
+.wp-chart{margin:15px 0;border:1px solid #424242;background:#080808;border-radius:10px;padding:10px;min-width:0}
+.wp-chart svg{display:block;width:100%;height:auto;max-height:340px}
+.wp-grid{stroke:#383838;stroke-width:1}.wp-axis{fill:#ccc;font-size:12px}
+.wp-line{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.wp-pop.wp-line{stroke:#55cd79}.wp-food.wp-line{stroke:#ef4545;stroke-dasharray:5 3}
+.wp-pop.wp-end{fill:#55cd79}.wp-food.wp-end{fill:#ef4545}
+.wp-legend{display:flex;flex-wrap:wrap;gap:12px 22px;font-size:12px;color:#fff;margin:12px 0}
+.wp-legend i{display:inline-block;width:20px;border-top:3px solid #55cd79;margin-right:6px;vertical-align:middle}
+.wp-legend .wp-food-key{border-color:#ef4545;border-top-style:dashed}
+#wpSourceLinks{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:600px){.wp-grid-cards{gap:8px}.wp-card{padding:12px}.wp-index{font-size:32px}.wp-card h3{font-size:15px}.wp-card .note{font-size:11px}.wp-chart{padding:4px}}
+@media(max-width:350px){.wp-grid-cards{grid-template-columns:minmax(0,1fr)}}
+
+#wpPopulationIndex,#wpBirthClock{color:#55cd79}
+#wpFoodIndex{color:#ef4545}
+.wp-pop.wp-projection{stroke-dasharray:2 3}
+
+#wpBirthClock,#wpPerCapita{white-space:nowrap}
+@media(max-width:600px){.wp-clock strong{font-size:clamp(16px,4.4vw,24px)}.wp-axis{font-size:20px}.wp-card .note{line-height:1.35}.wp-card button{padding:7px 4px;font-size:11px}}

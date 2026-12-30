@@ -1,0 +1,68 @@
+{
+  "sources": [
+    {
+      "filename": "fao-fbs-source.zip",
+      "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+      "httpStatus": "HTTP/2 200 ",
+      "bytes": 61665928,
+      "sha256": "6ffba564f0959fceb6218bb5b173cb010a6f84c8313a25270510fb64b480b16b",
+      "downloadCompletedUTC": "2026-12-30T20:47:36.870441+00:00",
+      "headers": {
+        "date": "Tue, 29 Dec 2026 16:02:18 GMT",
+        "last-modified": "Mon, 21 Dec 2026 08:57:21 GMT",
+        "etag": "\"e96949eb317423fdc2c706f4e38b5f69-8\"",
+        "content-length": "61665928",
+        "content-type": "application/x-zip-compressed"
+      }
+    },
+    {
+      "filename": "un-wpp-source.csv.gz",
+      "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz",
+      "httpStatus": "HTTP/2 200 ",
+      "bytes": 16557272,
+      "sha256": "286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc",
+      "downloadCompletedUTC": "2026-12-30T20:47:47.002408+00:00",
+      "headers": {
+        "date": "Wed, 30 Dec 2026 20:47:44 GMT",
+        "last-modified": "Fri, 13 Dec 2024 19:11:17 GMT",
+        "etag": "\"0x8DD1BA9EBFD1565\"",
+        "content-length": "16557272",
+        "content-type": "application/x-gzip"
+      }
+    },
+    {
+      "filename": "un-indicator-notes.csv",
+      "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_notes.csv",
+      "httpStatus": "HTTP/2 200 ",
+      "bytes": 4370,
+      "sha256": "c6063ba18b23e899c02bb7f9c78b6e410f25b30cb9d40b66eda032e1127bea49",
+      "downloadCompletedUTC": "2026-12-30T20:48:38.342654+00:00",
+      "headers": {
+        "date": "Wed, 30 Dec 2026 20:48:38 GMT",
+        "last-modified": "Thu, 03 Jul 2025 21:59:40 GMT",
+        "etag": "\"0x8DDBA7CE9031A02\"",
+        "content-length": "4370",
+        "content-type": "application/vnd.ms-excel"
+      }
+    },
+    {
+      "filename": "un-wpp-update-note.pdf",
+      "url": "https://population.un.org/wpp/assets/Files/WPP2024_Release-Note-rev1.pdf",
+      "httpStatus": "HTTP/2 200 ",
+      "bytes": 298705,
+      "sha256": "1c1672d2e1f2cf589f10b83e07269bf0cd0977217365d6c8e93041d90215e8dc",
+      "downloadCompletedUTC": "2026-12-30T20:48:41.822241+00:00",
+      "headers": {
+        "date": "Wed, 30 Dec 2026 20:48:40 GMT",
+        "last-modified": "Tue, 10 Feb 2026 19:12:30 GMT",
+        "etag": "\"0x8DE68D85661A72D\"",
+        "content-length": "298705",
+        "content-type": "application/pdf"
+      }
+    }
+  ],
+  "FAOBulkManifestEdition": "2026-12-21T00:00:00",
+  "FAOBulkManifestSHA256FromEarlierVerifiedEvidence": "60969d986ec4aad65fc1ba5795aab3e343e7ef2eef3e400080c6bc4a3266151b",
+  "FAOFullyScannedRows": 5337205,
+  "UNFullyScannedRows": 84360
+}

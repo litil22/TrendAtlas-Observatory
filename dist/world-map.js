@@ -31,7 +31,7 @@ function positionText(d){return d.geometry==='polygon'?'Generalized reference bo
 
 // This module never fetches market data itself. A caller can offer an explicit
 // evidence request for a configured country after onSelect, or show no coverage.
-export function mountWorldMap({root,catalog={},initialCode='IN',onSelect=()=>{},insightFor=null}){
+export function mountWorldMap({root,catalog={},initialCode='IN',onSelect=()=>{},insightFor=null,extraControls=null}){
  if(!root||typeof root.replaceChildren!=='function')throw TypeError('World map root element required');
  let selected=codeIndex.has(initialCode)?initialCode:'IN',focusCode=null,subSerial=0,subModule;
  const shell=html('section',undefined,'worldmap');
@@ -60,7 +60,7 @@ export function mountWorldMap({root,catalog={},initialCode='IN',onSelect=()=>{},
  const sub=html('details',undefined,'worldmap-subdivision');
  sub.append(html('summary','Subdivision names and codes (reference only)'));
  const subContent=html('div');subContent.setAttribute('data-role','subdivision-list');sub.append(subContent);
- controls.append(label,selectedPanel,help,sub);layout.append(mapSide,controls);
+ controls.append(label);if(extraControls)controls.append(extraControls);controls.append(selectedPanel,help,sub);layout.append(mapSide,controls);
  const caveat=html('p','Natural Earth 1:50m generalised map units and tiny-country points, v5.1.2, public domain. De facto source representation is not a statement of sovereignty, political recognition or territorial claims. Source map units without an assigned ISO code here are not separate selectable countries. Of 249 selectable ISO areas, '+mapMetadata.polygonCount+' have polygon geometry; '+mapMetadata.pointOnlyCodes.join(', ')+' are point-only; '+mapMetadata.selectorOnlyCodes.join(', ')+' are selector-only. No state/province boundaries, market points, or actual measured regional demand are implied.','worldmap-note');
  const attribution=html('p','Map source: ');const ne=html('a','Natural Earth');ne.href='https://www.naturalearthdata.com/about/terms-of-use/';ne.rel='noopener';ne.target='_blank';const iso=html('a','ISO 3166 codes');iso.href='https://www.iso.org/iso-3166-country-codes.html';iso.rel='noopener';iso.target='_blank';attribution.append(ne,document.createTextNode(' · '),iso);attribution.className='worldmap-note';
  shell.append(intro,layout,caveat,attribution);root.replaceChildren(shell);

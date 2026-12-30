@@ -75,3 +75,8 @@
 
 ## 1.5.1
 - Enable selected public consumer dashboard minute checks by default; clear pause control and initial waiting message. First request completes before another is scheduled; source cache and backoff, no automatic map-only or frozen-source polling unchanged.
+
+## 1.6.0
+- Immediate map-first layout and selected public feed receipt/topic card; initial real mode and default-on selected minute checks preserved.
+- Separate world aggregate source-backed population and food energy annual index comparison, 2010=100 through 2024 with historical/estimate/projection status and native source units, accessible table and JSON API.
+- Locally modeled UTC birth counter from current year's published medium projection, explicit average not real-time observed births, pause and visibility/reduced-motion support. Static food estimate, no extrapolation or shortages.

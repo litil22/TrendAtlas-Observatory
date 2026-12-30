@@ -1,0 +1,6 @@
+{
+  "source": "TrendAtlas Observatory v0.8.0 src/server/index.js countries export; exact country labels only",
+  "countries": {
+    "IN": "India", "US": "United States", "GB": "United Kingdom", "DE": "Germany", "JP": "Japan", "AU": "Australia", "BR": "Brazil", "CA": "Canada", "SG": "Singapore", "AE": "United Arab Emirates", "ZA": "South Africa", "MX": "Mexico", "FR": "France", "ES": "Spain", "IT": "Italy", "NL": "Netherlands", "TW": "Taiwan", "HK": "Hong Kong", "ID": "Indonesia", "MY": "Malaysia", "PH": "Philippines", "TH": "Thailand", "VN": "Vietnam", "NZ": "New Zealand", "KE": "Kenya", "NG": "Nigeria", "AR": "Argentina", "CL": "Chile", "BE": "Belgium", "IE": "Ireland", "RO": "Romania"
+  }
+}

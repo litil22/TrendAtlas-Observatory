@@ -1,4 +1,8 @@
 # Changelog
+## 1.0.0
+- Add separate CC BY 3.0 IGO WFP Bangladesh/Nepal historical retail snapshot: 659 actual native KG observations and 223 exact market/subtype histories. Wheat flour remains separate from grain.
+- Add separate USDA WASDE report 678 marketing-year balances: 15 countries, 78 balances and 468 original metrics, exact unflagged/estimate/projection flags and milled rice basis.
+- Seven-source research explorer, 36-area union, exact source value-text CSV/JSON, independent static panels/APIs/OpenAPI, extractors and tests. No live refresh or composite shortage/demand inference.
 ## 0.9.0
 - Add independent country/commodity research workspace spanning five separate source evidence types, provenance, dates, coverage and age/missing indicators; no composite scoring.
 - Export exact displayed JSON/CSV with one shared formula-prefix mitigation helper. Public JSON and CSV API/OpenAPI documented.

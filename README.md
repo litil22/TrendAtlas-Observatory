@@ -150,3 +150,21 @@ API endpoints (each request assembles evidence from the current cached/eligible 
 /api/v1/evidence.csv?country=NG&commodity=rice
 ```
 API responses carry source links, exact units, reference period, source access/revision and assembly time, source flags and coverage; the CSV carries per-section status even if there are no observation rows. All source data retains its original license/terms. The existing source-specific APIs and research datasets remain independent and accessible.
+
+### WFP retail history and USDA WASDE report vintage (v1.0)
+
+The research workspace now has seven distinct source sections across a **36-area selection union**. Source coverage remains independent: 31 configured search/trade/food-security areas, 5 FEWS NET countries with 10 verified retail pairs, 18 FAOSTAT historical production countries, 2 additional WFP historical retail countries and 15 individually reported WASDE countries. Research commodity choices distinguish maize/corn, rice, wheat grain, **wheat flour**, and bread. Missing source coverage is never substituted. Both added sources are frozen included snapshots, not live; no additional runtime upstream calls.
+
+**WFP/HDX:** Bangladesh and Nepal actual retail observations, acquired 2026-12-30T19:23:39.308783+00:00, fixed source window 2026-08-18 through 2026-11-15. 659 exact native observations and 223 individual market/product series. Coarse and medium-grain rice are separate; wheat flour is **not wheat grain**. Native BDT/NPR per KG price, original decimal text, exact market, district/region, product ID, subtype, dates and actual retail flag retained. [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/) with [Bangladesh](https://data.humdata.org/dataset/wfp-food-prices-for-bangladesh) and [Nepal](https://data.humdata.org/dataset/wfp-food-prices-for-nepal) attribution. Source hashes and extraction instructions in `tools/wfp/README.md`. Older than 60 days is marked; no USD conversions or cross-source, currency or subtype averages.
+
+**USDA WASDE:** Report 678, released December 10, 2026; acquired December 30, 2026 19:22:37 UTC. 15 individually reported countries, 26 country/grain pairs, 78 three-period marketing-year balances, 468 original numeric metrics. Six fields: beginning stocks, production, imports, total domestic use, exports, ending stocks. 2024/25 blank original flag is unflagged (not asserted final), 2025/26 Est., 2026/27 Proj. Exact metric labels and original decimal text, including reported zero, retained. Original Million Metric Tons on local marketing-year basis. WASDE rice is **milled basis**, separate from FAOSTAT historical primary rice paddy production and WFP retail variants; no cross-source mixed metrics or shortages. Marketing-year stocks are not live retail inventory; domestic use is not observed customer demand. No regional aggregate substitution. Selected federal-government numerical facts only, [USDA rights information](https://www.nal.usda.gov/web-policies-and-important-links), no claim to third-party rights or endorsement. See `tools/wasde/README.md` for original source/report links, hashes and validation.
+
+```text
+/api/v1/wfp-prices?country=BD&product=wheat_flour
+/api/v1/wfp-prices?country=NP&product=rice
+/api/v1/wasde?country=IN&product=rice
+/api/v1/evidence?country=BD&commodity=wheat_flour
+/api/v1/evidence.csv?country=IN&commodity=rice
+```
+
+Source panels, API schemas and exports retain separate source access/reference dates, original value texts, units and provenance. CSV sourceValue preserves exact WFP/USDA text; flag preserves actual retail, estimate/projection or blank original marking, with status explaining meaning. Missing is never zero, projection is never measured actual.

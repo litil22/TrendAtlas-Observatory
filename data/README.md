@@ -26,3 +26,9 @@ npm test
 The extractor reads a bounded ZIP and streams the CSV; it has no network access. For a future release, verify the source revision and coverage first, use the actual acquisition date and final covered reference year, review changes in flag coverage, refresh documented hash and tests, and publish a new artifact. Historical source metadata must not be relabeled as live or continually refreshed without acquiring a new official source release.
 
 Citation: FAO. 2025. FAOSTAT: Crops and livestock products (QCL). Accessed on 30 December 2026. https://data.fao.org/catalog/iso/d24a448b-3b62-4c09-8c1d-4a39bb599876. Licence: CC-BY-4.0.
+
+# WFP and USDA source snapshots (v1.0)
+
+- `wfp-prices-2026-12.json`: WFP Food Prices via HDX, CC BY 3.0 IGO, acquired 2026-12-30, fixed source window ending 2026-11-15, 659 actual KG observations. Source data retains exact native values and provenance; wheat flour is separate from grain. See `tools/wfp/README.md`.
+- `wasde-2026-12.json`: USDA WASDE report 678, 2026-12-10 release, acquired 2026-12-30T19:22:37Z; selected publicly published federal-government numerical facts, exact labels/flags and Million Metric Tons marketing-year values. No claim to third-party rights; see `tools/wasde/README.md`.
+- Neither data file is covered by application MIT code license. Source-specific license/rights attribution applies; complete original CSVs not included. Fixed independent snapshots, not interchangeable with FEWS NET or FAOSTAT, not live.

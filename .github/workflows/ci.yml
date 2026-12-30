@@ -16,4 +16,6 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: python3 tools/test_extract_production.py
+      - run: python3 tools/wfp/test_extract.py
+      - run: python3 tools/wasde/test_extract_wasde.py
       - run: node --check dist/server/index.js && node --check dist/app.js

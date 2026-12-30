@@ -14,6 +14,7 @@ These are goals, not claims of completed integrations or partnerships.
 - Keep unavailable metrics visibly unavailable. Support secure, authorized aggregate uploads; no invented data or personal data.
 
 ## Institutional food-security evidence
+- Review and refresh WFP snapshots and USDA WASDE report vintages independently, with explicit licensed coverage and source flags. Do not conflate USDA milled balances, FAOSTAT paddy production or retail prices.
 - Refresh the attributed FAOSTAT production snapshot only after a new verified release; consider independently licensed product-level trade and food-balance data without treating production as availability.
 - Expand the five-country FEWS NET retail-price pilot only after checking each source document, usage terms, currency/unit codes and actual date coverage. Seek separately authorized supply, household and stock data; regional price levels are not stock or scarcity measurements.
 - Consult recognized current IPC and WFP assessment resources, without unauthorized redistribution or inferred crisis classification.

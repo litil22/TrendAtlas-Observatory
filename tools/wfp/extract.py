@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded, deterministic WFP/HDX retail-price snapshot for two pilot countries."""
+"""Bounded, deterministic WFP/HDX retail-price snapshot for selected pilot countries."""
 import argparse
 import csv
 import hashlib
@@ -19,6 +19,7 @@ LICENSE_URL = 'https://creativecommons.org/licenses/by/3.0/igo/'
 COUNTRIES = {
     'BD': ('Bangladesh','BGD','wfp-food-prices-for-bangladesh','966ab7ac-56d6-4dac-8eba-dfe815d59a52'),
     'NP': ('Nepal','NPL','wfp-food-prices-for-nepal','10bae3d7-82bf-4caf-a216-5fb4a8ff6e43'),
+    'AF': ('Afghanistan','AFG','wfp-food-prices-for-afghanistan','03e6ce5d-03a2-4e60-8d04-afa39c5972f4'),
 }
 FIELDS = ('date','admin1','admin2','market','market_id','latitude','longitude','category','commodity','commodity_id','unit','priceflag','pricetype','currency','price','usdprice')
 
@@ -158,9 +159,10 @@ def extract(data, as_of):
             'rows':[result[key] for key in sorted(result)]}
 
 
-def build(retrieved):
+def build(retrieved, codes=None):
     countries={}
-    for code,(country,iso3,slug,resource_id) in COUNTRIES.items():
+    for code in codes or COUNTRIES:
+        country,iso3,slug,resource_id=COUNTRIES[code]
         metadata_url=f'https://data.humdata.org/api/3/action/package_show?id={slug}'
         meta=json.loads(fetch(metadata_url,META_CAP))
         resource=verify_metadata(meta,slug,resource_id)
@@ -169,7 +171,7 @@ def build(retrieved):
             raise SourceError('download size differs from metadata; retry with new metadata')
         current=extract(data,retrieved.date())
         current.update(country=country,iso3=iso3,datasetUrl=f'https://data.humdata.org/dataset/{slug}',resourceId=resource_id,
-                       resourceUrl=resource['url'],metadataModified=resource.get('last_modified'),bytes=len(data),sha256=hashlib.sha256(data).hexdigest())
+                       resourceUrl=resource['url'],retrievedAt=retrieved.isoformat(),metadataModified=resource.get('last_modified'),bytes=len(data),sha256=hashlib.sha256(data).hexdigest())
         countries[code]=current
     return {'schemaVersion':1,'source':'WFP - World Food Programme via UN OCHA Humanitarian Data Exchange (HDX)',
             'sourceGuide':'https://hdx-hapi.readthedocs.io/en/latest/data_usage_guides/food_security_nutrition_and_poverty/#food-prices-market-monitor',
@@ -182,8 +184,9 @@ def build(retrieved):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',required=True,help='New JSON file path')
+    parser.add_argument('--country',choices=COUNTRIES,action='append',help='Restrict to selected country code; repeat to select multiple; default all three')
     args=parser.parse_args()
-    result=build(datetime.now(timezone.utc))
+    result=build(datetime.now(timezone.utc),args.country)
     with open(args.output,'x',encoding='utf-8') as out:
         json.dump(result,out,ensure_ascii=False,indent=2,allow_nan=False)
         out.write('\n')

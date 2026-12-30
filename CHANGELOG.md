@@ -44,3 +44,10 @@
 - Added selected FEWS NET opt-in per-minute eligibility checking, manual refresh and bounded hourly healthy requests, exponential failure backoff, offline/hidden pause, cached-source timestamps and explicit old observation semantics.
 - Independent optional localhost-only model-review prototype selects IDs of verified WASDE metrics; disabled by default, no real provider call or public keys.
 - Verified 92 Node tests, 24 Python extraction tests, standalone and integrated Chromium desktop/mobile tests, and actual selected live FEWS source response.
+
+## 1.2.0
+
+- Real public website data enabled on initial load, explicit demo toggle only, no fictional fallback on failed source.
+- Lazy 11-country admin1 boundary reference, 292 source shapes, legacy Nepal opt-in and duplicate-code warnings; no regional measurement joins.
+- Afghanistan 201 dated/stale WFP price observations; exact native currency, subtype and source region filtering. 37 research areas, 860 WFP observations across three countries, per-country access timestamps.
+- News ingestion unavailable; independent source links only.

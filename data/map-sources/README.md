@@ -11,3 +11,9 @@ python3 tools/build_world_map.py
 python3 tools/build_subdivision_names.py
 npm run build
 ```
+
+## Admin-1 reference pilot
+
+Natural Earth official [10m admin-1 states/provinces](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), version 5.1.1, 2022 archive; public domain, beta, generalized source de facto boundaries. Original official download https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_1_states_provinces.zip ; SHA256 efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05 ; 14,909,524 bytes. Raw archive deliberately not bundled; download separately to data/map-sources/ne_10m_admin_1_states_provinces.zip and verify SHA. Build-only pinned dependency: python3 -m pip install --no-deps -r tools/admin1-requirements-build.txt ; python3 tools/build_admin1.py ; npm run build ; npm test. Offline CI checks generated country hashes/counts/geometry and caveats, no remote download. The generator verifies raw archive digest/version and uses separately licensed ISO data for code-presence flags only.
+
+11 countries, 292 source shapes: IN36, AF34 (32 distinct codes; AF-PAR and AF-URU duplicate; AF-DAY/PAN absent), BD7 (incomplete current divisions), NP14 historical zones (explicit opt-in, not current provinces), US51, CA13, BR27, JP47, DE16, NG37, SS10. No regional data join or inferred measurements.

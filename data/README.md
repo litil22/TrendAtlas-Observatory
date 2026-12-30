@@ -29,7 +29,7 @@ Citation: FAO. 2025. FAOSTAT: Crops and livestock products (QCL). Accessed on 30
 
 # WFP and USDA source snapshots (v1.0)
 
-- `wfp-prices-2026-12.json`: WFP Food Prices via HDX, CC BY 3.0 IGO, acquired 2026-12-30, fixed source window ending 2026-11-15, 659 actual KG observations. Source data retains exact native values and provenance; wheat flour is separate from grain. See `tools/wfp/README.md`.
+- `wfp-prices-2026-12.json`: WFP Food Prices via HDX, CC BY 3.0 IGO, acquired 2026-12-30, fixed source window ending 2026-11-15, 659 original BD/NP actual KG observations; v1.2 merged snapshot contains 860 including AF 201 dated May 15, 2026. Source data retains exact native values and provenance; wheat flour is separate from grain. See `tools/wfp/README.md`.
 - `wasde-2026-12.json`: USDA WASDE report 678, 2026-12-10 release, acquired 2026-12-30T19:22:37Z; selected publicly published federal-government numerical facts, exact labels/flags and Million Metric Tons marketing-year values. No claim to third-party rights; see `tools/wasde/README.md`.
 - Neither data file is covered by application MIT code license. Source-specific license/rights attribution applies; complete original CSVs not included. Fixed independent snapshots, not interchangeable with FEWS NET or FAOSTAT, not live.
 

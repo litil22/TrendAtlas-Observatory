@@ -5,3 +5,5 @@ node_modules/
 
 __pycache__/
 *.pyc
+
+/data/map-sources/ne_10m_admin_1_states_provinces.zip

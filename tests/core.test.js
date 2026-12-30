@@ -42,7 +42,7 @@ const foodPayload=(id=foodID,value=9.8,year='2024',country='IND')=>[{},[{country
 test('food annual context valid percentage and year, including zero',()=>{assert.deepEqual(parseFood(foodPayload(),'IN',foodID,now),{year:'2024',value:9.8,unit:'% of population'});assert.equal(parseFood(foodPayload(foodID,0,'2026'),'IN',foodID,now).value,0)});
 test('food context rejects invalid, null, future and incompatible geography/indicator',()=>{for(const body of [foodPayload(foodID,101),foodPayload(foodID,null),foodPayload(foodID,-1),foodPayload(foodID,23,'2027'),foodPayload(foodID,23,'2024','USA'),foodPayload('SN.ITK.MSFI.ZS')])assert.throws(()=>parseFood(body,'IN',foodID,now))});
 test('food only fixed provider calls, independent unavailable null, no demo crisis data',async()=>{const calls=[];const d=await foodSecurity('IN',async u=>{calls.push(u);return u.includes(foodID)?new Response(JSON.stringify(foodPayload())):new Response('bad',{status:503})},now);assert.equal(d.mode,'live');assert.equal(d.indicators.length,2);assert.equal(d.indicators[0].value,9.8);assert.equal(d.indicators[1].value,null);assert.equal(d.indicators[1].year,null);assert.equal(d.indicators[1].retrievedAt,null);assert.ok(calls.every(u=>u.startsWith('https://api.worldbank.org/v2/country/IND/indicator/')));assert.ok(!demo('IN').foodSecurity)});
-test('food endpoint validates country and OpenAPI describes actual routes, types and year',async()=>{assert.equal((await worker.fetch(req('food-security?country=bad'))).status,400);const r=await worker.fetch(req('openapi.json'));assert.equal(r.status,200);const doc=await r.json();assert.equal(doc.openapi,'3.1.0');for(const path of ['/api/v1/catalog','/api/v1/snapshot','/api/v1/export.csv','/api/v1/food-security'])assert.ok(doc.paths[path]);assert.equal(doc.components.schemas.FoodIndicator.properties.value.maximum,100);assert.deepEqual(Object.keys(foodIndicators),doc.components.schemas.FoodIndicator.properties.id.enum);assert.equal(openapi.info.version,'1.1.0')});
+test('food endpoint validates country and OpenAPI describes actual routes, types and year',async()=>{assert.equal((await worker.fetch(req('food-security?country=bad'))).status,400);const r=await worker.fetch(req('openapi.json'));assert.equal(r.status,200);const doc=await r.json();assert.equal(doc.openapi,'3.1.0');for(const path of ['/api/v1/catalog','/api/v1/snapshot','/api/v1/export.csv','/api/v1/food-security'])assert.ok(doc.paths[path]);assert.equal(doc.components.schemas.FoodIndicator.properties.value.maximum,100);assert.deepEqual(Object.keys(foodIndicators),doc.components.schemas.FoodIndicator.properties.id.enum);assert.equal(openapi.info.version,'1.2.0')});
 
 import {priceMarkets,priceProducts,priceWindow,priceURL,parseMarketPrices,marketPrices} from '../src/server/index.js';
 const priceFixture=(overrides={})=>({country:'Kenya',fnid:'KE0000M012',market:'Example market',admin_1:'Example region',cpcv2:'P23130AA',product:'Maize Meal',source_document:priceMarkets.KE.sourceDocument,period_date:'2026-11-30',price_type:'Retail',product_source:'Local',unit:'2_kg',unit_type:'Weight',currency:'KES',value:123.45,...overrides});
@@ -228,7 +228,7 @@ test('uncovered product pairs never fetch irrelevant providers; unavailable sour
 });
 test('evidence routes validate parameters, expose real bundle, export status-only rows and catalog schema',async()=>{
  for(const path of ['evidence?country=__proto__&commodity=rice','evidence.csv?country=IN&commodity=invalid'])assert.equal((await worker.fetch(req(path))).status,400);
- const cat=await(await worker.fetch(req('catalog'))).json();assert.deepEqual(cat.evidence,evidenceCatalog);assert.equal(Object.keys(cat.evidence.countries).length,36);
+ const cat=await(await worker.fetch(req('catalog'))).json();assert.deepEqual(cat.evidence,evidenceCatalog);assert.equal(Object.keys(cat.evidence.countries).length,37);
  const {default:w}=await import('../dist/server/index.js');const old=globalThis.fetch;let calls=[];
  globalThis.fetch=async url=>{calls.push(String(url));return new Response('[]')};
  try{
@@ -259,7 +259,7 @@ test('WFP exact country/product snapshot preserves all 659 original native retai
 });
 test('WFP explicitly distinguishes wheat flour, rice subtypes, fixed release date and older threshold',()=>{
  assert.equal(supportedWFPPair('BD','wheat'),false);assert.equal(supportedWFPPair('NP','wheat_flour'),true);
- assert.equal(wfpPrices('IN','rice',now).status,'not_covered');assert.throws(()=>wfpPrices('BD','wheat',now));
+ assert.equal(wfpPrices('IN','rice',now).status,'not_covered');assert.equal(wfpPrices('BD','wheat',now).status,'not_covered');
  const future=wfpPrices('NP','rice',Date.parse('2027-02-15T00:00:00Z'));assert.ok(future.rows.every(r=>r.status==='older_than_snapshot_threshold'));assert.deepEqual(future.window,{from:'2026-08-18',through:'2026-11-15'});
  assert.deepEqual([...new Set(future.rows.map(r=>r.product))].sort(),['Rice (coarse)','Rice (medium grain)']);
 });
@@ -298,9 +298,41 @@ test('new static APIs, integrated browser asset and OpenAPI expose exact distinc
    const r=await w.fetch(req(route));assert.equal(r.status,200);assert.equal((await r.json()).status,expected);
   }
   const r=await w.fetch(req('evidence?country=NP&commodity=rice'));assert.equal(r.status,200);assert.equal(sectionOf(await r.json(),'wfp').records.length,50);assert.deepEqual(calls,[]);
-  for(const route of ['wfp-prices?country=__proto__&product=rice','wfp-prices?country=BD&product=wheat','wasde?country=IN&product=wheat_flour'])assert.equal((await w.fetch(req(route))).status,400);
+  for(const route of ['wfp-prices?country=__proto__&product=rice','wfp-prices?country=BD&product=invalid','wasde?country=IN&product=wheat_flour'])assert.equal((await w.fetch(req(route))).status,400);
  }finally{globalThis.fetch=old}
- const cat=await(await w.fetch(req('catalog'))).json();assert.deepEqual(cat.wfp,wfpCatalog);assert.deepEqual(cat.wasde,wasdeCatalog);assert.equal(Object.keys(cat.evidence.countries).length,36);assert.equal(cat.marketPrices.countries.length,5);
+ const cat=await(await w.fetch(req('catalog'))).json();assert.deepEqual(cat.wfp,wfpCatalog);assert.deepEqual(cat.wasde,wasdeCatalog);assert.equal(Object.keys(cat.evidence.countries).length,37);assert.equal(cat.marketPrices.countries.length,5);
  assert.ok(openapi.paths['/api/v1/wfp-prices']);assert.ok(openapi.paths['/api/v1/wasde']);assert.equal(openapi.components.schemas.CrossEvidence.properties.sections.maxItems,7);
  const page=await(await w.fetch(new Request('https://example.test/'))).text();assert.match(page,/id="wfpCountry"/);assert.match(page,/id="wasdeCountry"/);assert.match(page,/ESTIMATES \/ PROJECTIONS/);
+});
+
+test('Afghanistan exact 201 actual retail rows preserve stale reference date, subtype, region and individual retrieval time',()=>{
+ const source=wfpSnapshot.countries.AF;
+ const mapping={rice:['145','247'],wheat:['84'],wheat_flour:['178','800'],bread:['55']};
+ let count=0;
+ for(const [product,ids] of Object.entries(mapping)){
+  const data=wfpPrices('AF',product,now);
+  const exact=source.rows.filter(r=>ids.includes(r.commodity_id));
+  const tuples=data.rows.flatMap(r=>r.observations.map(o=>JSON.stringify([r.marketId,r.productCode,r.product,r.currency,r.packageUnit,o.date,o.sourcePrice,o.market,o.region,o.district]))).sort();
+  const expected=exact.map(r=>JSON.stringify([r.market_id,r.commodity_id,r.commodity,r.currency,r.unit,r.date,r.price,r.market,r.admin1,r.admin2])).sort();
+  assert.deepEqual(tuples,expected);count+=data.sourceObservationCount;
+  assert.equal(data.source.sourceAccessDate,source.retrievedAt);
+  assert.deepEqual(data.window,{from:'2026-02-15',through:'2026-05-15'});
+  assert.ok(data.rows.every(r=>r.currency==='AFN'&&r.packageUnit==='KG'&&r.observationDate==='2026-05-15'&&r.status==='older_than_snapshot_threshold'&&r.referenceAgeDays===229&&r.productCode!=='58'));
+  assert.equal(new Set(data.rows.map(r=>r.region)).size,product==='wheat'?31:34);
+ }
+ assert.equal(count,201);
+ assert.deepEqual(wfpCatalog.countries.AF.products,['rice','wheat_flour','wheat','bread']);
+ assert.notEqual(wfpCatalog.countries.AF.sourceAccessDate,wfpCatalog.countries.BD.sourceAccessDate);
+ assert.equal(wfpPrices('BD','wheat',now).status,'not_covered');
+ assert.equal(wfpPrices('NP','bread',now).status,'not_covered');
+});
+test('AF evidence does not query unconfigured consumer or FEWS services and never maps historical price to provincial total',async()=>{
+ const old=globalThis.fetch;let calls=[];
+ globalThis.fetch=async url=>{calls.push(String(url));throw Error('unexpected external request')};
+ try{
+  const r=await worker.fetch(req('evidence?country=AF&commodity=wheat'));assert.equal(r.status,200);
+  const data=await r.json();const section=sectionOf(data,'wfp');
+  assert.equal(section.status,'older_observations');assert.equal(section.records.length,31);assert.ok(section.records.every(x=>x.flag==='actual'&&x.productCode==='84'&&x.referencePeriod==='2026-05-15'&&x.unit==='AFN per KG'));
+  assert.equal(sectionOf(data,'search').status,'not_covered');assert.deepEqual(calls,[]);
+ }finally{globalThis.fetch=old}
 });

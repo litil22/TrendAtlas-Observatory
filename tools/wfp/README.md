@@ -14,4 +14,10 @@ python3 tools/wfp/extract.py --output /path/to/new-wfp-snapshot.json
 python3 tools/wfp/test_extract.py
 ```
 
-Shipped derived JSON data/wfp-prices-2026-12.json SHA-256 913a585bbbab16ff3266d8e3e7b04c58b8eb38d3bac63bea6589d7ecefcbe2f9. Original full CSVs are not packaged. No customer demand, retail stock, shortage or crisis classification.
+Original BD/NP snapshot data/wfp-source-snapshots/bd-np.json SHA-256 913a585bbbab16ff3266d8e3e7b04c58b8eb38d3bac63bea6589d7ecefcbe2f9. Original full CSVs are not packaged. No customer demand, retail stock, shortage or crisis classification.
+
+## Afghanistan extension
+
+Official [AF dataset](https://data.humdata.org/dataset/wfp-food-prices-for-afghanistan), resource 03e6ce5d-03a2-4e60-8d04-afa39c5972f4, retrieved 2026-12-30T19:44:09.592518+00:00. Original individual derived snapshot data/wfp-source-snapshots/af.json hash bb1703794f74adbce986d298e1df404bdf8697afc477e8f594c65131c860bb0c. All 201 rows observed 2026-05-15, fixed window Feb15–May15, 34 original source province labels. 31 wheat grain series, 34 each flour low/high, rice low/high, bread. Native AFN/KG, stale beyond 60 days. Original source details and hashes in individual artifact. No geographic boundary join or regional aggregation. Merged data/wfp-prices-2026-12.json hash 9578b18f61af3dc64a64fc09d3742cf2df73ae9e355c6c67b916c49c4c9beebe, 860 observed records. Independent country retrieval time retained; top-level earliest retrieval only.
+
+Run: python3 tools/wfp/extract.py --country AF --output /path/new-af.json ; python3 tools/wfp/merge_snapshots.py data/wfp-source-snapshots/bd-np.json data/wfp-source-snapshots/af.json --output /path/new-merge.json ; python3 tools/wfp/test_merge.py. Assembly time changes on regeneration; observations and original country access timestamps remain exact.

@@ -8,7 +8,7 @@ export function configuredCoverage(catalog,code){
  if(!Object.hasOwn(worldMapData,code))return [];
  const has=(obj,key)=>obj!=null&&Object.hasOwn(obj,key);
  const labels=[];
- if(has(catalog?.countries,code))labels.push('Consumer search, annual imports and food-security context');
+ if(!catalog?.consumerCountries&&has(catalog?.countries,code))labels.push('Consumer search, annual imports and food-security context');else if(has(catalog?.consumerCountries,code)){const meta=catalog?.consumerCoverage?.areas?.[code];labels.push('Consumer search RSS'+(meta?.feedVerification==='sample-verified'?' (sample verified, not current guarantee)':meta&&!meta.existingConfigured?' (selector-listed, endpoint not sampled in audit)':''));}if(catalog?.consumerCountries&&has(catalog?.countries,code))labels.push('Live annual imports and food-security context');
  if(has(catalog?.wdi?.areas,code)){const n=catalog.wdi.areas[code].reported;labels.push('Historical WDI annual context ('+n+'/3 reported indicators; frozen snapshot)')}
  if(has(catalog?.marketPrices?.markets,code))labels.push('FEWS NET retail-price pilot');
  if(has(catalog?.production?.countries,code))labels.push('Historical crop-production snapshot');
@@ -30,7 +30,7 @@ function positionText(d){return d.geometry==='polygon'?'Generalized reference bo
 
 // This module never fetches market data itself. A caller can offer an explicit
 // evidence request for a configured country after onSelect, or show no coverage.
-export function mountWorldMap({root,catalog={},initialCode='IN',onSelect=()=>{}}){
+export function mountWorldMap({root,catalog={},initialCode='IN',onSelect=()=>{},insightFor=null}){
  if(!root||typeof root.replaceChildren!=='function')throw TypeError('World map root element required');
  let selected=codeIndex.has(initialCode)?initialCode:'IN',focusCode=null,subSerial=0,subModule;
  const shell=html('section',undefined,'worldmap');
@@ -66,7 +66,7 @@ export function mountWorldMap({root,catalog={},initialCode='IN',onSelect=()=>{}}
  const groups=new Map(),pointGroups=new Map(),mapped=mapCountries.filter(x=>x.geometry!=='selector-only').map(x=>x.code);
  function showPreview(code,prefix='Inspecting'){
   const d=describeCountry(catalog,code);
-  preview.textContent=prefix+': '+d.name+' ('+d.code+') · '+(d.sources.length?'evidence configured':'coverage unavailable')+' · '+positionText(d)+'.';
+  preview.textContent=prefix+': '+d.name+' ('+d.code+') · '+(d.sources.length?'evidence configured':'coverage unavailable')+' · '+positionText(d)+'.'+(typeof insightFor==='function'?' '+insightFor(code):'');
  }
  function syncSelection(){
   select.value=selected;

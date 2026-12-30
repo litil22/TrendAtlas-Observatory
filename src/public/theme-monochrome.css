@@ -1,0 +1,46 @@
+/* User-selected monochrome visual system. Only the brand mark and the two
+   explicitly labeled highest/lowest historical crop marker dots use color. */
+:root{color-scheme:dark;--bg:#000;--panel:#0d0d0d;--border:#5c5c5c;--ink:#fff;--muted:#c7c7c7;--accent:#fff;--blue:#eee;--warn:#ddd;--editorial-line:#424242}
+html,body,body.map-page{background:#000;color:#fff}
+body>header,.map-page .map-header{background:#000;border-color:#494949}
+body>header .brand,.map-page .map-header .brand{color:#f03a3e}
+body>header .brand .accent,.map-page .map-header .brand .accent{color:#fff}
+body>header .brand .logo,.map-page .map-header .brand .logo{color:#f03a3e;font-size:17px}
+body>header .brand small,.map-page .map-header .brand small{color:#c7c7c7}
+.hero#home h1,.hero#home h1 .accent,.accent,h1,h2,h3{color:#fff}
+.panel,.metrics article,.editorialConsole,.editorialIntro article,.editorialSources article,.editorialPrivacy,.map-glass,.worldmap-selected,.admin1-selected,.admin1-status,.marketbrief,.evidencecard{background:linear-gradient(145deg,#121212,#080808);border-color:#5c5c5c;color:#fff}
+a,.editorialNav a,.editorialMobileNav a,.editorialFooter a,.worldmap a{color:#fff}
+.eyebrow,.map-note,.note,.pricedetail,small,label,.worldmap-note,.admin1-note,.editorialHeroSmall{color:#c7c7c7}
+button,.editorialPrimary,#live[aria-pressed=true],#demo[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+button.secondary,.map-nav-link,.map-toolbar button,.admin1-button,.jumpNav a,.mapQuickLinks a,select,input,.editorialMobileNav summary{background:linear-gradient(145deg,#171717,#090909);color:#fff;border-color:#737373}
+#live[aria-pressed=false],#demo[aria-pressed=false]{background:#0c0c0c;color:#fff;border-color:#747474}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.status,.tag,.source-indicator{background:#131313;color:#fff;border-color:#686868}
+.source-indicator::before,.source-indicator[data-state=neutral]::before{background:#8a8a8a;box-shadow:none}
+.source-indicator[data-state=retrieved]::before{background:#fff;box-shadow:none}
+.source-indicator[data-state=partial]::before,.source-indicator[data-state=unavailable]::before,.source-indicator[data-state=error]::before{background:#a9a9a9;box-shadow:none}
+.source-indicator[data-state=fetching]::before{background:#dedede;box-shadow:none}
+.notice,.editorialConsole .notice{background:#121212;border-color:#a8a8a8;color:#fff}
+.worldmap{--wm-border:#747474;--wm-ink:#fff;--wm-muted:#c7c7c7;--wm-ocean:#050505;--wm-accent:#fff}
+.worldmap-map,.admin1-mapwrap{background:#050505;border-color:#777}
+.worldmap-ocean,.admin1-ocean{fill:#050505}
+.worldmap-other{fill:#292929;stroke:#666}
+.worldmap-area{stroke:#111}
+.worldmap-area.has-evidence{fill:#8a8a8a}
+.worldmap-area.no-evidence{fill:#383838}
+.worldmap-area:hover,.worldmap-area:focus-visible,.worldmap-area.is-selected{fill:#dedede!important;stroke:#fff}
+.worldmap-pointgroup.has-evidence,.worldmap-area.has-evidence>.worldmap-point{fill:#a9a9a9}
+.worldmap-pointgroup.no-evidence,.worldmap-area.no-evidence>.worldmap-point{fill:#464646}
+.worldmap-pointgroup:hover,.worldmap-pointgroup.is-selected{fill:#fff;stroke:#fff}
+.legend-configured{background:#8a8a8a}.legend-unavailable{background:#383838}.legend-selected{background:#dedede}.legend-point{background:#a9a9a9}
+.worldmap-preview,.worldmap-selected strong,.worldmap-subdivision summary,.admin1-preview{color:#fff}
+.admin1-region{fill:#858585;stroke:#111}.admin1-region:hover,.admin1-region:focus-visible,.admin1-region.is-selected{fill:#dedede;stroke:#fff}
+.crop-high strong,.crop-low strong,.crop-result span{color:#fff}
+.crop-high::before{background:#55cd79}
+.crop-low::before{background:#ef4545}
+.track{background:#323232}.track i{background:linear-gradient(90deg,#989898,#fff)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0s!important;transition-duration:0s!important}}
+.map-page .worldmap-ocean{fill:#050505}
+.map-page .worldmap-area.has-evidence{fill:#8a8a8a}
+.map-page .worldmap-area.no-evidence{fill:#383838}
+.map-page .worldmap-area:hover,.map-page .worldmap-area:focus-visible,.map-page .worldmap-area.is-selected{fill:#dedede!important;stroke:#fff}

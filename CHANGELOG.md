@@ -57,3 +57,11 @@
 - Reconciled frozen World Bank WDI source-ID-2 snapshot: 217 economies, 208 with observations, 532 reported / 119 missing cells. 218 research choices while preserving 31 live consumer feeds. Independent annual context API and panel; no synthetic values, geography or current demand inference.
 - Expanded separate admin1 reference to 41 country datasets, 1,007 generalized historical polygons. Source inventory retained; raw large Natural Earth archive excluded. Lazy reference disclosure and unsupported code/legacy warnings.
 - Early selected-market summary, quick section links and source-specific map navigation, no-op same selection retains loaded evidence, stale request cancellation and correct error labels, bounded request timeout, export guards, reduced-motion controls.
+
+## 1.4.0
+
+- Add global intelligence editorial dashboard, standalone interactive Full Map with map-only view and shareable selected-country navigation, strict monochrome theme and distinct decorative red brand.
+- Add evidence-based hover summaries comparing official same-year reported primary crops (native tonnes); highest/lowest never imply shortage. Actual source status is independent of decoration.
+- Expand separately documented Google Trending Now coverage configurations to 125 areas; six new RSS endpoints directly verified, others request only on user selection with explicit unavailable state and authorization/rate-limit backoff.
+- Add canonical title/description, social metadata, robots and sitemap routes; no index/ranking claim.
+- Pack 41 unchanged per-country reference assets into bounded individually compressed Worker payloads with lazy decompression, conditional GET and HEAD; no new hosting dependency.

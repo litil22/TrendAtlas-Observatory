@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "provider": "FAOSTAT QCL",
+  "unit": "tonnes",
+  "scope": "Three primary crops: maize, rice and wheat. Official flag A only; latest year with at least two comparable reported quantities.",
+  "sourceUrl": "https://data.fao.org/catalog/iso/d24a448b-3b62-4c09-8c1d-4a39bb599876",
+  "license": "CC BY 4.0",
+  "revisionDate": "2025-12-31",
+  "sourceAccessDate": "2026-12-30",
+  "byCountry": {
+    "IN": {
+      "year": 2024,
+      "compared": 3,
+      "high": [
+        {
+          "crop": "rice",
+          "label": "Rice",
+          "value": 217867864.16
+        }
+      ],
+      "low": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 40230572.74
+        }
+      ],
+      "allEqual": false
+    },
+    "US": {
+      "year": 2024,
+      "compared": 3,
+      "high": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 377632690
+        }
+      ],
+      "low": [
+        {
+          "crop": "rice",
+          "label": "Rice",
+          "value": 10075780
+        }
+      ],
+      "allEqual": false
+    },
+    "BR": {
+      "year": 2024,
+      "compared": 3,
+      "high": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 114953303
+        }
+      ],
+      "low": [
+        {
+          "crop": "wheat",
+          "label": "Wheat",
+          "value": 7633178
+        }
+      ],
+      "allEqual": false
+    },
+    "AU": {
+      "year": 2024,
+      "compared": 3,
+      "high": [
+        {
+          "crop": "wheat",
+          "label": "Wheat",
+          "value": 34110000
+        }
+      ],
+      "low": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 447027
+        }
+      ],
+      "allEqual": false
+    },
+    "CA": {
+      "year": 2024,
+      "compared": 2,
+      "high": [
+        {
+          "crop": "wheat",
+          "label": "Wheat",
+          "value": 35938839
+        }
+      ],
+      "low": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 15344938
+        }
+      ],
+      "allEqual": false
+    },
+    "AR": {
+      "year": 2024,
+      "compared": 3,
+      "high": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 57494500
+        }
+      ],
+      "low": [
+        {
+          "crop": "rice",
+          "label": "Rice",
+          "value": 1264770
+        }
+      ],
+      "allEqual": false
+    },
+    "JP": {
+      "year": 2024,
+      "compared": 2,
+      "high": [
+        {
+          "crop": "rice",
+          "label": "Rice",
+          "value": 10142000
+        }
+      ],
+      "low": [
+        {
+          "crop": "wheat",
+          "label": "Wheat",
+          "value": 1029000
+        }
+      ],
+      "allEqual": false
+    },
+    "ID": {
+      "year": 2024,
+      "compared": 2,
+      "high": [
+        {
+          "crop": "rice",
+          "label": "Rice",
+          "value": 53142727
+        }
+      ],
+      "low": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 15138912
+        }
+      ],
+      "allEqual": false
+    },
+    "MX": {
+      "year": 2024,
+      "compared": 3,
+      "high": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 24326508.24
+        }
+      ],
+      "low": [
+        {
+          "crop": "rice",
+          "label": "Rice",
+          "value": 219587.87
+        }
+      ],
+      "allEqual": false
+    },
+    "PH": {
+      "year": 2024,
+      "compared": 2,
+      "high": [
+        {
+          "crop": "rice",
+          "label": "Rice",
+          "value": 19087135.43
+        }
+      ],
+      "low": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 8138177.93
+        }
+      ],
+      "allEqual": false
+    },
+    "TH": {
+      "year": 2024,
+      "compared": 2,
+      "high": [
+        {
+          "crop": "rice",
+          "label": "Rice",
+          "value": 33551336.65
+        }
+      ],
+      "low": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 4558192
+        }
+      ],
+      "allEqual": false
+    },
+    "VN": {
+      "year": 2024,
+      "compared": 2,
+      "high": [
+        {
+          "crop": "rice",
+          "label": "Rice",
+          "value": 43450449
+        }
+      ],
+      "low": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 4402173
+        }
+      ],
+      "allEqual": false
+    },
+    "ZA": {
+      "year": 2024,
+      "compared": 2,
+      "high": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 12850000
+        }
+      ],
+      "low": [
+        {
+          "crop": "wheat",
+          "label": "Wheat",
+          "value": 1924890
+        }
+      ],
+      "allEqual": false
+    },
+    "KE": {
+      "year": 2024,
+      "compared": 3,
+      "high": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 4023000
+        }
+      ],
+      "low": [
+        {
+          "crop": "rice",
+          "label": "Rice",
+          "value": 282152
+        }
+      ],
+      "allEqual": false
+    },
+    "NG": {
+      "year": 2021,
+      "compared": 3,
+      "high": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 12744450
+        }
+      ],
+      "low": [
+        {
+          "crop": "wheat",
+          "label": "Wheat",
+          "value": 36944
+        }
+      ],
+      "allEqual": false
+    },
+    "ET": {
+      "year": 2022,
+      "compared": 3,
+      "high": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 11853521.14
+        }
+      ],
+      "low": [
+        {
+          "crop": "rice",
+          "label": "Rice",
+          "value": 290790.37
+        }
+      ],
+      "allEqual": false
+    },
+    "SS": {
+      "year": 2022,
+      "compared": 2,
+      "high": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 219300
+        }
+      ],
+      "low": [
+        {
+          "crop": "rice",
+          "label": "Rice",
+          "value": 36515
+        }
+      ],
+      "allEqual": false
+    },
+    "CD": {
+      "year": 2024,
+      "compared": 2,
+      "high": [
+        {
+          "crop": "maize",
+          "label": "Maize (corn)",
+          "value": 2387753
+        }
+      ],
+      "low": [
+        {
+          "crop": "rice",
+          "label": "Rice",
+          "value": 1940592
+        }
+      ],
+      "allEqual": false
+    }
+  }
+}

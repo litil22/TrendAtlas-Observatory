@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://trendatlas-litil.buddingart256.chatgpt.site/sitemap.xml

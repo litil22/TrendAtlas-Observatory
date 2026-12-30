@@ -50,25 +50,34 @@ function renderPriceHistory(row,window){
 }
 
 // Explicit opt-in: the price module never runs on background search refresh.
-function priceSupported(){return state.catalog?.marketPrices?.countries.includes(state.geo)??false}
+function selectedPriceMarket(){return state.catalog?.marketPrices?.markets[$('priceCountry').value]}
+function priceSupported(){return selectedPriceMarket()?.products.includes($('priceProduct').value)??false}
+function setPriceCountry(){
+ const previous=$('priceProduct').value,market=selectedPriceMarket();
+ $('priceProduct').replaceChildren();
+ for(const p of market?.products??[])addOption($('priceProduct'),p,state.catalog.marketPrices.products[p]);
+ if(market?.products.includes(previous))$('priceProduct').value=previous;
+ resetPrices(true);
+}
+$('priceCountry').onchange=setPriceCountry;
 function resetPrices(force=false){
- const key=state.mode+':'+state.geo+':'+$('priceProduct').value;
+ const key=state.mode+':'+$('priceCountry').value+':'+$('priceProduct').value;
  if(!force&&key===state.priceKey)return;
  state.priceKey=key;state.priceSerial++;
  const supported=priceSupported(),enabled=supported&&state.mode==='live';
  $('priceProduct').disabled=!supported;$('priceBtn').disabled=!enabled;
- $('priceContext').textContent=!supported?'No verified retail price feed for '+(state.catalog?.countries[state.geo]?.[0]??state.geo)+'. This pilot covers Kenya and Nigeria only.':state.mode!=='live'?'Switch to live mode to request prices. No synthetic price figures.':'Select a product and load recent reported '+state.catalog.countries[state.geo][0]+' market prices.';
+ $('priceContext').textContent=!supported?'Select a verified retail price market and product.':state.mode!=='live'?'Switch to live mode to request prices. No synthetic price figures.':'Load recent reported '+selectedPriceMarket().name+' prices ('+selectedPriceMarket().currency+' · '+selectedPriceMarket().frequency+' collection).';
 }
 $('priceProduct').onchange=()=>resetPrices(true);
 $('priceBtn').onclick=async()=>{
  if(!priceSupported()||state.mode!=='live')return;
- const id=++state.priceSerial,geo=state.geo,product=$('priceProduct').value;
+ const id=++state.priceSerial,geo=$('priceCountry').value,product=$('priceProduct').value;
  $('priceBtn').disabled=true;$('priceContext').textContent='Retrieving reported market prices…';
  try{
   const d=await api('market-prices',{country:geo,product});
   if(id!==state.priceSerial)return;
   const box=$('priceContext');box.replaceChildren();
-  const context=state.catalog.countries[geo][0]+' · '+state.catalog.marketPrices.products[product]+' · '+d.window.from+' to '+d.window.through;
+  const context=state.catalog.marketPrices.markets[geo].name+' · '+state.catalog.marketPrices.products[product]+' · '+d.window.from+' to '+d.window.through;
   box.append(node('p',context,'pricecaption'));
   if(d.source){
    const a=node('a','Source dataset');a.href=d.source.dataset;a.rel='noopener';a.target='_blank';
@@ -76,7 +85,7 @@ $('priceBtn').onclick=async()=>{
    box.append(line);
   }
   if(d.status!=='retrieved'){
-   box.append(node('p',d.status==='no_records'?'No eligible price observations were returned within this window. No substitute data.':d.status==='not_covered'?'This market is outside the price pilot.':'Price source unavailable. No substitute data.'));
+   box.append(node('p',d.status==='no_records'?'No eligible price observations were returned within this window. No substitute data.':d.status==='not_covered'?'This market and product combination is outside the verified price pilot.':'Price source unavailable. No substitute data.'));
    if(d.receivedRows)box.append(node('p',String(d.receivedRows)+' source records returned; '+d.rejectedRows+' rejected and '+d.conflictingSeries+' conflicting latest series excluded; '+d.conflictingObservations+' conflicting dates across series.','note'));
    return;
   }
@@ -112,4 +121,4 @@ $('csv').onclick=()=>{if(!state.data)return;const cell=v=>'"'+String(v??'').repl
 $('ownCsv').onchange=async()=>{try{const file=$('ownCsv').files[0];if(!file)return;if(file.size>200000)throw Error('CSV must be below 200 KB');const rows=parseGap(await file.text(),Object.keys(state.catalog.countries));const table=node('table'),head=node('tr');for(const key of ['Country','Product','Period','Unit','Demand','Supply','Unmet count'])head.append(node('th',key));table.append(head);for(const r of rows){let tr=node('tr');Object.values(r).forEach(v=>tr.append(node('td',String(v))));table.append(tr)}$('gap').replaceChildren(node('p','User-supplied aggregate counts · not independently verified.'),table)}catch(e){$('gap').textContent='Rejected: '+e.message}};
 for(const id of ['subCountry','subQuery','subPeriod'])$(id).oninput=()=>{$('subResult').textContent='Metadata changed. Re-select the CSV.';$('subCsv').value=''};
 $('subCsv').onchange=async()=>{try{const file=$('subCsv').files[0];if(!file)return;if(file.size>100000)throw Error('CSV must be below 100 KB');const meta={country:$('subCountry').value,query:$('subQuery').value,period:$('subPeriod').value};const rows=parseSubregions(await file.text(),meta,Object.keys(state.catalog.countries));const table=node('table'),head=node('tr');for(const k of ['Region','Relative interest (0–100)'])head.append(node('th',k));table.append(head);for(const r of rows){const tr=node('tr');tr.append(node('td',r.region),node('td',r.interest===null?'Unavailable':String(r.interest)));table.append(tr)}$('subResult').replaceChildren(node('p','User-imported Google Trends Explore data · '+state.catalog.countries[meta.country][0]+' · '+meta.query+' · '+meta.period+' · not live or verified'),table)}catch(e){$('subResult').textContent='Rejected: '+e.message}};
-try{state.catalog=await api('catalog');for(const [p,label] of Object.entries(state.catalog.marketPrices?.products??{}))addOption($('priceProduct'),p,label);addOption($('category'),'all','All categories');for(const[c,name]of Object.entries(state.catalog.categories))addOption($('category'),c,name);for(const[k,[name]]of Object.entries(state.catalog.countries)){addOption($('compare'),k,name);addOption($('subCountry'),k,name)}$('compare').value='US';for(const region of new Set(Object.values(state.catalog.countries).map(x=>x[2])))addOption($('regionFilter'),region,region);countryGrid();load()}catch(e){$('notice').textContent='Catalog unavailable. Please reopen the app.'}
+try{state.catalog=await api('catalog');for(const [code,m] of Object.entries(state.catalog.marketPrices?.markets??{}))addOption($('priceCountry'),code,m.name);setPriceCountry();addOption($('category'),'all','All categories');for(const[c,name]of Object.entries(state.catalog.categories))addOption($('category'),c,name);for(const[k,[name]]of Object.entries(state.catalog.countries)){addOption($('compare'),k,name);addOption($('subCountry'),k,name)}$('compare').value='US';for(const region of new Set(Object.values(state.catalog.countries).map(x=>x[2])))addOption($('regionFilter'),region,region);countryGrid();load()}catch(e){$('notice').textContent='Catalog unavailable. Please reopen the app.'}

@@ -1,4 +1,8 @@
 # Changelog
+## 0.7.0
+- Expand individually licensed retail food-price evidence to Ethiopia, South Sudan and the Democratic Republic of the Congo, preserving original local currency, package and observation dates.
+- Independent five-country price selector, ten verified product-country pairs, no upstream request for non-covered combinations; consumer search map stays at 31 configured areas.
+- Added catalog metadata, OpenAPI currencies, exact-source/country/product tests and live source validation.
 ## 0.6.0
 - Expand each eligible market-price row to inspect its reported 90-day exact-series history, with original units, chronological observation dates and unconnected date-proportional points. No additional source calls or interpolation.
 - Suppress and disclose conflicting dates; maintain newest-conflict exclusion and preserve raw historical market/region labels. Extend OpenAPI and tests.

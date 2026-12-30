@@ -1,0 +1,1905 @@
+{
+  "schemaVersion": 1,
+  "domain": "QCL",
+  "elementCode": "5510",
+  "element": "Production",
+  "unit": "t",
+  "revisionDate": "2025-12-31",
+  "sourceAccessDate": "2026-12-30",
+  "sourceArchiveSha256": "c5835418c18f9322e7decbd6800f93a216eaae3cdfa31acb08f0518c0c6d6853",
+  "sourceUrl": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+  "datasetUrl": "https://data.fao.org/catalog/iso/d24a448b-3b62-4c09-8c1d-4a39bb599876",
+  "manifestUrl": "https://bulks-faostat.fao.org/production/datasets_E.json",
+  "termsUrl": "https://www.fao.org/contact-us/terms/db-terms-of-use/en/",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "flags": {
+    "A": "Official figure",
+    "E": "Estimated value",
+    "I": "Value imputed by a receiving agency",
+    "M": "Missing value; data cannot exist",
+    "X": "Figure from external organization"
+  },
+  "countries": {
+    "IN": {
+      "areaCode": "100",
+      "m49Code": "356",
+      "name": "India"
+    },
+    "US": {
+      "areaCode": "231",
+      "m49Code": "840",
+      "name": "United States of America"
+    },
+    "BR": {
+      "areaCode": "21",
+      "m49Code": "076",
+      "name": "Brazil"
+    },
+    "AU": {
+      "areaCode": "10",
+      "m49Code": "036",
+      "name": "Australia"
+    },
+    "CA": {
+      "areaCode": "33",
+      "m49Code": "124",
+      "name": "Canada"
+    },
+    "AR": {
+      "areaCode": "9",
+      "m49Code": "032",
+      "name": "Argentina"
+    },
+    "JP": {
+      "areaCode": "110",
+      "m49Code": "392",
+      "name": "Japan"
+    },
+    "ID": {
+      "areaCode": "101",
+      "m49Code": "360",
+      "name": "Indonesia"
+    },
+    "MX": {
+      "areaCode": "138",
+      "m49Code": "484",
+      "name": "Mexico"
+    },
+    "PH": {
+      "areaCode": "171",
+      "m49Code": "608",
+      "name": "Philippines"
+    },
+    "TH": {
+      "areaCode": "216",
+      "m49Code": "764",
+      "name": "Thailand"
+    },
+    "VN": {
+      "areaCode": "237",
+      "m49Code": "704",
+      "name": "Viet Nam"
+    },
+    "ZA": {
+      "areaCode": "202",
+      "m49Code": "710",
+      "name": "South Africa"
+    },
+    "KE": {
+      "areaCode": "114",
+      "m49Code": "404",
+      "name": "Kenya"
+    },
+    "NG": {
+      "areaCode": "159",
+      "m49Code": "566",
+      "name": "Nigeria"
+    },
+    "ET": {
+      "areaCode": "238",
+      "m49Code": "231",
+      "name": "Ethiopia"
+    },
+    "SS": {
+      "areaCode": "277",
+      "m49Code": "728",
+      "name": "South Sudan"
+    },
+    "CD": {
+      "areaCode": "250",
+      "m49Code": "180",
+      "name": "Democratic Republic of the Congo"
+    }
+  },
+  "products": {
+    "maize": {
+      "itemCode": "56",
+      "cpcCode": "0112",
+      "name": "Maize (corn)"
+    },
+    "rice": {
+      "itemCode": "27",
+      "cpcCode": "0113",
+      "name": "Rice"
+    },
+    "wheat": {
+      "itemCode": "15",
+      "cpcCode": "0111",
+      "name": "Wheat"
+    }
+  },
+  "series": {
+    "IN": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": 30891725.28,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 32772407.24,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 34722657.26,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 36656692.78,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 40230572.74,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": 182702924.12,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 195241449.38,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 193473289.35,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 207753551.26,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 217867864.16,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": 107860510.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 109586500.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 107742070.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 110553675.31,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 113292368.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ]
+    },
+    "US": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": 358447310.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 381469380.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 346739460.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 389694460.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 377632690.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": 10319860.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 8665970.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 7259340.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 9901510.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 10075780.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": 49751180.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 44803690.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 44897830.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 49313930.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 53650020.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ]
+    },
+    "BR": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": 103990935.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 88272116.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 109741957.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 131949711.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 114953303.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": 11091011.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 11660605.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 10773990.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 10285663.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 10671490.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": 6344079.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 7878413.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 10343182.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 7730188.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 7633178.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ]
+    },
+    "AU": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": 267551.56,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 305655.87,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 430000.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 386502.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 447027.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": 50226.33,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 422977.54,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 691444.48,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 496633.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 619180.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": 31922554.7,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 36237477.23,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 41199486.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 28028429.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 34110000.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ]
+    },
+    "CA": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": 13563300.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 14610792.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 14538878.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 15420909.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 15344938.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2021,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2022,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2024,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": 35437200.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 22422100.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 34872782.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 33413600.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 35938839.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ]
+    },
+    "AR": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": 58395811.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 60525805.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 59037179.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 41409448.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 57494500.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": 1222910.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 1453187.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 1222426.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 1163209.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 1264770.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": 17644277.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 22150287.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 12555860.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 15853154.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 18510280.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ]
+    },
+    "JP": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": null,
+          "flag": "I",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2021,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2022,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2024,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": 10476100.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 10616200.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 10451000.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 10136000.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 10142000.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": 949300.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 1097000.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 993500.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 1094000.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 1029000.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ]
+    },
+    "ID": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": 12928941.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 13414922.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 16527273.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 14774433.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 15138912.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": 54649202.24,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 54415294.22,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 54748977.08,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 53980993.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 53142727.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2021,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2022,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2024,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        }
+      ]
+    },
+    "MX": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": 27424527.55,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 27503477.82,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 26553239.3,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 27549917.53,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 24326508.24,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": 295337.84,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 257041.44,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 246317.45,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 252099.88,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 219587.87,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": 2986689.24,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 3283613.73,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 3610847.35,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 3476026.8,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 2648377.74,
+          "flag": "A",
+          "status": "reported"
+        }
+      ]
+    },
+    "PH": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": 8118545.88,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 8287191.13,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 8255609.7,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 8405004.29,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 8138177.93,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": 19294855.51,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 19960170.2,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 19756513.4,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 20059561.96,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 19087135.43,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2021,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2022,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2024,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        }
+      ]
+    },
+    "TH": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": 4990207.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 4847845.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 4700555.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 4614006.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 4558192.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": 30977600.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 32117024.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 32882932.48,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 33851579.48,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 33551336.65,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2021,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2022,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2024,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        }
+      ]
+    },
+    "VN": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": 4558107.16,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 4446383.17,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 4423352.38,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 4437218.65,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 4402173.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": 42764999.76,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 43852728.69,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 42660798.11,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 43497624.81,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 43450449.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2021,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2022,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2024,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        }
+      ]
+    },
+    "ZA": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": 15843545.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 16315000.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 15470000.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 16430000.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 12850000.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": null,
+          "flag": "I",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2021,
+          "value": null,
+          "flag": "I",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2022,
+          "value": null,
+          "flag": "I",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "flag": "I",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2024,
+          "value": null,
+          "flag": "I",
+          "status": "withheld_non_official"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": 2120000.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 2285000.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 2110000.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 2050000.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 1924890.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ]
+    },
+    "KE": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": 3789000.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 3304430.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 3082220.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 4285206.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 4023000.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": 180890.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 186000.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 192299.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 229064.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 282152.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": 404700.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 349102.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 368696.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 309492.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 312200.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ]
+    },
+    "NG": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": 12403300.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 12744450.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": null,
+          "flag": "X",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "flag": "X",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2024,
+          "value": null,
+          "flag": "X",
+          "status": "withheld_non_official"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": 8171800.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 8342000.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 8502000.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 8902200.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 9129900.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": null,
+          "flag": "X",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2021,
+          "value": 36944.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": null,
+          "flag": "I",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "flag": "I",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2024,
+          "value": null,
+          "flag": "I",
+          "status": "withheld_non_official"
+        }
+      ]
+    },
+    "ET": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2021,
+          "value": 11737527.72,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 11853521.14,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2024,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": 268223.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 278272.75,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 290790.37,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2024,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2021,
+          "value": 6232978.27,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 6231427.18,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2024,
+          "value": null,
+          "flag": "E",
+          "status": "withheld_non_official"
+        }
+      ]
+    },
+    "SS": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": 181003.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 175454.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 219300.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "flag": "X",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2024,
+          "value": null,
+          "flag": "X",
+          "status": "withheld_non_official"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": 26232.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 26024.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 36515.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "flag": "X",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2024,
+          "value": null,
+          "flag": "X",
+          "status": "withheld_non_official"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2021,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2022,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        },
+        {
+          "year": 2024,
+          "value": null,
+          "flag": null,
+          "status": "not_in_source"
+        }
+      ]
+    },
+    "CD": {
+      "maize": [
+        {
+          "year": 2020,
+          "value": 2186150.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 2243379.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 2283672.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 2335599.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 2387753.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "rice": [
+        {
+          "year": 2020,
+          "value": 1476290.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2021,
+          "value": 1580620.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2022,
+          "value": 1692323.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2023,
+          "value": 1812345.0,
+          "flag": "A",
+          "status": "reported"
+        },
+        {
+          "year": 2024,
+          "value": 1940592.0,
+          "flag": "A",
+          "status": "reported"
+        }
+      ],
+      "wheat": [
+        {
+          "year": 2020,
+          "value": null,
+          "flag": "X",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2021,
+          "value": null,
+          "flag": "X",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2022,
+          "value": null,
+          "flag": "X",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2023,
+          "value": null,
+          "flag": "X",
+          "status": "withheld_non_official"
+        },
+        {
+          "year": 2024,
+          "value": null,
+          "flag": "X",
+          "status": "withheld_non_official"
+        }
+      ]
+    }
+  }
+}

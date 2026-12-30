@@ -42,7 +42,7 @@ const foodPayload=(id=foodID,value=9.8,year='2024',country='IND')=>[{},[{country
 test('food annual context valid percentage and year, including zero',()=>{assert.deepEqual(parseFood(foodPayload(),'IN',foodID,now),{year:'2024',value:9.8,unit:'% of population'});assert.equal(parseFood(foodPayload(foodID,0,'2026'),'IN',foodID,now).value,0)});
 test('food context rejects invalid, null, future and incompatible geography/indicator',()=>{for(const body of [foodPayload(foodID,101),foodPayload(foodID,null),foodPayload(foodID,-1),foodPayload(foodID,23,'2027'),foodPayload(foodID,23,'2024','USA'),foodPayload('SN.ITK.MSFI.ZS')])assert.throws(()=>parseFood(body,'IN',foodID,now))});
 test('food only fixed provider calls, independent unavailable null, no demo crisis data',async()=>{const calls=[];const d=await foodSecurity('IN',async u=>{calls.push(u);return u.includes(foodID)?new Response(JSON.stringify(foodPayload())):new Response('bad',{status:503})},now);assert.equal(d.mode,'live');assert.equal(d.indicators.length,2);assert.equal(d.indicators[0].value,9.8);assert.equal(d.indicators[1].value,null);assert.equal(d.indicators[1].year,null);assert.equal(d.indicators[1].retrievedAt,null);assert.ok(calls.every(u=>u.startsWith('https://api.worldbank.org/v2/country/IND/indicator/')));assert.ok(!demo('IN').foodSecurity)});
-test('food endpoint validates country and OpenAPI describes actual routes, types and year',async()=>{assert.equal((await worker.fetch(req('food-security?country=bad'))).status,400);const r=await worker.fetch(req('openapi.json'));assert.equal(r.status,200);const doc=await r.json();assert.equal(doc.openapi,'3.1.0');for(const path of ['/api/v1/catalog','/api/v1/snapshot','/api/v1/export.csv','/api/v1/food-security'])assert.ok(doc.paths[path]);assert.equal(doc.components.schemas.FoodIndicator.properties.value.maximum,100);assert.deepEqual(Object.keys(foodIndicators),doc.components.schemas.FoodIndicator.properties.id.enum);assert.equal(openapi.info.version,'0.7.0')});
+test('food endpoint validates country and OpenAPI describes actual routes, types and year',async()=>{assert.equal((await worker.fetch(req('food-security?country=bad'))).status,400);const r=await worker.fetch(req('openapi.json'));assert.equal(r.status,200);const doc=await r.json();assert.equal(doc.openapi,'3.1.0');for(const path of ['/api/v1/catalog','/api/v1/snapshot','/api/v1/export.csv','/api/v1/food-security'])assert.ok(doc.paths[path]);assert.equal(doc.components.schemas.FoodIndicator.properties.value.maximum,100);assert.deepEqual(Object.keys(foodIndicators),doc.components.schemas.FoodIndicator.properties.id.enum);assert.equal(openapi.info.version,'0.8.0')});
 
 import {priceMarkets,priceProducts,priceWindow,priceURL,parseMarketPrices,marketPrices} from '../src/server/index.js';
 const priceFixture=(overrides={})=>({country:'Kenya',fnid:'KE0000M012',market:'Example market',admin_1:'Example region',cpcv2:'P23130AA',product:'Maize Meal',source_document:priceMarkets.KE.sourceDocument,period_date:'2026-11-30',price_type:'Retail',product_source:'Local',unit:'2_kg',unit_type:'Weight',currency:'KES',value:123.45,...overrides});
@@ -150,4 +150,36 @@ test('new price-only countries are valid on the independent API and OpenAPI sche
  const schema=openapi.components.schemas.PriceObservation;assert.deepEqual(schema.properties.currency.enum,['KES','NGN','ETB','SSP','CDF']);
  const route=openapi.paths['/api/v1/market-prices'].get.parameters[0].schema;for(const code of ['ET','SS','CD'])assert.ok(route.enum.includes(code));
  const {default:w}=await import('../dist/server/index.js');const page=await(await w.fetch(new Request('https://example.test/'))).text();assert.match(page,/id="priceCountry"/);assert.match(page,/independently of the consumer-interest map/);
+});
+
+import {annualProduction,productionCatalog} from '../src/server/index.js';
+test('historical FAOSTAT snapshot includes exact 18 country, 3 crop, 5-year catalog independent of existing coverage',async()=>{
+ const c=await (await worker.fetch(req('catalog'))).json();assert.deepEqual(c.production,productionCatalog);
+ assert.equal(Object.keys(c.production.countries).length,18);assert.deepEqual(Object.keys(c.production.products),['maize','rice','wheat']);assert.deepEqual(c.production.years,[2020,2021,2022,2023,2024]);assert.equal(c.production.revisionDate,'2025-12-31');assert.equal(c.production.sourceAccessDate,'2026-12-30');assert.equal(Object.keys(c.countries).length,31);assert.equal(c.marketPrices.countries.length,5);
+});
+test('production retains exact official source quantities, reference period, actual release and license citation',()=>{
+ const r=annualProduction('IN','rice');assert.equal(r.status,'reported');assert.equal(r.mode,'historical_snapshot');assert.equal(r.unit,'t');assert.equal(r.elementCode,'5510');
+ assert.deepEqual(r.observations.at(-1),{year:2024,value:217867864.16,flag:'A',status:'reported',flagDescription:'Official figure'});assert.equal(r.source.revisionDate,'2025-12-31');assert.equal(r.source.sourceAccessDate,'2026-12-30');assert.match(r.source.citation,/FAO\. 2025.*30 December 2026.*CC-BY-4.0/);assert.match(r.source.archiveSha256,/^[a-f0-9]{64}$/);assert.match(r.scope,/not food availability/);
+});
+test('only official figures are published, nonofficial flags and missing source rows never substituted',()=>{
+ let count={};
+ for(const c of Object.keys(productionCatalog.countries))for(const p of Object.keys(productionCatalog.products)){
+  const d=annualProduction(c,p);assert.deepEqual(d.observations.map(r=>r.year),productionCatalog.years);
+  for(const r of d.observations){count[r.status]=(count[r.status]??0)+1;if(r.status==='reported'){assert.equal(r.flag,'A');assert.ok(Number.isFinite(r.value)&&r.value>=0)}else assert.equal(r.value,null)}
+ }
+ assert.deepEqual(count,{reported:206,not_in_source:25,withheld_non_official:39});
+ const et=annualProduction('ET','maize');assert.equal(et.observations.at(-1).flag,'E');assert.equal(et.observations.at(-1).value,null);
+ assert.equal(annualProduction('CD','wheat').status,'no_official_records');assert.ok(annualProduction('CD','wheat').observations.every(r=>r.flag==='X'));
+ assert.ok(annualProduction('CA','rice').observations.every(r=>r.flag===null&&r.status==='not_in_source'));
+});
+test('annual production API distinguishes not-covered geography, absent source rows, and invalid queries',async()=>{
+ for(const path of ['annual-production?country=__proto__&product=maize','annual-production?country=IN&product=toString'])assert.equal((await worker.fetch(req(path))).status,400);
+ const uncovered=await(await worker.fetch(req('annual-production?country=DE&product=maize'))).json();assert.equal(uncovered.status,'not_covered');assert.deepEqual(uncovered.observations,[]);
+ const withheld=await(await worker.fetch(req('annual-production?country=SS&product=maize'))).json();assert.equal(withheld.status,'reported');assert.equal(withheld.observations.at(-1).value,null);assert.equal(withheld.observations.at(-1).flag,'X');
+});
+test('actual bundled Worker serves independent production snapshot without remote fetch and declares API schema',async()=>{
+ const {default:w}=await import('../dist/server/index.js');const original=globalThis.fetch;globalThis.fetch=async()=>{throw Error('No remote production request allowed')};
+ try{const r=await w.fetch(req('annual-production?country=IN&product=rice'));assert.equal(r.status,200);assert.deepEqual(await r.json(),annualProduction('IN','rice'))}finally{globalThis.fetch=original}
+ assert.ok(openapi.paths['/api/v1/annual-production']);assert.equal(openapi.components.schemas.AnnualProduction.properties.mode.const,'historical_snapshot');
+ const page=await(await w.fetch(new Request('https://example.test/'))).text();assert.match(page,/HISTORICAL · NOT LIVE/);assert.match(page,/id="productionCountry"/);
 });

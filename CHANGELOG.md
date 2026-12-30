@@ -1,4 +1,7 @@
 # Changelog
+## 0.8.0
+- Add FAOSTAT annual harvested-production context for 18 selected non-EU countries, three primary crops and 2020–2024. Official A quantities only, other source flags and missing years explicitly null.
+- Independent historical production panel with original tonnes, reference years, source release/access dates, attribution, API, OpenAPI and reproducible offline extraction with Python fixture tests. No FAO live requests, stock or demand inference.
 ## 0.7.0
 - Expand individually licensed retail food-price evidence to Ethiopia, South Sudan and the Democratic Republic of the Congo, preserving original local currency, package and observation dates.
 - Independent five-country price selector, ten verified product-country pairs, no upstream request for non-covered combinations; consumer search map stays at 31 configured areas.

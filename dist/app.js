@@ -109,6 +109,45 @@ $('priceBtn').onclick=async()=>{
  finally{if(id===state.priceSerial)$('priceBtn').disabled=false}
 };
 
+let productionSerial=0;
+function resetProduction(){
+ productionSerial++;
+ $('productionBtn').disabled=!state.catalog?.production;
+ const meta=state.catalog?.production;
+ $('productionContext').textContent=meta?'Published source revision '+meta.revisionDate+' · accessed '+meta.sourceAccessDate+' · reference years '+meta.years[0]+'–'+meta.years.at(-1)+' · no live request to FAO.':'Historical snapshot catalog unavailable.';
+}
+$('productionCountry').onchange=resetProduction;$('productionProduct').onchange=resetProduction;
+$('productionBtn').onclick=async()=>{
+ const id=++productionSerial,country=$('productionCountry').value,product=$('productionProduct').value;
+ $('productionBtn').disabled=true;$('productionContext').textContent='Loading the included historical snapshot…';
+ try{
+  const d=await api('annual-production',{country,product});
+  if(id!==productionSerial)return;
+  const box=$('productionContext');box.replaceChildren();
+  box.append(node('p',d.countryLabel+' · '+d.productLabel+' · '+d.years[0]+'–'+d.years.at(-1),'pricecaption'));
+  const credit=node('p',d.source.citation,'note'),source=node('a','Dataset and methodology');source.href=d.source.datasetUrl;source.rel='noopener';source.target='_blank';
+  const licence=node('a',d.source.license);licence.href=d.source.licenseUrl;licence.target='_blank';licence.rel='noopener';
+  box.append(credit,source,node('span',' · '),licence,node('p','Source revision '+d.source.revisionDate+' · accessed '+d.source.sourceAccessDate+' · included historical snapshot, not live','note'));
+  if(d.status==='not_covered'){box.append(node('p','This market is not in the verified annual snapshot.'));return}
+  if(d.status==='no_official_records')box.append(node('p','No official-figure quantities in this selected crop and period. Other records were withheld or missing. No substitute values.'));
+  const table=node('table'),head=node('thead'),tr=node('tr'),body=node('tbody'),wrap=node('div',undefined,'tablewrap');
+  for(const title of ['Reference year','Production (t)','Source flag / availability','Relative scale (same series)']){const th=node('th',title);th.scope='col';tr.append(th)}
+  head.append(tr);table.append(head,body);
+  const max=Math.max(1,...d.observations.filter(r=>r.status==='reported').map(r=>r.value));
+  for(const r of d.observations){
+   const row=node('tr'),reported=r.status==='reported',scale=node('td');
+   if(reported){const track=node('div',undefined,'track'),fill=node('i');fill.style.width=String(100*r.value/max)+'%';track.append(fill);scale.append(track);scale.setAttribute('aria-hidden','true')}
+   else scale.textContent='—';
+   const availability=reported?'A · Official figure':r.status==='not_in_source'?'No source row':r.status==='source_missing'?'M · Source missing':r.flag+' · '+r.flagDescription+' (quantity withheld)';
+   row.append(node('td',String(r.year)),node('td',reported?new Intl.NumberFormat('en-US',{maximumFractionDigits:6}).format(r.value)+' t':'Unavailable'),node('td',availability),scale);body.append(row);
+  }
+  wrap.append(table);box.append(wrap,node('p',d.scope,'note'));
+  if(product==='rice')box.append(node('p','FAOSTAT primary rice production is reported on a paddy basis, not milled rice for retail.','note'));
+  const a=node('a','View full JSON evidence');a.href='./api/v1/annual-production?'+new URLSearchParams({country,product});a.target='_blank';a.rel='noopener';box.append(a);
+ }catch{if(id===productionSerial)$('productionContext').textContent='Historical snapshot request unavailable. No substitute values.'}
+ finally{if(id===productionSerial)$('productionBtn').disabled=false}
+};
+
 $('foodBtn').onclick=async()=>{if(state.mode!=='live')return;const id=++state.foodSerial,geo=state.geo;$('foodBtn').disabled=true;$('foodContext').textContent='Retrieving annual observations for '+geo+'…';try{const result=await api('food-security',{country:geo});if(id!==state.foodSerial)return;const table=node('table'),head=node('tr');for(const k of ['Indicator','Annual observation','Reference year','Source retrieval (UTC)'])head.append(node('th',k));table.append(head);for(const r of result.indicators){const tr=node('tr'),label=node('td'),a=node('a',r.label);a.href=r.source;a.target='_blank';a.rel='noopener';label.append(a,node('p',r.description,'note'),node('small',r.provider+' · '+r.license));tr.append(label,node('td',r.status==='retrieved'?r.value+'%':'Unavailable'),node('td',r.year??'—'),node('td',r.retrievedAt??'Not retrieved'));table.append(tr)}$('foodContext').replaceChildren(node('p',state.catalog.countries[geo][0]+' · '+result.scope),table)}catch{if(id===state.foodSerial)$('foodContext').textContent='Food-security context unavailable. No substitute figures.'}finally{if(id===state.foodSerial)$('foodBtn').disabled=false}};
 
 $('live').onclick=()=>{state.mode='live';load()};$('demo').onclick=()=>{state.mode='demo';load()};$('refresh').onclick=load;
@@ -121,4 +160,4 @@ $('csv').onclick=()=>{if(!state.data)return;const cell=v=>'"'+String(v??'').repl
 $('ownCsv').onchange=async()=>{try{const file=$('ownCsv').files[0];if(!file)return;if(file.size>200000)throw Error('CSV must be below 200 KB');const rows=parseGap(await file.text(),Object.keys(state.catalog.countries));const table=node('table'),head=node('tr');for(const key of ['Country','Product','Period','Unit','Demand','Supply','Unmet count'])head.append(node('th',key));table.append(head);for(const r of rows){let tr=node('tr');Object.values(r).forEach(v=>tr.append(node('td',String(v))));table.append(tr)}$('gap').replaceChildren(node('p','User-supplied aggregate counts · not independently verified.'),table)}catch(e){$('gap').textContent='Rejected: '+e.message}};
 for(const id of ['subCountry','subQuery','subPeriod'])$(id).oninput=()=>{$('subResult').textContent='Metadata changed. Re-select the CSV.';$('subCsv').value=''};
 $('subCsv').onchange=async()=>{try{const file=$('subCsv').files[0];if(!file)return;if(file.size>100000)throw Error('CSV must be below 100 KB');const meta={country:$('subCountry').value,query:$('subQuery').value,period:$('subPeriod').value};const rows=parseSubregions(await file.text(),meta,Object.keys(state.catalog.countries));const table=node('table'),head=node('tr');for(const k of ['Region','Relative interest (0–100)'])head.append(node('th',k));table.append(head);for(const r of rows){const tr=node('tr');tr.append(node('td',r.region),node('td',r.interest===null?'Unavailable':String(r.interest)));table.append(tr)}$('subResult').replaceChildren(node('p','User-imported Google Trends Explore data · '+state.catalog.countries[meta.country][0]+' · '+meta.query+' · '+meta.period+' · not live or verified'),table)}catch(e){$('subResult').textContent='Rejected: '+e.message}};
-try{state.catalog=await api('catalog');for(const [code,m] of Object.entries(state.catalog.marketPrices?.markets??{}))addOption($('priceCountry'),code,m.name);setPriceCountry();addOption($('category'),'all','All categories');for(const[c,name]of Object.entries(state.catalog.categories))addOption($('category'),c,name);for(const[k,[name]]of Object.entries(state.catalog.countries)){addOption($('compare'),k,name);addOption($('subCountry'),k,name)}$('compare').value='US';for(const region of new Set(Object.values(state.catalog.countries).map(x=>x[2])))addOption($('regionFilter'),region,region);countryGrid();load()}catch(e){$('notice').textContent='Catalog unavailable. Please reopen the app.'}
+try{state.catalog=await api('catalog');for(const [code,m] of Object.entries(state.catalog.marketPrices?.markets??{}))addOption($('priceCountry'),code,m.name);setPriceCountry();for(const [code,m] of Object.entries(state.catalog.production?.countries??{}))addOption($('productionCountry'),code,m.name);for(const [code,p] of Object.entries(state.catalog.production?.products??{}))addOption($('productionProduct'),code,p.name);resetProduction();addOption($('category'),'all','All categories');for(const[c,name]of Object.entries(state.catalog.categories))addOption($('category'),c,name);for(const[k,[name]]of Object.entries(state.catalog.countries)){addOption($('compare'),k,name);addOption($('subCountry'),k,name)}$('compare').value='US';for(const region of new Set(Object.values(state.catalog.countries).map(x=>x[2])))addOption($('regionFilter'),region,region);countryGrid();load()}catch(e){$('notice').textContent='Catalog unavailable. Please reopen the app.'}

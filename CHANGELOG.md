@@ -36,3 +36,11 @@
 - Google Trends and World Bank adapters with bounded requests and explicit missing data.
 - Deterministic synthetic demo and browser-local aggregate gap workspace.
 - Portable self-contained Worker and Node interface, tests and build workflow.
+
+## 1.1.0
+
+- Added all 249 ISO-area reference choices, 244 Natural Earth polygon areas, three representative-point areas and two selector-only areas, with immediate pointer/keyboard name preview and touch selection.
+- Clear separate geographic/evidence coverage, no unsupported feed requests, independent evidence selection and historical subdivision name-only inventory (5,046 entries in 200 areas, LGPL-2.1-or-later).
+- Added selected FEWS NET opt-in per-minute eligibility checking, manual refresh and bounded hourly healthy requests, exponential failure backoff, offline/hidden pause, cached-source timestamps and explicit old observation semantics.
+- Independent optional localhost-only model-review prototype selects IDs of verified WASDE metrics; disabled by default, no real provider call or public keys.
+- Verified 92 Node tests, 24 Python extraction tests, standalone and integrated Chromium desktop/mobile tests, and actual selected live FEWS source response.

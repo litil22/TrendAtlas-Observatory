@@ -13,6 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
+      - run: python3 tools/build_iso_codes.py && python3 tools/build_world_map.py && python3 tools/build_subdivision_names.py
       - run: npm run build
       - run: npm test
       - run: python3 tools/test_extract_production.py

@@ -1,0 +1,24 @@
+{
+  "release": "Natural Earth v5.1.2",
+  "sourceCommit": "f1890d9f152c896d250a77557a5751a93d494776",
+  "codeCount": 249,
+  "polygonCount": 244,
+  "pointOnlyCodes": [
+    "GI",
+    "TV",
+    "VA"
+  ],
+  "selectorOnlyCodes": [
+    "BV",
+    "UM"
+  ],
+  "mappedCount": 247,
+  "otherMapUnits": 4,
+  "unitFeatureCount": 265,
+  "tinyFeatureCount": 76,
+  "sourceSHA256": {
+    "map-units.geojson": "b8d421aca6e9e08e8cdf09cc26af111cc3e0deba4fe915611d58ade71e8a4db0",
+    "tiny-countries.geojson": "e44d2a67feed7fd0c74b4b2c0342ade1983c038e43e32acc461c82bfa6538009"
+  },
+  "transform": "Equirectangular 1000x500, coordinates rounded to 0.1 SVG unit, closed-ring Douglas\u2013Peucker tolerance 0.25 SVG unit. Consecutive duplicates and zero-area quantized rings omitted. Generalized reference map, not accurate boundary survey."
+}

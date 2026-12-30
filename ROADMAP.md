@@ -24,3 +24,5 @@ These are goals, not claims of completed integrations or partnerships.
 - Define compatible units, product taxonomy, geography and observation windows for demand and supply.
 - Calibrate with authorized historical samples and compare against actual outcomes.
 - Publish evaluation limitations, uncertainty and observed false positives, not speculative precision.
+
+- v1.1 delivered country reference map and bounded refresh. Future work: reviewed per-country admin-1 geometry and genuine source-specific regional observations; separate authoritative coverage metadata. Do not conflate names or geometry with measured regional evidence. Public model-assisted access needs an independent secure authenticated design, provider terms and tested credentials; remains out of scope for the public dashboard.

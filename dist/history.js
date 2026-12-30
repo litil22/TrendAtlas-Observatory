@@ -8,6 +8,6 @@ export function recordCoverage(history,snapshot){
  const clean=old.filter(r=>r&&Number.isFinite(Date.parse(r.at))&&Number.isInteger(r.count)&&r.count>=0).map(r=>({at:r.at,count:r.count}));
  return {...h,[snapshot.country]:[...clean,{at:snapshot.retrievedAt,count:snapshot.rows.length}].sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)).slice(-20)};
 }
-export function autoRefreshPlan({enabled,mode,visible,loading,now=Date.now()}){
- return enabled&&mode==='live'&&visible&&!loading?now+REFRESH_MS:null;
+export function autoRefreshPlan({enabled,mode,visible,online=true,loading,now=Date.now()}){
+ return enabled&&mode==='live'&&visible&&online&&!loading?now+REFRESH_MS:null;
 }

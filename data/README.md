@@ -32,3 +32,7 @@ Citation: FAO. 2025. FAOSTAT: Crops and livestock products (QCL). Accessed on 30
 - `wfp-prices-2026-12.json`: WFP Food Prices via HDX, CC BY 3.0 IGO, acquired 2026-12-30, fixed source window ending 2026-11-15, 659 actual KG observations. Source data retains exact native values and provenance; wheat flour is separate from grain. See `tools/wfp/README.md`.
 - `wasde-2026-12.json`: USDA WASDE report 678, 2026-12-10 release, acquired 2026-12-30T19:22:37Z; selected publicly published federal-government numerical facts, exact labels/flags and Million Metric Tons marketing-year values. No claim to third-party rights; see `tools/wasde/README.md`.
 - Neither data file is covered by application MIT code license. Source-specific license/rights attribution applies; complete original CSVs not included. Fixed independent snapshots, not interchangeable with FEWS NET or FAOSTAT, not live.
+
+## Global reference geography
+
+`map-metadata.json`, `iso-alpha2.txt` and `map-sources/` record the 249-code reference map and optional subdivision names. Natural Earth v5.1.2 source map units/tiny points are public domain. Debian iso-codes source and generated subdivision name module remain LGPL-2.1-or-later. See map-sources/README.md and included original notices/licenses. These are reference geography, never measured supply/demand or proof of geography-specific source coverage.

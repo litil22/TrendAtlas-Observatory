@@ -31,7 +31,7 @@ function positionText(d){return d.geometry==='polygon'?'Generalized reference bo
 
 // This module never fetches market data itself. A caller can offer an explicit
 // evidence request for a configured country after onSelect, or show no coverage.
-export function mountWorldMap({root,catalog={},initialCode='IN',onSelect=()=>{},insightFor=null,extraControls=null}){
+export function mountWorldMap({root,catalog={},initialCode='IN',onSelect=()=>{},insightFor=null,extraControls=null,cornerControl=null}){
  if(!root||typeof root.replaceChildren!=='function')throw TypeError('World map root element required');
  let selected=codeIndex.has(initialCode)?initialCode:'IN',focusCode=null,subSerial=0,subModule;
  const shell=html('section',undefined,'worldmap');
@@ -50,7 +50,7 @@ export function mountWorldMap({root,catalog={},initialCode='IN',onSelect=()=>{},
   const item=html('span',undefined,'worldmap-legend-item');const swatch=html('i',undefined,'worldmap-legend-swatch '+cls);swatch.setAttribute('aria-hidden','true');item.append(swatch,document.createTextNode(label));legend.append(item)
  }
  const preview=html('p','','worldmap-preview');preview.setAttribute('data-role','hover-preview');preview.setAttribute('role','status');preview.setAttribute('aria-live','polite');
- mapSide.append(map,legend,preview);
+ mapSide.append(map,legend,preview);if(cornerControl)mapSide.append(cornerControl);
  const controls=html('div',undefined,'worldmap-controls');
  const label=html('label','Country or territory (ISO alpha-2)');
  const select=html('select');select.setAttribute('aria-label','Country or territory');select.setAttribute('data-role','country-select');

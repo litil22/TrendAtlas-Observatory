@@ -85,3 +85,8 @@
 - Scoped Hindi/Devanagari keyword expansion for food, apparel and footwear; Unicode-aware whole lexical tokens and normalized conjunct/spelling variants.
 - Preserve source text, traffic, observation date, provenance and existing API semantics. Conservative lexical classification only, not inferred demand.
 - 36 regression checks including mixed-script, combining marks, raw RSS/CSV and ambiguous substring rejection; actual local desktop/mobile built-API smoke.
+
+## 1.6.2
+- Replace the dashboard's header Full Map action with a small, accessible four-corner expand icon inside the map viewport, direct selected-country map-only route, matching inward exit icon preserving selected country.
+- Map-only mode hides header and analysis panels, preserves essential map controls and all-area selector; no unnecessary source requests or native fullscreen claim.
+- Exact bold white heading Global Market Live Update and truthful dated historical evidence subtitle.

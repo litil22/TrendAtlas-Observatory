@@ -21,8 +21,19 @@ test('source state requires actual matching live receipt, rejects demo and unava
 test('viewport zoom and pan bounded',()=>{const b=zoomBox([0,0,1000,500],.01);assert.equal(b[2],125);assert.equal(b[3],62.5);assert.deepEqual(panBox(b,10000,-10000),[875,0,125,62.5]);assert.deepEqual(zoomBox(b,100),[0,0,1000,500]);});
 test('built worker map route and assets; dashboard link, exit and no dashboard panels in map page',async()=>{
  const {default:worker}=await import('../dist/server/index.js');const get=path=>worker.fetch(new Request('https://example.test'+path));
- const home=await(await get('/')).text();assert.match(home,/href="\/map"/);assert.match(home,/Global Market Intelligence/);
+ const home=await(await get('/')).text();assert.match(home,/href="\/map\?country=IN&amp;view=map-only"/);assert.match(home,/Global Market Intelligence/);
  for(const path of ['/map','/map/','/map.html']){const r=await get(path);assert.equal(r.status,200);const html=await r.text();assert.match(html,/Exit Full View/);assert.match(html,/id="globalMapRoot"/);assert.doesNotMatch(html,/id="(?:consumerPanel|evidencePanel|wdiPanel|pricePanel)"/)}
  for(const path of ['/map-page.js','/map-insights.js','/map-page.css','/map-crop-reference.json','/source-status.js'])assert.equal((await get(path)).status,200);
  assert.equal((await get('/map/nope')).status,404);
+});
+
+test('Map corner icon is accessible, direct map-only URL and return icon',async()=>{
+ const {default:worker}=await import('../dist/server/index.js');
+ const html=await(await worker.fetch(new Request('https://example.test/'))).text();
+ assert.match(html,/<h1>Global Market Live Update<\/h1>/);
+ assert.match(html,/id="inlineFullMapLink" href="\/map\?country=IN&amp;view=map-only" aria-label="Expand map only"/);
+ assert.doesNotMatch(html,/id="fullMapLink"/);
+ const map=await(await worker.fetch(new Request('https://example.test/map?country=PK&view=map-only'))).text();
+ assert.match(map,/id="collapseMap"[^>]*aria-label="Exit enlarged map and return to dashboard"/);
+ assert.match(map,/id="mapControls"/);assert.doesNotMatch(map,/id="worldPopFoodPanel"/);
 });

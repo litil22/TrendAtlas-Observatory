@@ -1,4 +1,7 @@
 # Changelog
+## 0.5.0
+- Opt-in FEWS NET retail food price pilot for Kenya and Nigeria: three commodity groups, original currencies/package units and source observation dates, exact source attribution and explicit missing states.
+- Bounded, cached public API extraction and OpenAPI 3.1 schema. Valid series are not averaged, normalized or treated as supply or demand.
 ## 0.4.0
 - Independent opt-in FAO/WDI annual food security context, with bounded requests, null unavailable observations, and no synthetic hunger figures.
 - OpenAPI 3.1 response and endpoint documentation for downstream integrations.

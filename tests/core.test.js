@@ -42,4 +42,48 @@ const foodPayload=(id=foodID,value=9.8,year='2024',country='IND')=>[{},[{country
 test('food annual context valid percentage and year, including zero',()=>{assert.deepEqual(parseFood(foodPayload(),'IN',foodID,now),{year:'2024',value:9.8,unit:'% of population'});assert.equal(parseFood(foodPayload(foodID,0,'2026'),'IN',foodID,now).value,0)});
 test('food context rejects invalid, null, future and incompatible geography/indicator',()=>{for(const body of [foodPayload(foodID,101),foodPayload(foodID,null),foodPayload(foodID,-1),foodPayload(foodID,23,'2027'),foodPayload(foodID,23,'2024','USA'),foodPayload('SN.ITK.MSFI.ZS')])assert.throws(()=>parseFood(body,'IN',foodID,now))});
 test('food only fixed provider calls, independent unavailable null, no demo crisis data',async()=>{const calls=[];const d=await foodSecurity('IN',async u=>{calls.push(u);return u.includes(foodID)?new Response(JSON.stringify(foodPayload())):new Response('bad',{status:503})},now);assert.equal(d.mode,'live');assert.equal(d.indicators.length,2);assert.equal(d.indicators[0].value,9.8);assert.equal(d.indicators[1].value,null);assert.equal(d.indicators[1].year,null);assert.equal(d.indicators[1].retrievedAt,null);assert.ok(calls.every(u=>u.startsWith('https://api.worldbank.org/v2/country/IND/indicator/')));assert.ok(!demo('IN').foodSecurity)});
-test('food endpoint validates country and OpenAPI describes actual routes, types and year',async()=>{assert.equal((await worker.fetch(req('food-security?country=bad'))).status,400);const r=await worker.fetch(req('openapi.json'));assert.equal(r.status,200);const doc=await r.json();assert.equal(doc.openapi,'3.1.0');for(const path of ['/api/v1/catalog','/api/v1/snapshot','/api/v1/export.csv','/api/v1/food-security'])assert.ok(doc.paths[path]);assert.equal(doc.components.schemas.FoodIndicator.properties.value.maximum,100);assert.deepEqual(Object.keys(foodIndicators),doc.components.schemas.FoodIndicator.properties.id.enum);assert.equal(openapi.info.version,'0.4.0')});
+test('food endpoint validates country and OpenAPI describes actual routes, types and year',async()=>{assert.equal((await worker.fetch(req('food-security?country=bad'))).status,400);const r=await worker.fetch(req('openapi.json'));assert.equal(r.status,200);const doc=await r.json();assert.equal(doc.openapi,'3.1.0');for(const path of ['/api/v1/catalog','/api/v1/snapshot','/api/v1/export.csv','/api/v1/food-security'])assert.ok(doc.paths[path]);assert.equal(doc.components.schemas.FoodIndicator.properties.value.maximum,100);assert.deepEqual(Object.keys(foodIndicators),doc.components.schemas.FoodIndicator.properties.id.enum);assert.equal(openapi.info.version,'0.5.0')});
+
+import {priceMarkets,priceProducts,priceWindow,priceURL,parseMarketPrices,marketPrices} from '../src/server/index.js';
+const priceFixture=(overrides={})=>({country:'Kenya',fnid:'KE0000M012',market:'Example market',admin_1:'Example region',cpcv2:'P23130AA',product:'Maize Meal',source_document:priceMarkets.KE.sourceDocument,period_date:'2026-11-30',price_type:'Retail',product_source:'Local',unit:'2_kg',unit_type:'Weight',currency:'KES',value:123.45,...overrides});
+test('price requests only allow configured countries, products and rolling dates',()=>{
+ assert.deepEqual(priceWindow(now),{from:'2026-10-02',through:'2026-12-30'});
+ const url=new URL(priceURL('KE','maize',now));assert.equal(url.origin,'https://fdw.fews.net');assert.equal(url.pathname,'/api/marketpricefacts/');assert.equal(url.searchParams.get('country'),'KE');assert.equal(url.searchParams.get('product'),'maize');assert.equal(url.searchParams.get('dataset'),'FEWS_NET_Staple_Food_Price_Data');assert.equal(url.searchParams.get('price_type'),'Retail');assert.equal(url.searchParams.get('start_date'),'2026-10-02');
+ for(const [geo,product] of [['IN','maize'],['KE','https://evil.com'],['__proto__','rice']])assert.throws(()=>priceURL(geo,product,now));
+});
+test('market prices retain exact package, local currency, source, date and market',()=>{
+ const d=parseMarketPrices([priceFixture()],'KE','maize',now);
+ assert.equal(d.eligibleSeries,1);assert.deepEqual(d.rows[0],{marketId:'KE0000M012',market:'Example market',region:'Example region',productCode:'P23130AA',product:'Maize Meal',observationDate:'2026-11-30',price:123.45,currency:'KES',packageUnit:'2_kg',unitType:'Weight',priceType:'Retail',productSource:'Local',sourceDocument:priceMarkets.KE.sourceDocument});
+});
+test('price parser excludes other countries, third-party sources, wrong product and invalid observations',()=>{
+ const bad=[{country:'Nigeria'},{fnid:'NG0000M012'},{currency:'USD'},{source_document:'Other source'},{product:'Gasoline'},{value:0},{value:null},{value:'15'},{value:Infinity},{period_date:'2026-02-30'},{period_date:'2026-12-31'},{period_date:'2026-09-30'},{unit:''},{price_type:'Wholesale'}].map(priceFixture);
+ const d=parseMarketPrices([priceFixture(),...bad],'KE','maize',now);assert.equal(d.receivedRows,15);assert.equal(d.rejectedRows,14);assert.equal(d.rows.length,1);
+ assert.throws(()=>parseMarketPrices({error:'Unavailable'},'KE','maize',now));
+});
+test('price latest series does not combine different packages or market variants',()=>{
+ const input=[priceFixture({period_date:'2026-10-31',value:100}),priceFixture({value:150}),priceFixture({value:150}),priceFixture({unit:'1_kg',value:70}),priceFixture({fnid:'KE0000M013',market:'Other market',value:145})];
+ const d=parseMarketPrices(input,'KE','maize',now);assert.equal(d.rows.length,3);assert.ok(d.rows.some(r=>r.packageUnit==='2_kg'&&r.price===150&&r.marketId==='KE0000M012'));assert.ok(d.rows.some(r=>r.packageUnit==='1_kg'&&r.price===70));
+});
+test('conflicting values for the latest observation are excluded, not averaged',()=>{
+ const d=parseMarketPrices([priceFixture({value:150}),priceFixture({value:151})],'KE','maize',now);assert.equal(d.conflictingSeries,1);assert.equal(d.eligibleSeries,0);
+ const e=parseMarketPrices([priceFixture({value:150}),priceFixture({value:151}),priceFixture({period_date:'2026-12-15',value:152})],'KE','maize',now);assert.equal(e.conflictingSeries,0);assert.equal(e.rows[0].price,152);
+});
+test('price results are bounded, deterministic and transparent about omitted series',()=>{
+ const rows=Array.from({length:125},(_,i)=>priceFixture({fnid:'KE0000M'+String(i).padStart(3,'0')}));
+ const d=parseMarketPrices(rows,'KE','maize',now),e=parseMarketPrices(rows.reverse(),'KE','maize',now);assert.equal(d.eligibleSeries,125);assert.equal(d.rows.length,120);assert.equal(d.truncated,true);assert.deepEqual(d,e);
+});
+test('market price API distinguishes unsupported, unavailable, empty, and valid without substitution',async()=>{
+ let calls=[];const fetcher=async url=>{calls.push(url);return new Response(JSON.stringify([priceFixture()]))};
+ let uncovered=await marketPrices('IN','maize',fetcher,now);assert.equal(uncovered.status,'not_covered');assert.equal(uncovered.source,null);assert.equal(calls.length,0);
+ const valid=await marketPrices('KE','maize',fetcher,now);assert.equal(valid.status,'retrieved');assert.equal(valid.rows[0].currency,'KES');assert.match(valid.source.dataset,/fewsnet_staple_food/);assert.match(valid.source.terms,/attribution-policy/);assert.equal(calls.length,1);
+ const empty=await marketPrices('NG','rice',async()=>new Response('[]'),now);assert.equal(empty.status,'no_records');assert.ok(empty.retrievedAt);assert.deepEqual(empty.rows,[]);
+ const failed=await marketPrices('KE','rice',async()=>new Response('bad',{status:503}),now);assert.equal(failed.status,'unavailable');assert.equal(failed.retrievedAt,null);assert.deepEqual(failed.rows,[]);
+ const big=await marketPrices('KE','bread',async()=>new Response('a'.repeat(1000001)),now);assert.equal(big.status,'unavailable');
+});
+test('price API validates request and declares source/date/unit schema',async()=>{
+ for(const path of ['market-prices?country=bad&product=maize','market-prices?country=KE&product=__proto__'])assert.equal((await worker.fetch(req(path))).status,400);
+ const uncovered=await worker.fetch(req('market-prices?country=IN&product=rice'));assert.equal(uncovered.status,200);assert.equal((await uncovered.json()).status,'not_covered');
+ const c=await (await worker.fetch(req('catalog'))).json();assert.deepEqual(c.marketPrices.countries,Object.keys(priceMarkets));assert.deepEqual(c.marketPrices.products,priceProducts);
+ assert.ok(openapi.paths['/api/v1/market-prices']);assert.equal(openapi.components.schemas.PriceObservation.properties.observationDate.format,'date');assert.equal(openapi.components.schemas.MarketPrices.properties.rows.maxItems,120);
+ const {default:w}=await import('../dist/server/index.js');const page=await(await w.fetch(new Request('https://example.test/'))).text();assert.match(page,/Observed retail food prices/);assert.match(page,/id="priceBtn"/);
+});

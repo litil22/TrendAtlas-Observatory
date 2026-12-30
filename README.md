@@ -2,7 +2,7 @@
 
 **Open consumer signal intelligence, built for evidence rather than hype.**
 
-TrendAtlas brings public country-level Google Trending Now RSS observations and World Bank all-merchandise trade context into a responsive, provenance-focused dashboard. It lets creators, researchers and retailers inspect candidate topics, discover categories, compare feed coverage, export records, and optionally calculate a gap using **their own** comparable aggregate demand and supply observations.
+TrendAtlas brings public country-level Google Trending Now RSS observations and World Bank all-merchandise trade context into a responsive, provenance-focused dashboard. It lets creators, researchers and retailers inspect candidate topics, discover categories, compare feed coverage, export records, inspect independent reported local retail food prices where supported, and optionally calculate a gap using **their own** comparable aggregate demand and supply observations.
 
 ## Run locally
 
@@ -92,3 +92,24 @@ Authoritative additional assessment references: [IPC acute food insecurity class
 ```
 
 The OpenAPI 3.1 description documents catalog, snapshot, CSV export and food-security routes, query parameters, response schemas, observation times, source retrieval times and evidence limitations.
+
+
+### Market-level retail food prices (v0.5)
+
+The opt-in local price pilot uses the public [FEWS NET Data Warehouse API](https://help.fews.net/fdw/fews-net-api) for **Kenya and Nigeria only**, with fixed product filters (maize, rice, bread) and an inclusive rolling 90-day window. Select either market, enable live mode and request a product. The source can return no eligible records for particular combinations. It is queried once on explicit request; six country/product combinations are the only remote price queries. A per-worker 1 MB response limit, 12-second deadline, no redirects, request coalescing and one-hour cache (five minutes on failed retrieval) protect the upstream. No account token or user metadata is transmitted.
+
+The exact allowed FEWS NET-origin source documents are Kenya Price (monthly collection) and Nigeria Price (weekly collection), with publisher-listed Creative Commons Attribution (CC BY) datasets on the Humanitarian Data Exchange:
+- [Kenya monthly staple food price dataset](https://data.humdata.org/dataset/fewsnet_staple_food_price_data_for_kenya_monthly_125)
+- [Nigeria weekly staple food price dataset](https://data.humdata.org/dataset/fewsnet_staple_food_price_data_for_nigeria_weekly_282)
+- [Additional Nigeria weekly listing](https://data.humdata.org/dataset/fewsnet_staple_food_price_data_for_nigeria_weekly_6837)
+
+FEWS NET's [data and information use and attribution policy](https://help.fews.net/fdp/data-and-information-use-and-attribution-policy) permits its APIs to facilitate access through other websites, requires acknowledgement (including downstream reuse), and explicitly restricts third-party data according to original-source terms. The adapter admits only the two validated FEWS NET source documents, not other providers or livestock data returned by the broader dataset. Dataset metadata identifies CC BY; see the linked current terms and source metadata before reuse. Source: Famine Early Warning Systems Network (FEWS NET), https://fews.net/. No endorsement, logos, trademarks, affiliation or official US government status implied. Application code is MIT, source observations are not. Source links, dataset, license, terms, transformations, access time and observation dates travel with API responses.
+
+This module returns the most recent eligible record per identical market ID, product variant/code, package unit, currency, price type, origin and source; duplicates collapse and conflicting latest values for a series are excluded. Dates, market country, expected currency, package measure and source document are validated; invalid/mismatched records are rejected. At most 120 series, with eligible/rejected/conflict counts and truncation explicitly reported. Displayed price is the actual reported price for the original package, not necessarily a kilogram. We do not convert currencies or units, average across markets, derive inflation, or infer stock, household need, national demand, scarcity or acute food insecurity from prices. FEWS NET coverage is selected monitored market locations, not a country census. Missing, non-covered and unavailable states remain distinct; no synthetic price values.
+
+```text
+/api/v1/market-prices?country=KE&product=maize
+/api/v1/market-prices?country=NG&product=rice
+```
+
+The OpenAPI schema documents the reference-date, package and provenance fields. FEWS NET collection frequency is stated as in the source catalog; the returned period date is authoritative and is kept separately from the retrieval timestamp. Future country and commodity additions require operator validation, licensing and coverage review; no global coverage is implied by this pilot.

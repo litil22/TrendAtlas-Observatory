@@ -80,3 +80,8 @@
 - Immediate map-first layout and selected public feed receipt/topic card; initial real mode and default-on selected minute checks preserved.
 - Separate world aggregate source-backed population and food energy annual index comparison, 2010=100 through 2024 with historical/estimate/projection status and native source units, accessible table and JSON API.
 - Locally modeled UTC birth counter from current year's published medium projection, explicit average not real-time observed births, pause and visibility/reduced-motion support. Static food estimate, no extrapolation or shortages.
+
+## 1.6.1
+- Scoped Hindi/Devanagari keyword expansion for food, apparel and footwear; Unicode-aware whole lexical tokens and normalized conjunct/spelling variants.
+- Preserve source text, traffic, observation date, provenance and existing API semantics. Conservative lexical classification only, not inferred demand.
+- 36 regression checks including mixed-script, combining marks, raw RSS/CSV and ambiguous substring rejection; actual local desktop/mobile built-API smoke.

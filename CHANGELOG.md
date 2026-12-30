@@ -1,4 +1,11 @@
 # Changelog
+## 0.4.0
+- Independent opt-in FAO/WDI annual food security context, with bounded requests, null unavailable observations, and no synthetic hunger figures.
+- OpenAPI 3.1 response and endpoint documentation for downstream integrations.
+## 0.3.0
+- Real coastline-only Natural Earth coverage map, selectable area markers, compact accessible region and market controls.
+- More compact responsive monitoring layout and aligned auto-refresh input.
+- Browser-local, explicitly user-supplied subregion relative-interest import with validation.
 ## 0.2.0
 - Opt-in live monitoring while visible, five-minute refresh, and source retrieval indicators.
 - Browser-local bounded and deduplicated feed coverage history, with clear controls and no data upload.

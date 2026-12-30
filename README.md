@@ -67,3 +67,28 @@ Not affiliated with World Monitor or the data providers. Original code, design a
 Enable auto-refresh while in live mode to update only the selected country once per five minutes while the tab is visible. Hidden tabs and demo mode stop the timer. A next-refresh indicator and source retrieval timestamps show what was actually fetched. The browser retains at most 20 successful **search-feed coverage counts** per country in local storage, deduplicated by retrieval timestamp; demo and failed feeds never enter the history. Counts are not historical demand, individual queries, customer counts, or national popularity. Clear local history using the dedicated dashboard button. Nothing from this history is uploaded.
 
 UN Comtrade integration remains disabled; consult the [UN Comtrade data-use policy](https://uncomtrade.org/docs/policy-on-comtrade-data-use/) for licensing and redistribution before any authorized implementation.
+
+### Coverage map and regional evidence (v0.3)
+
+The world map uses [Natural Earth public-domain 1:110m land](https://www.naturalearthdata.com/about/terms-of-use/) as a coastline-only backdrop, with one approximate selectable marker per configured country/area. It displays **feed coverage, not demand, customer counts, or verified availability**. No political boundaries are drawn. Region and market dropdowns are available for accessibility and dense geographic areas.
+
+Browser-local subregion import accepts normalized `region,interest` CSV rows from a legitimately obtained Google Trends Explore export, with the original query, country/area and period explicitly supplied by the user. Relative values are 0–100, `<1`, or blank (unavailable); duplicates and invalid values are rejected. It makes no live subregion request or inferred location and uploads nothing. User imports are not independently verified.
+
+Additional deploy assets: `dist/land.svg`, `dist/map.js`, `dist/subregion.js`; all embedded in the Worker. Source geometry and attribution are retained in `data/`.
+
+### Food security context (v0.4)
+
+An independent, explicitly opt-in module retrieves historical annual estimates of:
+- [Prevalence of undernourishment (% of population), SN.ITK.DEFC.ZS](https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS)
+- [Prevalence of moderate or severe food insecurity (% of population), SN.ITK.MSFI.ZS](https://data.worldbank.org/indicator/SN.ITK.MSFI.ZS)
+
+Source: Food and Agriculture Organization of the United Nations (FAO), distributed through World Bank World Development Indicators (CC BY 4.0, see source metadata). A valid 0–100 percentage and reference year are presented separately from the source retrieval timestamp. Each unavailable observation returns null, and no crisis data is invented in demo mode. Two fixed provider requests per selected area, coalesced and cached per process for one hour; only an explicit food-context request triggers them. This is historical socioeconomic context, **not** real-time food availability, inventory, food-shortage detection, acute food insecurity classification, predictions, or operational emergency intelligence. Search interest and food security measures are never combined into a composite.
+
+Authoritative additional assessment references: [IPC acute food insecurity classification](https://www.ipcinfo.org/ipcinfo-website/ipc-overview-and-classification-system/ipc-acute-food-insecurity-classification/) and [WFP HungerMap](https://www.wfp.org/stories/wfp-launches-hungermap-live). These are links only; there is no ingestion, affiliation, partnership, or endorsement. Institutional decisions need validated local household, price, supply and stock evidence, with appropriately licensed data and professional review.
+
+```text
+/api/v1/food-security?country=IN
+/api/v1/openapi.json
+```
+
+The OpenAPI 3.1 description documents catalog, snapshot, CSV export and food-security routes, query parameters, response schemas, observation times, source retrieval times and evidence limitations.

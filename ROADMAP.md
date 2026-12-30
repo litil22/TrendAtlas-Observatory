@@ -13,6 +13,11 @@ These are goals, not claims of completed integrations or partnerships.
 - Add new providers only with explicit terms-provided access and redistribution rights. Record rate limits and data license.
 - Keep unavailable metrics visibly unavailable. Support secure, authorized aggregate uploads; no invented data or personal data.
 
+## Institutional food-security evidence
+- Seek appropriately authorized local supply, household, price and stock data; verify definitions and update cadence before ingestion.
+- Consult recognized current IPC and WFP assessment resources, without unauthorized redistribution or inferred crisis classification.
+- Include domain review and reproducible provenance checks before any operational use. No partnership or deployment by institutions is implied.
+
 ## Evidence and backtesting
 - Define compatible units, product taxonomy, geography and observation windows for demand and supply.
 - Calibrate with authorized historical samples and compare against actual outcomes.

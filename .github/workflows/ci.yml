@@ -20,4 +20,5 @@ jobs:
       - run: python3 tools/wfp/test_extract.py
       - run: python3 tools/wfp/test_merge.py
       - run: python3 tools/wasde/test_extract_wasde.py
+      - run: python3 tools/wdi/test_verified.py
       - run: node --check dist/server/index.js && node --check dist/app.js

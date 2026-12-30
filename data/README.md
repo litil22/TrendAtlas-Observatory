@@ -36,3 +36,7 @@ Citation: FAO. 2025. FAOSTAT: Crops and livestock products (QCL). Accessed on 30
 ## Global reference geography
 
 `map-metadata.json`, `iso-alpha2.txt` and `map-sources/` record the 249-code reference map and optional subdivision names. Natural Earth v5.1.2 source map units/tiny points are public domain. Debian iso-codes source and generated subdivision name module remain LGPL-2.1-or-later. See map-sources/README.md and included original notices/licenses. These are reference geography, never measured supply/demand or proof of geography-specific source coverage.
+
+## WDI v1.3
+
+`wdi-context-2026-12.json`: exact reconciled source snapshot SHA c3c4724b3415d39e4a8ed4554293523ed624c4eac5f11a3192729f44d83136ee. World Bank WDI source 2, revision Dec16 2026, acquired Dec30 20:02:15 UTC. 217 nonaggregate economy codes, 532 actual historical values and 119 absent cells. 215 assigned ISO map codes, two WB-only entries XK/JG; 208 with actual data. Annual all-merchandise imports and national/economy food-security population indicators, not current market demand. Publisher units, original years, availability and attributions retained. See tools/wdi/README.md for receipts and reconciliation.

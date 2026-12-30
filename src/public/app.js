@@ -2,7 +2,6 @@ import {evidenceCSV,safeCSVCell} from './evidence-csv.js';
 import {createPriceRefresh} from './price-refresh-adapter.js';
 import {parseGap} from './gap.js';
 import {recordCoverage,autoRefreshPlan} from './history.js';
-import {coverage} from './map.js';
 import {mountWorldMap} from './world-map.js';
 import {mountAdmin1Explorer} from './admin1-explorer.js';
 import {parseSubregions} from './subregion.js';
@@ -10,14 +9,15 @@ const $=id=>document.getElementById(id);
 const node=(tag,text,cls)=>{let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const state={geo:'IN',mode:'live',data:null,catalog:null,serial:0,compareSerial:0,loading:false,timer:null,foodSerial:0,foodKey:null,priceKey:null};
 const HISTORY_KEY='trendatlas.coverage.v1';let history={};try{const stored=JSON.parse(localStorage.getItem(HISTORY_KEY)||'{}');if(stored&&typeof stored==='object'&&!Array.isArray(stored))history=stored}catch{}
-const api=(path,params={})=>fetch('./api/v1/'+path+'?'+new URLSearchParams(params)).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
+const api=(path,params={},options={})=>fetch('./api/v1/'+path+'?'+new URLSearchParams(params),options).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
 const formats=new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1});
 function addOption(el,value,text){let option=node('option',text);option.value=value;el.append(option)}
 function selected(){return state.data?.rows.filter(r=>{let cutoff=$('window').value==='all'||state.mode==='demo'?0:Date.now()-3600000*Number($('window').value);return ($('category').value==='all'||r.categories.includes($('category').value))&&r.title.toLowerCase().includes($('search').value.toLowerCase())&&Date.parse(r.observedAt)>=cutoff})??[]}
 function display(){const {data,catalog}=state;if(!data||!catalog)return;const rows=selected(),searchAvailable=data.mode==='demo'||data.sources.some(s=>s.id==='google'&&s.status!=='unavailable');$('marketTitle').textContent=catalog.countries[state.geo][0]+' · consumer interests';$('termCount').textContent=searchAvailable?String(rows.length):'Unavailable';$('sourceCount').textContent=data.mode==='demo'?'DEMO':data.sources.filter(s=>s.status!=='unavailable').length+'/'+data.sources.length;$('tradeValue').textContent=data.trade?'$'+formats.format(data.trade.value):'N/A';$('tradeYear').textContent=data.trade?data.trade.year+' · all goods, '+(data.mode==='demo'?'synthetic':'USD'):'No verified observation';$('rows').replaceChildren();for(const r of rows){let tr=node('tr');[r.title,r.categories.map(c=>catalog.categories[c]).join(', '),r.traffic??'Not supplied',r.observedAt.replace('T',' ').replace('.000Z','Z')].forEach(t=>tr.append(node('td',t)));$('rows').append(tr)}if(!rows.length){let tr=node('tr'),td=node('td',searchAvailable?'No matching consumer topics in the current source sample. This is not zero demand.':'Consumer search source unavailable. No demand estimate.');td.colSpan=4;tr.append(td);$('rows').append(tr)}$('categoryBars').replaceChildren();if(searchAvailable)for(const [k,c] of Object.entries(catalog.categories)){let count=rows.filter(r=>r.categories.includes(k)).length,bar=node('div',undefined,'bar'),track=node('div',undefined,'track'),fill=node('i');fill.style.width=(rows.length?count/rows.length*100:0)+'%';track.append(fill);bar.append(node('span',c),track,node('span',String(count)));$('categoryBars').append(bar)}$('sources').replaceChildren();for(const s of data.sources){let block=node('div',undefined,'source'),a=node('a',s.id==='google'?'Google Trends RSS':'World Bank Indicators');a.href=s.url;a.rel='noopener';a.target='_blank';let tag=node('span',s.status,'tag '+(s.status==='unavailable'?'unavailable':''));block.append(a,node('br'),tag,node('p',s.note),node('p',s.retrievedAt?'Retrieved: '+s.retrievedAt:'Not fetched'));$('sources').append(block)}}
 function displayHistory(){const rows=Array.isArray(history[state.geo])?history[state.geo].filter(r=>r&&Number.isFinite(Date.parse(r.at))&&Number.isInteger(r.count)&&r.count>=0).slice(-20):[];$('history').replaceChildren();if(!rows.length){$('history').textContent='No successful live search-feed snapshots recorded for this country.';return}const bars=node('div',undefined,'historybars'),max=Math.max(1,...rows.map(r=>r.count));for(const r of rows){const line=node('div',undefined,'bar'),track=node('div',undefined,'track'),fill=node('i');fill.style.width=r.count/max*100+'%';track.append(fill);line.append(node('span',r.at.slice(0,16).replace('T',' ')+' UTC'),track,node('span',String(r.count)));bars.append(line)}$('history').append(bars)}
 function schedule(){clearTimeout(state.timer);state.timer=null;const next=autoRefreshPlan({enabled:$('auto').checked,mode:state.mode,visible:document.visibilityState==='visible',online:navigator.onLine,loading:state.loading});$('auto').disabled=state.mode!=='live';$('nextRefresh').textContent=next?'Next refresh: '+new Date(next).toLocaleTimeString():state.loading?'Loading source snapshot…':$('auto').checked&&state.mode==='live'?(!navigator.onLine?'Paused while offline':'Paused while tab is hidden'):'Automatic updates off';if(next!==null)state.timer=setTimeout(()=>{state.timer=null;load()},Math.max(0,next-Date.now()))}
-let worldMap=null,regionalMap=null;
+let worldMap=null,regionalMap=null,mapCode='IN',consumerAbort=null;
+$('admin1Disclosure').addEventListener('toggle',()=>{if(!$('admin1Disclosure').open)return;if(!regionalMap)regionalMap=mountAdmin1Explorer({root:$('admin1Root'),initialCountry:mapCode});});
 function marketChosen(geo,{syncMap=true}={}){
  if(!Object.hasOwn(state.catalog.countries,geo))return;
  if(syncMap)worldMap?.selectCountry(geo,{notify:false});
@@ -25,37 +25,94 @@ function marketChosen(geo,{syncMap=true}={}){
  state.geo=geo;countryGrid();load();
 }
 function countryGrid(){
- const filter=$('regionFilter').value||'all',markets=coverage(state.catalog.countries,filter,state.geo);
+ const filter=$('regionFilter').value||'all',markets=Object.entries(state.catalog.countries).filter(([,v])=>filter==='all'||v[2]===filter).map(([code,v])=>({code,name:v[0]}));
  $('marketSelect').replaceChildren();
  if(!markets.some(m=>m.code===state.geo))addOption($('marketSelect'),state.geo,state.catalog.countries[state.geo][0]+' (selected, outside filter)');
  for(const m of markets)addOption($('marketSelect'),m.code,m.name);
  $('marketSelect').value=state.geo;
  $('marketBrief').textContent=state.catalog.countries[state.geo][0]+' · consumer feed selected';
 }
+function syncSelect(id,value,reset){
+ const el=$(id);if(el.value===value)return false;el.value=value;reset();return true;
+}
+function renderMapQuickLinks(d){
+ const {code,name}=d,catalog=state.catalog,wrap=$('mapQuickLinks');wrap.replaceChildren();
+ const links=[['Research evidence','evidencePanel',Object.hasOwn(catalog.evidence?.countries??{},code)],['Consumer feed','consumerPanel',Object.hasOwn(catalog.countries,code)],['Annual economy context','wdiPanel',Object.hasOwn(catalog.wdi?.areas??{},code)],['Local retail prices','pricePanel',Object.hasOwn(catalog.marketPrices?.markets??{},code)],['WFP historical prices','wfpPanel',Object.hasOwn(catalog.wfp?.countries??{},code)],['Annual crop production','productionPanel',Object.hasOwn(catalog.production?.countries??{},code)],['USDA grain balances','wasdePanel',Object.hasOwn(catalog.wasde?.countries??{},code)]];
+ for(const [label,id,has] of links){if(!has)continue;const a=node('a',label);a.href='#'+id;a.setAttribute('aria-label',name+' — '+label);wrap.append(a)}
+ if(!wrap.childNodes.length)wrap.append(node('span','No configured data panel for this area.'));
+}
 function mapChosen(d){
- const {code,name}=d,catalog=state.catalog;
- regionalMap?.setCountry(code);
+ const {code,name}=d,catalog=state.catalog,changed=mapCode!==code;
+ mapCode=code;$('admin1Summary').textContent='Explore '+name+' state / province reference (41-country pilot)';
+ if(changed&&regionalMap&&$('admin1Disclosure').open)regionalMap.setCountry(code);
+ else if(changed&&regionalMap){regionalMap.destroy();regionalMap=null;}
  const covered=Object.hasOwn(catalog.evidence?.countries??{},code),consumer=Object.hasOwn(catalog.countries,code);
  const selected=[];
- if(covered){$('evidenceCountry').value=code;resetEvidence();selected.push('research country')}
+ if(covered){syncSelect('evidenceCountry',code,resetEvidence);selected.push('research country')}
  if(consumer){marketChosen(code,{syncMap:false});selected.push('consumer feed')}
- if(Object.hasOwn(catalog.marketPrices?.markets??{},code)){$('priceCountry').value=code;setPriceCountry();selected.push('FEWS price country')}
- if(Object.hasOwn(catalog.wfp?.countries??{},code)){$('wfpCountry').value=code;resetFrozenProducts('wfpCountry','wfpProduct',catalog.wfp);resetWFP();selected.push('WFP country')}
- if(Object.hasOwn(catalog.production?.countries??{},code)){$('productionCountry').value=code;resetProduction();selected.push('production country')}
- if(Object.hasOwn(catalog.wasde?.countries??{},code)){$('wasdeCountry').value=code;resetFrozenProducts('wasdeCountry','wasdeProduct',catalog.wasde);resetWASDE();selected.push('WASDE country')}
- $('mapSelectionNotice').textContent=selected.length?name+' selected. Updated: '+selected.join(', ')+'. Unsupported panels remain independently labeled. Explicit evidence requests still required.':name+' selected. No configured evidence sources; no market request sent. The independent panels below retain their labeled country selections. This is not zero demand.';
+ if(Object.hasOwn(catalog.wdi?.areas??{},code)){syncSelect('wdiCountry',code,resetWDI);selected.push('annual WDI context')}
+ if(Object.hasOwn(catalog.marketPrices?.markets??{},code)){syncSelect('priceCountry',code,setPriceCountry);selected.push('FEWS price country')}
+ if(Object.hasOwn(catalog.wfp?.countries??{},code)){syncSelect('wfpCountry',code,()=>{resetFrozenProducts('wfpCountry','wfpProduct',catalog.wfp);resetWFP()});selected.push('WFP country')}
+ if(Object.hasOwn(catalog.production?.countries??{},code)){syncSelect('productionCountry',code,resetProduction);selected.push('production country')}
+ if(Object.hasOwn(catalog.wasde?.countries??{},code)){syncSelect('wasdeCountry',code,()=>{resetFrozenProducts('wasdeCountry','wasdeProduct',catalog.wasde);resetWASDE()});selected.push('WASDE country')}
+ $('mapSelectionNotice').textContent=selected.length?name+' selected. Available panels: '+selected.join(', ')+'. Other panels retain their labeled selections. Explicit evidence requests still required.':name+' selected. No configured evidence sources; no market request sent. The independent panels below retain their labeled country selections. This is not zero demand.';
+ renderMapQuickLinks(d);
 }
 $('regionFilter').onchange=countryGrid;$('marketSelect').onchange=()=>{
  const code=$('marketSelect').value;
  worldMap?.selectCountry(code,{notify:true});
 };
-async function load(){resetPrices();const id=++state.serial;const foodKey=state.mode+':'+state.geo;if(foodKey!==state.foodKey){state.foodKey=foodKey;state.foodSerial++;$('foodBtn').disabled=state.mode!=='live';$('foodContext').textContent=state.mode==='live'?'Load independent annual food-security evidence for '+state.geo+'.':'Demo mode: no synthetic food insecurity or hunger data.'}state.loading=true;schedule();displayHistory();state.compareSerial++;$('comparison').textContent='Select compare to load the second feed.';$('modeTag').textContent=state.mode==='demo'?'DEMO · Synthetic':'LIVE REQUEST · Source-backed';$('window').disabled=state.mode==='demo';$('notice').textContent='Loading '+state.geo+' · '+state.mode+'…';state.data=null;$('lastRetrieved').textContent='Awaiting successful source retrieval for '+state.geo;$('rows').replaceChildren();$('categoryBars').replaceChildren();$('sources').replaceChildren();for(const k of ['termCount','sourceCount','tradeValue'])$(k).textContent='—';$('tradeYear').textContent='Awaiting source';try{let d=await api('snapshot',{country:state.geo,mode:state.mode});if(id!==state.serial)return;state.data=d;if(d.mode==='live'){const good=d.sources.filter(s=>s.status!=='unavailable'&&s.retrievedAt);$('lastRetrieved').textContent=good.length?'Successful source retrieval: '+good.map(s=>s.id+' '+s.retrievedAt).join(' · '):'No successful live retrieval';history=recordCoverage(history,d);try{localStorage.setItem(HISTORY_KEY,JSON.stringify(history))}catch{}displayHistory()}else $('lastRetrieved').textContent='Synthetic demo: no successful live source retrieval';$('notice').textContent=d.mode==='demo'?'Synthetic demo. All example terms and figures are fictional.':'Live request completed. Check per-source availability and observation timestamps.';display()}catch(e){if(id===state.serial){$('notice').textContent='Data request failed. No fallback figures shown.';$('lastRetrieved').textContent='No successful live retrieval'}}finally{if(id===state.serial){state.loading=false;schedule()}}}
+function consumerBusy(busy){
+ for(const key of ['consumerOverview','consumerPanel'])$(key).setAttribute('aria-busy',String(busy));
+ for(const key of ['refresh','csv','json','compareBtn'])$(key).disabled=busy||(key!=='refresh'&&!state.data);
+ $('live').setAttribute('aria-pressed',String(state.mode==='live'));$('demo').setAttribute('aria-pressed',String(state.mode==='demo'));
+}
+function emptyTable(message){const tr=node('tr'),td=node('td',message);td.colSpan=4;tr.append(td);$('rows').replaceChildren(tr)}
+async function load(){
+ if(!state.catalog)return;
+ resetPrices();
+ consumerAbort?.abort();const controller=new AbortController();consumerAbort=controller;
+ const timeout=setTimeout(()=>controller.abort(),20000),id=++state.serial,geo=state.geo,mode=state.mode,label=state.catalog.countries[geo][0];
+ const foodKey=mode+':'+geo;
+ if(foodKey!==state.foodKey){state.foodKey=foodKey;state.foodSerial++;$('foodBtn').disabled=mode!=='live';$('foodContext').textContent=mode==='live'?'Load independent annual food-security evidence for '+label+' ('+geo+').':'Demo mode: no synthetic food insecurity or hunger data.'}
+ state.loading=true;state.data=null;consumerBusy(true);schedule();displayHistory();
+ state.compareSerial++;$('comparison').textContent='Select compare to load the second feed.';
+ $('modeTag').textContent=mode==='demo'?'DEMO · Synthetic':'LIVE REQUEST · Loading';
+ $('window').disabled=mode==='demo';$('notice').textContent='Loading '+label+' · '+mode+'…';
+ $('overviewTitle').textContent=label+' · consumer feed';$('overviewAge').textContent=mode==='demo'?'Synthetic example, not observations':'Awaiting public sources';
+ $('marketTitle').textContent=label+' · consumer interests';
+ $('lastRetrieved').textContent='Awaiting successful source retrieval for '+label;
+ emptyTable('Loading selected feed…');$('categoryBars').replaceChildren();$('sources').textContent='Waiting for selected source response.';
+ for(const k of ['termCount','sourceCount','tradeValue'])$(k).textContent='—';$('tradeYear').textContent='Awaiting source';
+ try{
+  const d=await api('snapshot',{country:geo,mode},{signal:controller.signal});
+  if(id!==state.serial)return;
+  if(d.country!==geo||d.mode!==mode||!Array.isArray(d.rows)||!Array.isArray(d.sources))throw Error('Mismatched source snapshot');
+  state.data=d;
+  if(mode==='live'){
+   const good=d.sources.filter(s=>s.status!=='unavailable'&&s.retrievedAt);
+   $('lastRetrieved').textContent=good.length?'Successful source retrieval: '+good.map(s=>s.id+' '+s.retrievedAt).join(' · '):'No successful live retrieval';
+   $('overviewAge').textContent=good.length?good.length+'/'+d.sources.length+' sources retrieved · see source dates':'No successful source retrieval';
+   $('modeTag').textContent=good.length?'LIVE · Source-backed':'LIVE · Unavailable';
+   $('notice').textContent=good.length===d.sources.length&&good.length?'Live request completed. Check the publisher dates and per-source scope.':good.length?'Some sources unavailable. Retrieved observations remain separate.':'Selected live sources unavailable. No synthetic fallback.';
+   history=recordCoverage(history,d);try{localStorage.setItem(HISTORY_KEY,JSON.stringify(history))}catch{}displayHistory();
+  }else{$('lastRetrieved').textContent='Synthetic demo: no successful live source retrieval';$('notice').textContent='Synthetic demo. All example terms and figures are fictional.'}
+  display();
+ }catch{
+  if(id===state.serial){
+   $('notice').textContent='Selected '+label+' request unavailable. No fallback figures shown.';$('lastRetrieved').textContent='No successful live retrieval';
+   $('overviewAge').textContent='Request unavailable';$('modeTag').textContent=mode==='live'?'LIVE · Unavailable':'DEMO · Unavailable';
+   emptyTable('Selected source request unavailable. No demand estimate.');$('sources').textContent='No source response; use Refresh to retry.';
+   $('termCount').textContent='Unavailable';$('sourceCount').textContent='Unavailable';$('tradeValue').textContent='N/A';$('tradeYear').textContent='No verified observation';
+  }
+ }finally{clearTimeout(timeout);if(id===state.serial){state.loading=false;consumerBusy(false);schedule()}}
+}
 
 // A requested research bundle is independent from the map/demo selection.
 let evidenceSerial=0,evidenceResult=null;
 const statusLabel=status=>({not_covered:'Not covered',unavailable:'Unavailable',no_matches:'No keyword matches',no_records:'No eligible records',no_official_records:'No official figures',older_observations:'Older observations',older_observation:'Older observation',older_than_collection_interval:'Older than collection interval',older_than_snapshot_threshold:'Older than snapshot threshold',projection:'Projection',estimate:'Estimate',unflagged:'Unflagged (not final)',historical_reported:'Historical observation',withheld_non_official:'Nonofficial quantity withheld',source_missing:'Source missing',not_in_source:'No source row',no_traffic_reported:'No traffic bucket reported',reported:'Reported',retrieved:'Retrieved',partial:'Partially available'}[status]??status.replaceAll('_',' '));
 function resetEvidence(){
- evidenceSerial++;evidenceResult=null;
+ evidenceSerial++;evidenceResult=null;$('evidenceContext').setAttribute('aria-busy','false');
  $('evidenceBtn').disabled=!state.catalog?.evidence;$('evidenceCSV').disabled=true;$('evidenceJSON').disabled=true;
  $('evidenceContext').textContent='Select a country and commodity to assemble independent source-backed evidence.';
 }
@@ -95,17 +152,46 @@ function renderEvidence(data){
 }
 $('evidenceBtn').onclick=async()=>{
  const id=++evidenceSerial,country=$('evidenceCountry').value,commodity=$('evidenceCommodity').value;
- evidenceResult=null;$('evidenceBtn').disabled=true;$('evidenceCSV').disabled=true;$('evidenceJSON').disabled=true;
+ evidenceResult=null;$('evidenceContext').setAttribute('aria-busy','true');$('evidenceBtn').disabled=true;$('evidenceCSV').disabled=true;$('evidenceJSON').disabled=true;
  $('evidenceContext').textContent='Assembling source-backed evidence; independent sources may be unavailable…';
  try{
-  const data=await api('evidence',{country,commodity});if(id!==evidenceSerial)return;
+  const data=await api('evidence',{country,commodity});if(id!==evidenceSerial)return;if(data.country!==country||data.commodity!==commodity||!Array.isArray(data.sections))throw Error('Mismatched research response');
   evidenceResult=data;renderEvidence(data);$('evidenceCSV').disabled=false;$('evidenceJSON').disabled=false;
  }catch{if(id===evidenceSerial)$('evidenceContext').textContent='Evidence request unavailable. No substitute figures.'}
- finally{if(id===evidenceSerial)$('evidenceBtn').disabled=false}
+ finally{if(id===evidenceSerial){$('evidenceBtn').disabled=false;$('evidenceContext').setAttribute('aria-busy','false')}}
 };
 $('evidenceCSV').onclick=()=>{if(evidenceResult)download(evidenceCSV(evidenceResult),'text/csv','trendatlas-evidence-'+evidenceResult.country+'-'+evidenceResult.commodity+'.csv')};
 $('evidenceJSON').onclick=()=>{if(evidenceResult)download(JSON.stringify(evidenceResult,null,2),'application/json','trendatlas-evidence-'+evidenceResult.country+'-'+evidenceResult.commodity+'.json')};
 
+// Distinct fixed annual country/economy context; never participates in live polling.
+let wdiSerial=0;
+function resetWDI(){
+ wdiSerial++;const c=state.catalog?.wdi,a=c?.areas[$('wdiCountry').value];
+ $('wdiContext').setAttribute('aria-busy','false');$('wdiBtn').disabled=!a;
+ $('wdiContext').textContent=a?a.name+' · '+a.reported+' of 3 reported indicators · source revision '+c.revisionDate+' · acquired '+c.sourceAccessDate+'. '+a.codeNote:'No configured WDI country/economy snapshot.';
+}
+$('wdiCountry').onchange=resetWDI;
+$('wdiBtn').onclick=async()=>{
+ const id=++wdiSerial,country=$('wdiCountry').value,box=$('wdiContext');$('wdiBtn').disabled=true;box.setAttribute('aria-busy','true');box.textContent='Loading included annual context…';
+ try{
+  const d=await api('wdi-context',{country});if(id!==wdiSerial)return;
+  if(d.country!==country||!Array.isArray(d.rows)||d.rows.length!==3)throw Error('Mismatched WDI snapshot');
+  box.replaceChildren(node('p',d.countryLabel+' ('+country+') · '+d.region,'pricecaption'),node('p',d.codeNote,'note'),node('p','Frozen World Bank revision '+d.source.revisionDate+' · acquired '+d.source.sourceAccessDate,'note'));
+  const wrap=node('div',undefined,'tablewrap'),table=node('table'),head=node('thead'),tr=node('tr'),body=node('tbody');wrap.tabIndex=0;wrap.setAttribute('aria-label','Scrollable annual economy indicators');
+  for(const title of ['Annual indicator','Original reported value / unit','Reference year','Source and interpretation']){const th=node('th',title);th.scope='col';tr.append(th)}head.append(tr);table.append(head,body);
+  for(const r of d.rows){
+   const row=node('tr'),indicator=node('td'),value=node('td'),ref=node('td'),source=node('td');
+   indicator.append(node('strong',r.label),node('small',r.id,'pricedetail'));
+   value.append(node('strong',r.status==='reported'?new Intl.NumberFormat('en-US',{maximumFractionDigits:10}).format(r.value):'Unavailable'),node('small',r.unit,'pricedetail'));
+   ref.append(node('strong',r.referenceYear===null?'Not reported':String(r.referenceYear)),node('small',r.status==='reported'?'Historical reported observation':'No source observation; not zero','pricedetail'));
+   source.append(evidenceLink(r.provider,r.sourceUrl),node('p',r.scope,'note'),node('small',r.attribution,'pricedetail'),evidenceLink('Indicator methodology',r.metadataUrl));
+   if(r.providerTermsUrl)source.append(node('br'),evidenceLink('Provider terms',r.providerTermsUrl));
+   row.append(indicator,value,ref,source);body.append(row);
+  }
+  wrap.append(table);box.append(wrap,node('p',d.scope,'note'),evidenceLink('View full JSON evidence','/api/v1/wdi-context?'+new URLSearchParams({country})));
+ }catch{if(id===wdiSerial)box.textContent='Included WDI snapshot unavailable. No substitute values.'}
+ finally{if(id===wdiSerial){$('wdiBtn').disabled=false;box.setAttribute('aria-busy','false')}}
+};
 // Each history contains observations for only one market/product/package/source
 // series. The plot shows points at actual dates (no lines or extrapolation).
 function renderPriceHistory(row,window){
@@ -305,7 +391,7 @@ $('productionBtn').onclick=async()=>{
 
 $('foodBtn').onclick=async()=>{if(state.mode!=='live')return;const id=++state.foodSerial,geo=state.geo;$('foodBtn').disabled=true;$('foodContext').textContent='Retrieving annual observations for '+geo+'…';try{const result=await api('food-security',{country:geo});if(id!==state.foodSerial)return;const table=node('table'),head=node('tr');for(const k of ['Indicator','Annual observation','Reference year','Source retrieval (UTC)'])head.append(node('th',k));table.append(head);for(const r of result.indicators){const tr=node('tr'),label=node('td'),a=node('a',r.label);a.href=r.source;a.target='_blank';a.rel='noopener';label.append(a,node('p',r.description,'note'),node('small',r.provider+' · '+r.license));tr.append(label,node('td',r.status==='retrieved'?r.value+'%':'Unavailable'),node('td',r.year??'—'),node('td',r.retrievedAt??'Not retrieved'));table.append(tr)}$('foodContext').replaceChildren(node('p',state.catalog.countries[geo][0]+' · '+result.scope),table)}catch{if(id===state.foodSerial)$('foodContext').textContent='Food-security context unavailable. No substitute figures.'}finally{if(id===state.foodSerial)$('foodBtn').disabled=false}};
 
-$('live').onclick=()=>{state.mode='live';load()};$('demo').onclick=()=>{state.mode='demo';load()};$('refresh').onclick=load;
+$('live').onclick=()=>{if(state.mode==='live')return;state.mode='live';load()};$('demo').onclick=()=>{if(state.mode==='demo')return;state.mode='demo';load()};$('refresh').onclick=load;
 for(const k of ['category','window','search'])$(k).oninput=()=>{display();state.compareSerial++;$('comparison').textContent='Filters changed. Compare again.'};
 $('auto').onchange=schedule;document.addEventListener('visibilitychange',schedule);window.addEventListener('online',schedule);window.addEventListener('offline',schedule);$('clearHistory').onclick=()=>{history={};try{localStorage.removeItem(HISTORY_KEY)}catch{}displayHistory()};
 $('compare').onchange=()=>{state.compareSerial++;$('comparison').textContent='Comparison market changed. Compare again.'};
@@ -316,4 +402,4 @@ $('csv').onclick=()=>{if(!state.data)return;download([['country','title','catego
 $('ownCsv').onchange=async()=>{try{const file=$('ownCsv').files[0];if(!file)return;if(file.size>200000)throw Error('CSV must be below 200 KB');const rows=parseGap(await file.text(),Object.keys(state.catalog.countries));const table=node('table'),head=node('tr');for(const key of ['Country','Product','Period','Unit','Demand','Supply','Unmet count'])head.append(node('th',key));table.append(head);for(const r of rows){let tr=node('tr');Object.values(r).forEach(v=>tr.append(node('td',String(v))));table.append(tr)}$('gap').replaceChildren(node('p','User-supplied aggregate counts · not independently verified.'),table)}catch(e){$('gap').textContent='Rejected: '+e.message}};
 for(const id of ['subCountry','subQuery','subPeriod'])$(id).oninput=()=>{$('subResult').textContent='Metadata changed. Re-select the CSV.';$('subCsv').value=''};
 $('subCsv').onchange=async()=>{try{const file=$('subCsv').files[0];if(!file)return;if(file.size>100000)throw Error('CSV must be below 100 KB');const meta={country:$('subCountry').value,query:$('subQuery').value,period:$('subPeriod').value};const rows=parseSubregions(await file.text(),meta,Object.keys(state.catalog.countries));const table=node('table'),head=node('tr');for(const k of ['Region','Relative interest (0–100)'])head.append(node('th',k));table.append(head);for(const r of rows){const tr=node('tr');tr.append(node('td',r.region),node('td',r.interest===null?'Unavailable':String(r.interest)));table.append(tr)}$('subResult').replaceChildren(node('p','User-imported Google Trends Explore data · '+state.catalog.countries[meta.country][0]+' · '+meta.query+' · '+meta.period+' · not live or verified'),table)}catch(e){$('subResult').textContent='Rejected: '+e.message}};
-try{state.catalog=await api('catalog');for(const [code,label] of Object.entries(state.catalog.evidence?.countries??{}))addOption($('evidenceCountry'),code,label);for(const [code,label] of Object.entries(state.catalog.evidence?.commodities??{}))addOption($('evidenceCommodity'),code,label);resetEvidence();for(const [code,m] of Object.entries(state.catalog.wfp?.countries??{}))addOption($('wfpCountry'),code,m.name);resetFrozenProducts('wfpCountry','wfpProduct',state.catalog.wfp);resetWFP();for(const [code,m] of Object.entries(state.catalog.wasde?.countries??{}))addOption($('wasdeCountry'),code,m.name);$('wasdeCountry').value='IN';resetFrozenProducts('wasdeCountry','wasdeProduct',state.catalog.wasde);$('wasdeProduct').value='rice';resetWASDE();for(const [code,m] of Object.entries(state.catalog.marketPrices?.markets??{}))addOption($('priceCountry'),code,m.name);setPriceCountry();updatePriceEnvironment();for(const [code,m] of Object.entries(state.catalog.production?.countries??{}))addOption($('productionCountry'),code,m.name);for(const [code,p] of Object.entries(state.catalog.production?.products??{}))addOption($('productionProduct'),code,p.name);resetProduction();addOption($('category'),'all','All categories');for(const[c,name]of Object.entries(state.catalog.categories))addOption($('category'),c,name);for(const[k,[name]]of Object.entries(state.catalog.countries)){addOption($('compare'),k,name);addOption($('subCountry'),k,name)}$('compare').value='US';for(const region of new Set(Object.values(state.catalog.countries).map(x=>x[2])))addOption($('regionFilter'),region,region);countryGrid();regionalMap=mountAdmin1Explorer({root:$('admin1Root'),initialCountry:state.geo});worldMap=mountWorldMap({root:$('globalMapRoot'),catalog:state.catalog,initialCode:state.geo,onSelect:mapChosen});load()}catch(e){$('notice').textContent='Catalog unavailable. Please reopen the app.'}
+try{state.catalog=await api('catalog');for(const [code,label] of Object.entries(state.catalog.evidence?.countries??{}).sort((a,b)=>a[1].localeCompare(b[1],'en')))addOption($('evidenceCountry'),code,label);$('evidenceCountry').value='IN';for(const [code,label] of Object.entries(state.catalog.evidence?.commodities??{}))addOption($('evidenceCommodity'),code,label);resetEvidence();for(const [code,a] of Object.entries(state.catalog.wdi?.areas??{}).sort((x,y)=>x[1].name.localeCompare(y[1].name,'en')))addOption($('wdiCountry'),code,a.name+' ('+code+')');$('wdiCountry').value='IN';resetWDI();for(const [code,m] of Object.entries(state.catalog.wfp?.countries??{}))addOption($('wfpCountry'),code,m.name);resetFrozenProducts('wfpCountry','wfpProduct',state.catalog.wfp);resetWFP();for(const [code,m] of Object.entries(state.catalog.wasde?.countries??{}))addOption($('wasdeCountry'),code,m.name);$('wasdeCountry').value='IN';resetFrozenProducts('wasdeCountry','wasdeProduct',state.catalog.wasde);$('wasdeProduct').value='rice';resetWASDE();for(const [code,m] of Object.entries(state.catalog.marketPrices?.markets??{}))addOption($('priceCountry'),code,m.name);setPriceCountry();updatePriceEnvironment();for(const [code,m] of Object.entries(state.catalog.production?.countries??{}))addOption($('productionCountry'),code,m.name);for(const [code,p] of Object.entries(state.catalog.production?.products??{}))addOption($('productionProduct'),code,p.name);resetProduction();addOption($('category'),'all','All categories');for(const[c,name]of Object.entries(state.catalog.categories))addOption($('category'),c,name);for(const[k,[name]]of Object.entries(state.catalog.countries)){addOption($('compare'),k,name);addOption($('subCountry'),k,name)}$('compare').value='US';for(const region of new Set(Object.values(state.catalog.countries).map(x=>x[2])))addOption($('regionFilter'),region,region);countryGrid();worldMap=mountWorldMap({root:$('globalMapRoot'),catalog:state.catalog,initialCode:state.geo,onSelect:mapChosen});renderMapQuickLinks(worldMap.getSelected());load()}catch(e){$('notice').textContent='Catalog unavailable. Reload the page to retry; no market data has loaded.';$('overviewAge').textContent='Catalog unavailable';$('modeTag').textContent='Unavailable';consumerBusy(false);$('refresh').disabled=true;emptyTable('No catalog; no verified data.');$('sources').textContent='No catalog response.'}

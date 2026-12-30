@@ -51,3 +51,9 @@
 - Lazy 11-country admin1 boundary reference, 292 source shapes, legacy Nepal opt-in and duplicate-code warnings; no regional measurement joins.
 - Afghanistan 201 dated/stale WFP price observations; exact native currency, subtype and source region filtering. 37 research areas, 860 WFP observations across three countries, per-country access timestamps.
 - News ingestion unavailable; independent source links only.
+
+## 1.3.0
+
+- Reconciled frozen World Bank WDI source-ID-2 snapshot: 217 economies, 208 with observations, 532 reported / 119 missing cells. 218 research choices while preserving 31 live consumer feeds. Independent annual context API and panel; no synthetic values, geography or current demand inference.
+- Expanded separate admin1 reference to 41 country datasets, 1,007 generalized historical polygons. Source inventory retained; raw large Natural Earth archive excluded. Lazy reference disclosure and unsupported code/legacy warnings.
+- Early selected-market summary, quick section links and source-specific map navigation, no-op same selection retains loaded evidence, stale request cancellation and correct error labels, bounded request timeout, export guards, reduced-motion controls.

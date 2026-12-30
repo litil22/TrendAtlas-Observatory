@@ -9,6 +9,7 @@ export function configuredCoverage(catalog,code){
  const has=(obj,key)=>obj!=null&&Object.hasOwn(obj,key);
  const labels=[];
  if(has(catalog?.countries,code))labels.push('Consumer search, annual imports and food-security context');
+ if(has(catalog?.wdi?.areas,code)){const n=catalog.wdi.areas[code].reported;labels.push('Historical WDI annual context ('+n+'/3 reported indicators; frozen snapshot)')}
  if(has(catalog?.marketPrices?.markets,code))labels.push('FEWS NET retail-price pilot');
  if(has(catalog?.production?.countries,code))labels.push('Historical crop-production snapshot');
  if(has(catalog?.wfp?.countries,code))labels.push('WFP historical price snapshot');

@@ -11,6 +11,20 @@ test('reject invalid XML',()=>assert.throws(()=>parseRSS('<html>error</html>','I
 test('exclude future/invalid dates',()=>assert.equal(parseRSS(rss.replace('11:00:00 GMT','13:01:00 GMT'),'IN',now).rows.length,0));
 test('classification avoids English substring false positives',()=>assert.deepEqual(classify('coffee pot and sneakers'),['footwear','food']));
 test('language example',()=>assert.deepEqual(classify('जूते'),['footwear']));
+test('Traditional Chinese smartphone terms avoid matches across word boundaries',()=>{
+ for(const title of ['智慧型手機新品','摺疊手機評測','折疊手機上市'])assert.deepEqual(classify(title),['tech'],title);
+ // 手機 spans 新手 + 機制 and 選手 + 機場 in these synthetic headlines.
+ for(const title of ['遊戲新手機制','選手機場接機','颱風動態'])assert.deepEqual(classify(title),[],title);
+});
+test('synthetic Taiwan RSS preserves the signal and missing traffic on a phone match',()=>{
+ const items=['智慧型手機新品','遊戲新手機制'].map(title=>
+  `<item><title>${title}</title><pubDate>Wed, 30 Dec 2026 11:00:00 GMT</pubDate></item>`);
+ const parsed=parseRSS(`<rss><channel>${items.join('')}</channel></rss>`,'TW',now);
+ assert.equal(parsed.total,2);
+ assert.deepEqual(parsed.rows,[{country:'TW',title:'智慧型手機新品',categories:['tech'],
+  observedAt:'2026-12-30T11:00:00.000Z',traffic:null,signal:'search_interest',
+  classification:'keyword match (not publisher category)'}]);
+});
 test('World Bank validated geography/unit',()=>{assert.equal(parseTrade(bank,'IN').value,1234);assert.throws(()=>parseTrade(bank,'US'));});
 test('demo always clearly synthetic',()=>{assert.equal(demo('IN').rows.length,12);assert.equal(demo('IN').mode,'demo');assert.equal(demo('IN').sources[0].retrievedAt,null)});
 test('live calls approved endpoints only; no substitution on failure',async()=>{const calls=[];const d=await live('IN',async(url)=>{calls.push(url);return url.startsWith('https://trends.google.com/')?new Response(rss):new Response('oops',{status:503})},now);assert.equal(d.rows.length,1);assert.equal(d.trade,null);assert.equal(d.sources[1].status,'unavailable');assert.equal(d.mode,'live');assert.equal(calls.length,2)});

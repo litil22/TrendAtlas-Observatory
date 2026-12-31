@@ -1,5 +1,5 @@
 const byId=id=>document.getElementById(id);
-const countries={DE:'Germany',ES:'Spain',FR:'France',IT:'Italy',NL:'Netherlands'};
+const countries={"AT":"Austria","BE":"Belgium","BG":"Bulgaria","HR":"Croatia","CY":"Cyprus","CZ":"Czechia","DK":"Denmark","EE":"Estonia","FI":"Finland","FR":"France","DE":"Germany","GR":"Greece","HU":"Hungary","IE":"Ireland","IT":"Italy","LV":"Latvia","LT":"Lithuania","LU":"Luxembourg","MT":"Malta","NL":"Netherlands","PL":"Poland","PT":"Portugal","RO":"Romania","SK":"Slovakia","SI":"Slovenia","ES":"Spain","SE":"Sweden"};
 const products={'1001':'Wheat and meslin','1005':'Maize or corn','1006':'Rice'};
 const formatQuantity=value=>{if(value===null)return 'Unavailable';const [whole,decimal]=value.split('.');return whole.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(decimal===undefined?'':'.'+decimal)};
 export function selectedImportRows(data,country,product){
@@ -32,5 +32,5 @@ if(typeof document!=='undefined'&&byId('monthlyImportsPanel')){
  geo.addEventListener('change',selectionChanged);product.addEventListener('change',selectionChanged);
  load.addEventListener('click',async()=>{const id=++serial;load.disabled=true;status.textContent='Loading the included historical snapshot…';try{const resp=await fetch('/api/v1/monthly-imports',{cache:'no-store'});if(!resp.ok)throw new Error('Unavailable');const data=await resp.json();if(id!==serial)return;snapshot=data;render()}catch{if(id===serial){snapshot=null;render()}}finally{if(id===serial)load.disabled=false}});
  const selected=new URLSearchParams(location.search).get('country');
- if(Object.hasOwn(countries,selected))geo.value=selected;
+ geo.value=Object.hasOwn(countries,selected)?selected:'DE';
 }

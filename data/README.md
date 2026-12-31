@@ -40,3 +40,7 @@ Citation: FAO. 2025. FAOSTAT: Crops and livestock products (QCL). Accessed on 30
 ## WDI v1.3
 
 `wdi-context-2026-12.json`: exact reconciled source snapshot SHA c3c4724b3415d39e4a8ed4554293523ed624c4eac5f11a3192729f44d83136ee. World Bank WDI source 2, revision Dec16 2026, acquired Dec30 20:02:15 UTC. 217 nonaggregate economy codes, 532 actual historical values and 119 absent cells. 215 assigned ISO map codes, two WB-only entries XK/JG; 208 with actual data. Annual all-merchandise imports and national/economy food-security population indicators, not current market demand. Publisher units, original years, availability and attributions retained. See tools/wdi/README.md for receipts and reconciliation.
+
+## Eurostat monthly grain imports v1.6.4
+
+`eurostat-monthly-imports-2026-12.json`: all 27 EU national reporters, WORLD partner, three HS4 products, Aug–Nov 2026. Source DS-045409 last updated Dec 16, retrieved 31 Dec 2026. 186 source-published / 324 cells; 138 unavailable. Austria HS4, not restricted CN8; no non-EU reporters. Eurostat [reuse notice](https://ec.europa.eu/eurostat/help/copyright-notice) applies instead of code MIT license; source acknowledged, selected subset and tonnes conversion by TrendAtlas; Eurostat is not responsible for modifications. Historical imports only, not demand, supply inventory or shortage.

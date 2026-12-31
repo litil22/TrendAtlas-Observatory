@@ -5,22 +5,44 @@
     "publisher": "Eurostat",
     "dataset": "DS-045409",
     "catalogUrl": "https://ec.europa.eu/eurostat/databrowser/view/ds-045409/default/table?lang=en",
-    "queryUrl": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?lang=en&freq=M&partner=WORLD&flow=1&indicators=QUANTITY_IN_100KG&sinceTimePeriod=2026-08&untilTimePeriod=2026-11&reporter=DE&reporter=ES&reporter=FR&reporter=IT&reporter=NL&product=1001&product=1005&product=1006",
+    "queryUrl": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?lang=en&freq=M&partner=WORLD&flow=1&indicators=QUANTITY_IN_100KG&sinceTimePeriod=2026-08&untilTimePeriod=2026-11&reporter=AT&reporter=BE&reporter=BG&reporter=HR&reporter=CY&reporter=CZ&reporter=DK&reporter=EE&reporter=FI&reporter=FR&reporter=DE&reporter=GR&reporter=HU&reporter=IE&reporter=IT&reporter=LV&reporter=LT&reporter=LU&reporter=MT&reporter=NL&reporter=PL&reporter=PT&reporter=RO&reporter=SK&reporter=SI&reporter=ES&reporter=SE&product=1001&product=1005&product=1006",
     "termsUrl": "https://ec.europa.eu/eurostat/help/copyright-notice",
     "methodologyUrl": "https://ec.europa.eu/eurostat/cache/metadata/en/ext_go_detail_sims.htm",
-    "retrievedAt": "2026-12-31T01:27:19.736375+00:00",
+    "retrievedAt": "2026-12-31T05:23:51.466213+00:00",
     "updatedAt": "2026-12-16T11:00:00+0100",
-    "rawSHA256": "a1825560cc3ede9d5b3748f268372ee9c3986adecfcb109974c374e57f9c78e6",
+    "rawSHA256": "4c4fa316979449216403990d622d3001498ba1c62d98de42507d922d60db09fa",
     "attribution": "Eurostat, DS-045409. Selected subset and unit conversion by TrendAtlas; Eurostat is not responsible for the modifications.",
-    "scope": "National reporter monthly imports from WORLD (intra-EU and extra-EU); HS4 products, source-published net mass in 100 kg units. Source totals may include statistical estimation and revisions. No demand, inventory, shortage, or live customs measurement. Do not sum countries as a regional total.",
+    "scope": "All 27 EU member-state national reporters, monthly imports from WORLD (intra-EU and extra-EU); HS4 products, source-published net mass in 100 kg units. Source totals may include statistical estimation and revisions. Austrian reporter data is HS4 only, not restricted CN8 detail. Greece uses GR in this source and the ISO map. No demand, inventory, shortage, or live customs measurement. Do not sum countries as a regional total.",
     "transformation": "Metric tonnes = source quantity in 100 kg divided by 10; no aggregation, interpolation or other unit conversions. Flagged values withheld; missing values are not zeros."
   },
   "countries": {
+    "AT": "Austria",
+    "BE": "Belgium (incl. Luxembourg 'LU' -> 1998)",
+    "BG": "Bulgaria",
+    "CY": "Cyprus",
+    "CZ": "Czechia",
     "DE": "Germany (incl. German Democratic Republic 'DD' from 1991)",
+    "DK": "Denmark",
+    "EE": "Estonia",
     "ES": "Spain (incl. Canary Islands 'XB' from 1997)",
+    "FI": "Finland",
     "FR": "France (incl. Saint Barthélemy 'BL' -> 2012; incl. French Guiana 'GF', Guadeloupe 'GP', Martinique 'MQ', Réunion 'RE' from 1997; incl. Mayotte 'YT' from 2014)",
+    "GR": "Greece",
+    "HR": "Croatia",
+    "HU": "Hungary",
+    "IE": "Ireland (Eire)",
     "IT": "Italy (incl. San Marino 'SM' -> 1993)",
-    "NL": "Netherlands"
+    "LT": "Lithuania",
+    "LU": "Luxembourg",
+    "LV": "Latvia",
+    "MT": "Malta",
+    "NL": "Netherlands",
+    "PL": "Poland",
+    "PT": "Portugal",
+    "RO": "Romania",
+    "SE": "Sweden",
+    "SI": "Slovenia",
+    "SK": "Slovakia"
   },
   "products": {
     "1001": "Wheat and meslin",
@@ -34,12 +56,552 @@
     "2026-11"
   ],
   "coverage": {
-    "total": 60,
-    "sourcePublished": 33,
-    "missing": 27,
+    "total": 324,
+    "sourcePublished": 186,
+    "missing": 138,
     "flaggedWithheld": 0
   },
   "rows": [
+    {
+      "country": "AT",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "1005776.26",
+      "tonnes": "100577.626",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "AT",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "1257437.11",
+      "tonnes": "125743.711",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "AT",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "AT",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "AT",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "412564.93",
+      "tonnes": "41256.493",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "AT",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "633400.27",
+      "tonnes": "63340.027",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "AT",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "AT",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "AT",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "35293.52",
+      "tonnes": "3529.352",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "AT",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "33024.30",
+      "tonnes": "3302.43",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "AT",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "AT",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "BE",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "2966244.08",
+      "tonnes": "296624.408",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "BE",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "2939391.84",
+      "tonnes": "293939.184",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "BE",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "BE",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "BE",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "1408290.39",
+      "tonnes": "140829.039",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "BE",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "1076628.65",
+      "tonnes": "107662.865",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "BE",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "BE",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "BE",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "726795.90",
+      "tonnes": "72679.59",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "BE",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "556512.50",
+      "tonnes": "55651.25",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "BE",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "BE",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "BG",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "7835.25",
+      "tonnes": "783.525",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "BG",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "27254.15",
+      "tonnes": "2725.415",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "BG",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "BG",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "BG",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "148424.87",
+      "tonnes": "14842.487",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "BG",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "18133.41",
+      "tonnes": "1813.341",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "BG",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "BG",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "BG",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "168906.45",
+      "tonnes": "16890.645",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "BG",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "25817.60",
+      "tonnes": "2581.76",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "BG",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "BG",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "CY",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "13584.11",
+      "tonnes": "1358.411",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "CY",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "43214.07",
+      "tonnes": "4321.407",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "CY",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "CY",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "CY",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "169974.99",
+      "tonnes": "16997.499",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "CY",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "179292.44",
+      "tonnes": "17929.244",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "CY",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "CY",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "CY",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "7805.42",
+      "tonnes": "780.542",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "CY",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "7019.30",
+      "tonnes": "701.93",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "CY",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "CY",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "CZ",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "99979.68",
+      "tonnes": "9997.968",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "CZ",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "90211.58",
+      "tonnes": "9021.158",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "CZ",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": "49738.73",
+      "tonnes": "4973.873",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "CZ",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "CZ",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "131894.99",
+      "tonnes": "13189.499",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "CZ",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "86472.62",
+      "tonnes": "8647.262",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "CZ",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": "309728.01",
+      "tonnes": "30972.801",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "CZ",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "CZ",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "96777.31",
+      "tonnes": "9677.731",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "CZ",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "112334.03",
+      "tonnes": "11233.403",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "CZ",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": "122388.34",
+      "tonnes": "12238.834",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "CZ",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
     {
       "country": "DE",
       "product": "1001",
@@ -141,6 +703,222 @@
     },
     {
       "country": "DE",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "DK",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "132222.69",
+      "tonnes": "13222.269",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "DK",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "199204.72",
+      "tonnes": "19920.472",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "DK",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "DK",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "DK",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "12259.95",
+      "tonnes": "1225.995",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "DK",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "158334.81",
+      "tonnes": "15833.481",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "DK",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "DK",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "DK",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "38764.44",
+      "tonnes": "3876.444",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "DK",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "42233.41",
+      "tonnes": "4223.341",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "DK",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "DK",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "EE",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "10771.40",
+      "tonnes": "1077.14",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "EE",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "16186.22",
+      "tonnes": "1618.622",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "EE",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": "480.00",
+      "tonnes": "48.00",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "EE",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "EE",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "6531.06",
+      "tonnes": "653.106",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "EE",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "11821.68",
+      "tonnes": "1182.168",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "EE",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": "11593.23",
+      "tonnes": "1159.323",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "EE",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "EE",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "2976.88",
+      "tonnes": "297.688",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "EE",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "5437.23",
+      "tonnes": "543.723",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "EE",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": "2132.57",
+      "tonnes": "213.257",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "EE",
       "product": "1006",
       "period": "2026-11",
       "sourceQuantity100kg": null,
@@ -257,6 +1035,114 @@
       "status": "not_reported"
     },
     {
+      "country": "FI",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "440.95",
+      "tonnes": "44.095",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "FI",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "2199.04",
+      "tonnes": "219.904",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "FI",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "FI",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "FI",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "30645.14",
+      "tonnes": "3064.514",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "FI",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "693.90",
+      "tonnes": "69.39",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "FI",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "FI",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "FI",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "34584.63",
+      "tonnes": "3458.463",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "FI",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "38430.21",
+      "tonnes": "3843.021",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "FI",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "FI",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
       "country": "FR",
       "product": "1001",
       "period": "2026-08",
@@ -357,6 +1243,438 @@
     },
     {
       "country": "FR",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "GR",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "1015546.62",
+      "tonnes": "101554.662",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "GR",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "1170830.72",
+      "tonnes": "117083.072",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "GR",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": "1496822.34",
+      "tonnes": "149682.234",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "GR",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "GR",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "221324.90",
+      "tonnes": "22132.49",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "GR",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "220285.30",
+      "tonnes": "22028.53",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "GR",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": "420423.00",
+      "tonnes": "42042.30",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "GR",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "GR",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "16526.16",
+      "tonnes": "1652.616",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "GR",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "12839.28",
+      "tonnes": "1283.928",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "GR",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": "13394.30",
+      "tonnes": "1339.43",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "GR",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "HR",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "22793.57",
+      "tonnes": "2279.357",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "HR",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "105377.64",
+      "tonnes": "10537.764",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "HR",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "HR",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "HR",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "3278.10",
+      "tonnes": "327.81",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "HR",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "18027.31",
+      "tonnes": "1802.731",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "HR",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "HR",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "HR",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "12260.57",
+      "tonnes": "1226.057",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "HR",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "11981.82",
+      "tonnes": "1198.182",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "HR",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "HR",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "HU",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "128747.47",
+      "tonnes": "12874.747",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "HU",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "99681.90",
+      "tonnes": "9968.19",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "HU",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "HU",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "HU",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "304868.60",
+      "tonnes": "30486.86",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "HU",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "364253.17",
+      "tonnes": "36425.317",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "HU",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "HU",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "HU",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "22941.20",
+      "tonnes": "2294.12",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "HU",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "24319.32",
+      "tonnes": "2431.932",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "HU",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "HU",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "IE",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "449794.87",
+      "tonnes": "44979.487",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "IE",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "375221.00",
+      "tonnes": "37522.10",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "IE",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": "585155.63",
+      "tonnes": "58515.563",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "IE",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "IE",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "1000555.63",
+      "tonnes": "100055.563",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "IE",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "1437866.55",
+      "tonnes": "143786.655",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "IE",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": "1050539.52",
+      "tonnes": "105053.952",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "IE",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "IE",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "29592.58",
+      "tonnes": "2959.258",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "IE",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "28810.43",
+      "tonnes": "2881.043",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "IE",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": "65436.32",
+      "tonnes": "6543.632",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "IE",
       "product": "1006",
       "period": "2026-11",
       "sourceQuantity100kg": null,
@@ -473,6 +1791,438 @@
       "status": "not_reported"
     },
     {
+      "country": "LT",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "161172.73",
+      "tonnes": "16117.273",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LT",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "427468.88",
+      "tonnes": "42746.888",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LT",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": "95224.77",
+      "tonnes": "9522.477",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LT",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "LT",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "43482.30",
+      "tonnes": "4348.23",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LT",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "23318.85",
+      "tonnes": "2331.885",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LT",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": "45571.67",
+      "tonnes": "4557.167",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LT",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "LT",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "52434.03",
+      "tonnes": "5243.403",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LT",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "15068.96",
+      "tonnes": "1506.896",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LT",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": "15777.46",
+      "tonnes": "1577.746",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LT",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "LU",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "108712.01",
+      "tonnes": "10871.201",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LU",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "150494.55",
+      "tonnes": "15049.455",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LU",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "LU",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "LU",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "7743.17",
+      "tonnes": "774.317",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LU",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "5745.69",
+      "tonnes": "574.569",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LU",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "LU",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "LU",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "3692.31",
+      "tonnes": "369.231",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LU",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "3942.69",
+      "tonnes": "394.269",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LU",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "LU",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "LV",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "435621.93",
+      "tonnes": "43562.193",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LV",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "867921.07",
+      "tonnes": "86792.107",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LV",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": "427799.48",
+      "tonnes": "42779.948",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LV",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "LV",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "3559.08",
+      "tonnes": "355.908",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LV",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "14171.74",
+      "tonnes": "1417.174",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LV",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": "11535.73",
+      "tonnes": "1153.573",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LV",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "LV",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "4411.63",
+      "tonnes": "441.163",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LV",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "7495.24",
+      "tonnes": "749.524",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LV",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": "4043.41",
+      "tonnes": "404.341",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "LV",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "MT",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "27876.98",
+      "tonnes": "2787.698",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "MT",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "14951.80",
+      "tonnes": "1495.18",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "MT",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "MT",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "MT",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "24368.96",
+      "tonnes": "2436.896",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "MT",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "10279.87",
+      "tonnes": "1027.987",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "MT",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "MT",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "MT",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "4835.11",
+      "tonnes": "483.511",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "MT",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "6368.25",
+      "tonnes": "636.825",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "MT",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "MT",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
       "country": "NL",
       "product": "1001",
       "period": "2026-08",
@@ -573,6 +2323,654 @@
     },
     {
       "country": "NL",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "PL",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "270822.48",
+      "tonnes": "27082.248",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "PL",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "384005.11",
+      "tonnes": "38400.511",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "PL",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "PL",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "PL",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "39578.85",
+      "tonnes": "3957.885",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "PL",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "41447.13",
+      "tonnes": "4144.713",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "PL",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "PL",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "PL",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "199232.39",
+      "tonnes": "19923.239",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "PL",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "233479.01",
+      "tonnes": "23347.901",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "PL",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "PL",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "PT",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "1481901.73",
+      "tonnes": "148190.173",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "PT",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "935056.27",
+      "tonnes": "93505.627",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "PT",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": "1295870.01",
+      "tonnes": "129587.001",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "PT",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "PT",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "1486359.07",
+      "tonnes": "148635.907",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "PT",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "1791392.24",
+      "tonnes": "179139.224",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "PT",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": "1628118.00",
+      "tonnes": "162811.80",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "PT",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "PT",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "220607.05",
+      "tonnes": "22060.705",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "PT",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "209339.94",
+      "tonnes": "20933.994",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "PT",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": "300508.04",
+      "tonnes": "30050.804",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "PT",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "RO",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "224750.17",
+      "tonnes": "22475.017",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "RO",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "339909.49",
+      "tonnes": "33990.949",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "RO",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "RO",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "RO",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "52175.90",
+      "tonnes": "5217.59",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "RO",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "34317.02",
+      "tonnes": "3431.702",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "RO",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "RO",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "RO",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "31117.03",
+      "tonnes": "3111.703",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "RO",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "48146.02",
+      "tonnes": "4814.602",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "RO",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "RO",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SE",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "1881.22",
+      "tonnes": "188.122",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SE",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "12275.50",
+      "tonnes": "1227.55",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SE",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SE",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SE",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "26809.48",
+      "tonnes": "2680.948",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SE",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "22054.96",
+      "tonnes": "2205.496",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SE",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SE",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SE",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "58264.52",
+      "tonnes": "5826.452",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SE",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "80753.50",
+      "tonnes": "8075.35",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SE",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SE",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SI",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "799223.68",
+      "tonnes": "79922.368",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SI",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "690729.22",
+      "tonnes": "69072.922",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SI",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SI",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SI",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "876936.66",
+      "tonnes": "87693.666",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SI",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "988698.61",
+      "tonnes": "98869.861",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SI",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SI",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SI",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "27665.93",
+      "tonnes": "2766.593",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SI",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "15354.59",
+      "tonnes": "1535.459",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SI",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SI",
+      "product": "1006",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SK",
+      "product": "1001",
+      "period": "2026-08",
+      "sourceQuantity100kg": "27366.66",
+      "tonnes": "2736.666",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SK",
+      "product": "1001",
+      "period": "2026-09",
+      "sourceQuantity100kg": "29793.49",
+      "tonnes": "2979.349",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SK",
+      "product": "1001",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SK",
+      "product": "1001",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SK",
+      "product": "1005",
+      "period": "2026-08",
+      "sourceQuantity100kg": "26310.37",
+      "tonnes": "2631.037",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SK",
+      "product": "1005",
+      "period": "2026-09",
+      "sourceQuantity100kg": "23132.07",
+      "tonnes": "2313.207",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SK",
+      "product": "1005",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SK",
+      "product": "1005",
+      "period": "2026-11",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SK",
+      "product": "1006",
+      "period": "2026-08",
+      "sourceQuantity100kg": "18491.14",
+      "tonnes": "1849.114",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SK",
+      "product": "1006",
+      "period": "2026-09",
+      "sourceQuantity100kg": "27476.24",
+      "tonnes": "2747.624",
+      "sourceFlag": null,
+      "status": "source_published"
+    },
+    {
+      "country": "SK",
+      "product": "1006",
+      "period": "2026-10",
+      "sourceQuantity100kg": null,
+      "tonnes": null,
+      "sourceFlag": null,
+      "status": "not_reported"
+    },
+    {
+      "country": "SK",
       "product": "1006",
       "period": "2026-11",
       "sourceQuantity100kg": null,

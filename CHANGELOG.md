@@ -90,3 +90,8 @@
 - Replace the dashboard's header Full Map action with a small, accessible four-corner expand icon inside the map viewport, direct selected-country map-only route, matching inward exit icon preserving selected country.
 - Map-only mode hides header and analysis panels, preserves essential map controls and all-area selector; no unnecessary source requests or native fullscreen claim.
 - Exact bold white heading Global Market Live Update and truthful dated historical evidence subtitle.
+
+## v1.6.3
+- Independent dated Eurostat HS4 import quantity pilot, 5 reporters, 3 commodities, 33 published observations / 27 missing.
+- Exact published 100 kg quantity and metric-tonne conversion; source dates, no inferred demand/stock/shortage.
+- Frozen JSON route, accessible selector and results table; extraction and worker regression tests.

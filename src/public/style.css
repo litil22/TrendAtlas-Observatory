@@ -48,3 +48,11 @@ body{font-size:16px}.hero{padding:20px 0 10px;max-width:none}.hero h1{font-size:
  #mandiTable td::before{content:attr(data-label);color:var(--muted);font-weight:600}
 }
 @media(max-width:640px){#mandiTable caption{display:block;width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}}
+@media(max-width:640px){
+ #ukImportTable table,#ukImportTable tbody,#ukImportTable tr,#ukImportTable td{display:block;min-width:0;width:100%}
+ #ukImportTable caption{display:block;white-space:normal;width:100%;text-align:left}
+ #ukImportTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #ukImportTable tr{border:1px solid var(--border);border-radius:8px;margin:10px 0;padding:6px}
+ #ukImportTable td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px;text-align:left;overflow-wrap:anywhere}
+ #ukImportTable td::before{content:attr(data-label);color:var(--muted);font-weight:600}
+}

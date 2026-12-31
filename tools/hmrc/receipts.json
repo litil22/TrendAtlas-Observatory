@@ -1,0 +1,22 @@
+{
+  "grain-ots": {
+    "url": "https://api.uktradeinfo.com/OTS?%24apply=filter%28MonthId+ge+202608+and+MonthId+le+202610+and+%28FlowTypeId+eq+1+or+FlowTypeId+eq+3%29+and+%28Commodity%2FHs4Code+eq+%271001%27+or+Commodity%2FHs4Code+eq+%271005%27+or+Commodity%2FHs4Code+eq+%271006%27%29%29%2Fgroupby%28%28MonthId%2CFlowTypeId%2CCommodity%2FHs4Code%2CSuppressionIndex%29%2Caggregate%28NetMass+with+sum+as+TotalNetMass%2CValue+with+sum+as+TotalValue%2C%24count+as+Records%29%29",
+    "sha256": "5fd1ed15b03f4a4ad1115822c54882c70136a7c0568409e9bc70cf0d8514da3f",
+    "bytes": 3454
+  },
+  "detail": {
+    "url": "https://api.uktradeinfo.com/OTS?%24filter=MonthId+ge+202608+and+MonthId+le+202610+and+%28FlowTypeId+eq+1+or+FlowTypeId+eq+3%29+and+%28Commodity%2FHs4Code+eq+%271001%27+or+Commodity%2FHs4Code+eq+%271005%27+or+Commodity%2FHs4Code+eq+%271006%27%29&%24select=MonthId%2CFlowTypeId%2CSuppressionIndex%2CCommodityId%2CCommoditySitcId%2CCountryId%2CPortId%2CNetMass%2CValue&%24expand=Commodity%28%24select%3DHs4Code%2CCn8Code%29&%24count=true",
+    "sha256": "3e2533a9c932d39abad06b09a151525cc5914597e93ced7b4d9a349158239861",
+    "bytes": 271760
+  },
+  "country": {
+    "url": "https://api.uktradeinfo.com/Country?%24select=CountryId%2CCountryName",
+    "sha256": "a6b71bad4189fbdf4e903b8fec25eb61630cf7f4766d1eec766ac5e6974b078a",
+    "bytes": 11672
+  },
+  "flows": {
+    "url": "https://api.uktradeinfo.com/FlowType",
+    "sha256": "04d556e350e08b09b1dedb9b3da0a2ae20e139c63388051dd0be2747fe58cad2",
+    "bytes": 598
+  }
+}

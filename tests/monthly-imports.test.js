@@ -26,7 +26,7 @@ test('fixed Eurostat cube preserves exact values, units, flags and missing month
 test('frozen endpoint, source provenance, static panel and script served by worker',async()=>{
  const r=await worker.fetch(new Request('https://site.test/api/v1/monthly-imports'));assert.equal(r.status,200);assert.deepEqual(await r.json(),snapshot);
  assert.equal((await worker.fetch(new Request('https://site.test/api/v1/monthly-imports',{method:'POST'}))).status,405);
- assert.ok(openapi.paths['/api/v1/monthly-imports']);assert.equal(openapi.info.version,'1.6.5');
+ assert.ok(openapi.paths['/api/v1/monthly-imports']);assert.equal(openapi.info.version,'1.6.6');
  const page=await(await worker.fetch(new Request('https://site.test/'))).text();
  assert.match(page,/id="monthlyImportsPanel"/);assert.match(page,/HISTORICAL · NOT LIVE/);assert.match(page,/Eurostat is not responsible for modifications/);
  assert.equal((await worker.fetch(new Request('https://site.test/monthly-imports.js'))).status,200);

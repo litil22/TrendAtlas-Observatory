@@ -103,3 +103,7 @@
 ## v1.6.5
 - Added India mandi local CSV explorer for wholesale grain price records, state/commodity filtering, original varieties and grades, explicit no-live-data status and India map quick link.
 - No external data requests, no bundled preview prices, and no unsupported supply or demand claims.
+
+## v1.6.6
+- Verified frozen HMRC OTS grain imports, 233 partner breakdowns from 1,269 detailed records, 63 trading partners, 18 independently reconciled flow totals.
+- UK map link, month/grain/flow filters, source GBP and reported kg retained; zero-mass rows flagged, not silently zero-imputed.

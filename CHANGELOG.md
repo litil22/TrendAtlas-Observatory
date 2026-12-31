@@ -99,3 +99,7 @@
 ## v1.6.4
 - Expand Eurostat grain imports from 5 to all 27 EU national reporters (186 source-published/324 cells), preserve exact decimal quantities and missing periods.
 - Map-selected EU countries and direct jump navigation sync with the historical panel; Greece uses GR. Austria included only at HS4 granularity, not restricted CN8.
+
+## v1.6.5
+- Added India mandi local CSV explorer for wholesale grain price records, state/commodity filtering, original varieties and grades, explicit no-live-data status and India map quick link.
+- No external data requests, no bundled preview prices, and no unsupported supply or demand claims.

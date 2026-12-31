@@ -34,3 +34,17 @@ body{font-size:16px}.hero{padding:20px 0 10px;max-width:none}.hero h1{font-size:
  #monthlyImportTable td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.5rem;border:0;padding:.35rem .25rem;text-align:right;white-space:normal;overflow-wrap:anywhere;min-width:0}
  #monthlyImportTable td::before{content:attr(data-label);text-align:left;font-size:.75rem;color:var(--muted)}
 }
+
+/* Local mandi files can have long state/market names. Keep controls and rows within the panel. */
+#mandiPanel .pricecontrols label{min-width:0;max-width:100%}
+#mandiFile{display:block;width:100%;min-width:0;max-width:100%}
+#mandiPanel td{overflow-wrap:anywhere}
+#mandiTable{max-width:100%;overflow:auto}
+@media(max-width:640px){
+ #mandiTable table,#mandiTable tbody,#mandiTable tr,#mandiTable td{display:block;min-width:0;width:100%}
+ #mandiTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #mandiTable tr{border:1px solid var(--border);border-radius:8px;margin:10px 0;padding:6px}
+ #mandiTable td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px;text-align:left}
+ #mandiTable td::before{content:attr(data-label);color:var(--muted);font-weight:600}
+}
+@media(max-width:640px){#mandiTable caption{display:block;width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}}

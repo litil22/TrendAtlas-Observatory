@@ -1,1 +1,1 @@
-{"name":"trendatlas-observatory","version":"1.6.2","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test","start":"node server.mjs"},"engines":{"node":">=20"}}
+{"name":"trendatlas-observatory","version":"1.6.6","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test","start":"node server.mjs"},"engines":{"node":">=20"}}

@@ -90,3 +90,20 @@
 - Replace the dashboard's header Full Map action with a small, accessible four-corner expand icon inside the map viewport, direct selected-country map-only route, matching inward exit icon preserving selected country.
 - Map-only mode hides header and analysis panels, preserves essential map controls and all-area selector; no unnecessary source requests or native fullscreen claim.
 - Exact bold white heading Global Market Live Update and truthful dated historical evidence subtitle.
+
+## v1.6.3
+- Independent dated Eurostat HS4 import quantity pilot, 5 reporters, 3 commodities, 33 published observations / 27 missing.
+- Exact published 100 kg quantity and metric-tonne conversion; source dates, no inferred demand/stock/shortage.
+- Frozen JSON route, accessible selector and results table; extraction and worker regression tests.
+
+## v1.6.4
+- Expand Eurostat grain imports from 5 to all 27 EU national reporters (186 source-published/324 cells), preserve exact decimal quantities and missing periods.
+- Map-selected EU countries and direct jump navigation sync with the historical panel; Greece uses GR. Austria included only at HS4 granularity, not restricted CN8.
+
+## v1.6.5
+- Added India mandi local CSV explorer for wholesale grain price records, state/commodity filtering, original varieties and grades, explicit no-live-data status and India map quick link.
+- No external data requests, no bundled preview prices, and no unsupported supply or demand claims.
+
+## v1.6.6
+- Verified frozen HMRC OTS grain imports, 233 partner breakdowns from 1,269 detailed records, 63 trading partners, 18 independently reconciled flow totals.
+- UK map link, month/grain/flow filters, source GBP and reported kg retained; zero-mass rows flagged, not silently zero-imputed.

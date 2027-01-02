@@ -24,4 +24,6 @@ jobs:
       - run: cd tools/trends && python3 test_coverage.py
       - run: cd tools/fbs && python3 test_public.py
       - run: cd tools/world-pop-food && python3 test_public.py
+      - run: cd tools/eurostat && python3 test_public.py
+      - run: cd tools/hmrc && python3 test_public.py
       - run: node --check dist/server/index.js && node --check dist/app.js

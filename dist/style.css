@@ -22,3 +22,37 @@ body{font-size:16px}.hero{padding:20px 0 10px;max-width:none}.hero h1{font-size:
 /* Focused navigation and source status: no animation required to read data. */
 .skipLink{position:absolute;left:-9999px}.skipLink:focus{position:static;display:inline-block;margin:10px;padding:10px;background:var(--panel)}.jumpNav,.mapQuickLinks{display:flex;flex-wrap:wrap;gap:6px 10px;padding:10px 0}.jumpNav a,.mapQuickLinks a{display:inline-block;padding:8px 11px;background:#242424;border:1px solid #4f4f4f;border-radius:8px;text-decoration:none;font-size:13px;color:var(--ink)}.jumpNav a:focus-visible,.mapQuickLinks a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.jumpNav a:hover,.mapQuickLinks a:hover{border-color:var(--accent);color:var(--accent)}.overviewHead{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0}.overviewHead h2{margin:4px 0;font-size:19px}.overviewHead span{font-size:13px;color:var(--muted)}.metrics strong{overflow-wrap:anywhere}.admin1Disclosure{margin:12px 0;border:1px solid var(--border);border-radius:8px;padding:10px;background:#171717}.admin1Disclosure>summary{cursor:pointer;font-weight:700;color:var(--accent);padding:6px}.admin1Disclosure>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.worldmap-area,.track i{transition:fill 120ms ease,stroke 120ms ease,width 180ms ease}@media(prefers-reduced-motion:reduce){.worldmap-area,.track i{transition:none!important}}@media(max-width:480px){.jumpNav a,.mapQuickLinks a{flex:1 1 125px;text-align:center}.overviewHead{display:block}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics article{min-width:0}.metrics strong{font-size:clamp(19px,5vw,28px)}}
 #live[aria-pressed=false],#demo[aria-pressed=false]{background:transparent;color:var(--ink);border:1px solid #4e4e4e;box-shadow:none}#live[aria-pressed=true],#demo[aria-pressed=true]{background:var(--accent);color:#1c1c1c;border:1px solid var(--accent);box-shadow:none}
+
+/* The monthly snapshot is four rows, so on small screens prefer readable
+   stacked data cells over a clipped quantity/status column. */
+@media(max-width:620px){
+ #monthlyImportTable table{display:block;width:100%;min-width:0}
+ #monthlyImportTable caption{display:block;text-align:left;margin-bottom:.75rem;white-space:normal;overflow-wrap:anywhere;width:100%}
+ #monthlyImportTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #monthlyImportTable tbody,#monthlyImportTable tr{display:block}
+ #monthlyImportTable tr{padding:.5rem 0;border-bottom:1px solid var(--border)}
+ #monthlyImportTable td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.5rem;border:0;padding:.35rem .25rem;text-align:right;white-space:normal;overflow-wrap:anywhere;min-width:0}
+ #monthlyImportTable td::before{content:attr(data-label);text-align:left;font-size:.75rem;color:var(--muted)}
+}
+
+/* Local mandi files can have long state/market names. Keep controls and rows within the panel. */
+#mandiPanel .pricecontrols label{min-width:0;max-width:100%}
+#mandiFile{display:block;width:100%;min-width:0;max-width:100%}
+#mandiPanel td{overflow-wrap:anywhere}
+#mandiTable{max-width:100%;overflow:auto}
+@media(max-width:640px){
+ #mandiTable table,#mandiTable tbody,#mandiTable tr,#mandiTable td{display:block;min-width:0;width:100%}
+ #mandiTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #mandiTable tr{border:1px solid var(--border);border-radius:8px;margin:10px 0;padding:6px}
+ #mandiTable td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px;text-align:left}
+ #mandiTable td::before{content:attr(data-label);color:var(--muted);font-weight:600}
+}
+@media(max-width:640px){#mandiTable caption{display:block;width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}}
+@media(max-width:640px){
+ #ukImportTable table,#ukImportTable tbody,#ukImportTable tr,#ukImportTable td{display:block;min-width:0;width:100%}
+ #ukImportTable caption{display:block;white-space:normal;width:100%;text-align:left}
+ #ukImportTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #ukImportTable tr{border:1px solid var(--border);border-radius:8px;margin:10px 0;padding:6px}
+ #ukImportTable td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px;text-align:left;overflow-wrap:anywhere}
+ #ukImportTable td::before{content:attr(data-label);color:var(--muted);font-weight:600}
+}
